@@ -1,0 +1,4067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kitchen Menu</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Kitchen" />
+  <meta name="theme-color" content="#f6f6f3" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='42' fill='%231d1d1f'/%3E%3Ctext x='90' y='118' font-size='88' text-anchor='middle'%3E%F0%9F%8D%9B%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f5f5f2;
+      --surface: #ffffff;
+      --ink: #1d1d1f;
+      --muted: #6e6e73;
+      --soft-border: rgba(29, 29, 31, 0.08);
+      --blue: #0071e3;
+      --link: #0066cc;
+      --amber-pill: #e8a417;
+      --ef1: #2f9e66;
+      --ef2: #d9962b;
+      --ef3: #c8553d;
+      --cat-produce: #5fa843;
+      --cat-meat: #c9642c;
+      --cat-dairy: #2e9a90;
+      --cat-dry: #c9962e;
+      --cat-pantry: #64748b;
+      --cat-custom: #0071e3;
+      --radius-lg: 22px;
+      --shadow-card: 0 2px 14px rgba(18, 22, 30, 0.045);
+      --shadow-float: 0 14px 40px rgba(18, 22, 30, 0.18);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input, select, textarea { font-family: inherit; font-size: 15px; }
+
+    /* ==================== RINGING ALARM BANNER ==================== */
+    .alarm-banner {
+      position: sticky; top: 0; z-index: 110;
+      background: linear-gradient(90deg, #c8553d, #e0702b);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      font-weight: 700; font-size: 17px;
+      animation: alarmPulse 0.8s infinite alternate;
+    }
+    @keyframes alarmPulse { from { filter: brightness(1); } to { filter: brightness(1.12); } }
+
+    /* ==================== TOP HEADER BAR (iPad Display Ready) ==================== */
+    .topbar-wrap {
+      position: sticky; top: 0; z-index: 40;
+      padding: calc(8px + var(--safe-top)) 14px 6px;
+      background: rgba(245, 245, 242, 0.86);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+    }
+    .topbar {
+      max-width: 1380px; margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--soft-border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      padding: 7px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-cluster { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .brand-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 11px; border-radius: 10px;
+      border: 1px solid var(--soft-border); background: #fafaf8;
+      font-weight: 800; font-size: 15px; letter-spacing: -0.02em; cursor: pointer;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #2f9e66; flex-shrink: 0; }
+    .status-dot.syncing { background: #e8a417; animation: pulse 1s infinite; }
+    .status-dot.offline { background: #c8553d; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .avatar-stack { display: flex; align-items: center; }
+    .avatar {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; color: #fff;
+      border: 2px solid #fff; margin-left: -6px;
+    }
+    .avatar:first-child { margin-left: 0; }
+
+    /* Live Time & Weather Ambient Pill (iPad Display Ready) */
+    .ambient-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 4px 12px; border-radius: 999px;
+      background: #f4f4f1; border: 1px solid var(--soft-border);
+      font-variant-numeric: tabular-nums;
+      cursor: pointer; transition: background 0.15s;
+    }
+    .ambient-pill:hover { background: #eaeae4; }
+    .ambient-time {
+      font-size: 14.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em;
+    }
+    .ambient-sep { width: 1px; height: 15px; background: rgba(29,29,31,0.14); }
+    .ambient-wx {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 13.5px; font-weight: 700; color: var(--ink);
+    }
+    .ambient-wx-hl { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+
+    /* Temporary Eating-Out / Skip Day Override Tile */
+    .meal-tile.cat-override {
+      background: linear-gradient(155deg, #f3f5f8 0%, #eaf0f6 100%);
+      border-color: #c5d4e6; border-style: dashed;
+    }
+    .override-note {
+      font-size: 12px; color: #3b4f66; font-weight: 600; line-height: 1.3;
+      background: rgba(255,255,255,0.72); border-radius: 9px; padding: 5px 7px; margin-top: 2px;
+    }
+    .override-presets {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px;
+    }
+    .ov-preset-btn {
+      border: 1.5px solid var(--soft-border); background: #fafaf8; border-radius: 14px;
+      padding: 11px 12px; cursor: pointer; text-align: left;
+      display: flex; align-items: center; gap: 9px; font-weight: 700; color: var(--ink);
+      transition: all 0.12s;
+    }
+    .ov-preset-btn:hover { background: #f0f4fa; }
+    .ov-preset-btn.active { background: #e8f2ff; border-color: var(--blue); color: #004b99; }
+
+    /* Persistent Header Timers */
+    .header-timers { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .hdr-timer {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      background: #e8f3ff; border: 1px solid #b8dbff; color: #0055b3;
+      font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+    .hdr-timer.done { background: #fdecec; border-color: #f5b4ad; color: #b71c1c; animation: alarmPulse 0.7s infinite alternate; }
+
+    .top-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-pill {
+      min-height: 35px; padding: 0 12px; border-radius: 10px;
+      border: 1px solid var(--soft-border); background: #fff; color: var(--ink);
+      font-size: 13.5px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .nav-pill:hover { background: #f4f4f1; }
+    .nav-pill.amber { background: var(--amber-pill); border-color: var(--amber-pill); color: #fff; }
+
+    /* ==================== MAIN ==================== */
+    main {
+      max-width: 1380px; margin: 0 auto;
+      padding: 6px 14px calc(80px + var(--safe-bottom));
+    }
+
+    /* ==================== COMPACT TODAY HERO BAR ==================== */
+    .today-row {
+      display: flex; align-items: stretch; gap: 10px;
+      margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .today-strip {
+      flex: 1 1 480px;
+      background: linear-gradient(135deg, #1d1d1f 0%, #2a2a2e 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 11px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 22px rgba(29, 29, 31, 0.13);
+    }
+    .today-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .today-emoji {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 25px; flex-shrink: 0;
+    }
+    .today-info { min-width: 0; }
+    .today-kicker {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: #a1a1a6; display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    }
+    .today-title {
+      font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2;
+      display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+    }
+    .today-side-note { font-size: 12.5px; color: #c7f2d9; font-weight: 600; margin-top: 2px; }
+    .today-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .prep-strip {
+      flex: 0 1 300px;
+      background: #fff9eb; border: 1px solid #f0d79a; color: #6b4500;
+      border-radius: 18px; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer;
+    }
+    .prep-strip-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #9c6200; }
+    .prep-strip-dish { font-size: 14px; font-weight: 700; color: #4a3000; }
+
+    /* ==================== MAIN-SCREEN DIGITAL KITCHEN TIMER ==================== */
+    .kitchen-timer-card {
+      flex: 0 1 430px;
+      background: var(--surface);
+      border: 1.5px solid var(--soft-border);
+      border-radius: 18px;
+      padding: 10px 14px 12px;
+      box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column; justify-content: center; gap: 7px;
+      position: relative; overflow: hidden;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .kitchen-timer-card.running { border-color: #9ecbff; background: #fbfdff; }
+    .kitchen-timer-card.paused { border-color: #f3d28f; background: #fffdf7; }
+    .kitchen-timer-card.ringing {
+      border-color: #d94b38; background: #fff4f2;
+      animation: timerCardPulse 0.8s infinite alternate;
+    }
+    @keyframes timerCardPulse { from { box-shadow: 0 0 0 0 rgba(217,75,56,0.28); } to { box-shadow: 0 0 0 7px rgba(217,75,56,0.08); } }
+
+    .kt-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap;
+    }
+    .kt-clock-group { display: flex; align-items: baseline; gap: 8px; }
+    .kt-label {
+      font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--muted);
+    }
+    .kt-digits {
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 28px; font-weight: 800; letter-spacing: 0.02em; line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .kitchen-timer-card.running .kt-digits { color: var(--blue); }
+    .kitchen-timer-card.paused .kt-digits { color: #b87a0a; }
+    .kitchen-timer-card.ringing .kt-digits { color: #c83322; }
+
+    .kt-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .kt-min-wrap {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #f2f2ef; border: 1px solid var(--soft-border);
+      border-radius: 10px; padding: 2px 8px 2px 4px;
+    }
+    .kt-min-input {
+      width: 52px; border: none; background: transparent; text-align: center;
+      font-weight: 800; font-size: 15px; color: var(--ink); outline: none;
+      padding: 4px 2px;
+    }
+    .kt-min-unit { font-size: 12px; font-weight: 700; color: var(--muted); }
+
+    .kt-presets { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .kt-chip {
+      border: 1px solid var(--soft-border); background: #f6f6f3; color: var(--ink);
+      border-radius: 999px; padding: 3px 9px; min-height: 28px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      transition: background 0.12s, transform 0.1s;
+    }
+    .kt-chip:hover { background: #eaeae5; }
+    .kt-chip:active { transform: scale(0.96); }
+    .kt-chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .kt-progress-track {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+      background: rgba(0,0,0,0.05);
+    }
+    .kt-progress-fill {
+      height: 100%; width: 0%;
+      background: var(--blue);
+      transition: width 0.35s linear;
+    }
+    .kitchen-timer-card.paused .kt-progress-fill { background: #d9962b; }
+    .kitchen-timer-card.ringing .kt-progress-fill { background: #d94b38; width: 100% !important; }
+
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 42px; padding: 0 16px; border-radius: 999px;
+      border: none; font-weight: 600; font-size: 14.5px; cursor: pointer;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-xs { min-height: 34px; padding: 0 12px; font-size: 13px; }
+    .btn-sm { min-height: 38px; padding: 0 14px; font-size: 13.5px; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-dark-ghost { background: rgba(255,255,255,0.14); color: #fff; }
+    .btn-dark-ghost:hover { background: rgba(255,255,255,0.22); }
+    .btn-light { background: #ebebee; color: var(--ink); }
+    .btn-outline { background: #fff; border: 1px solid rgba(0,0,0,0.14); color: var(--ink); }
+    .btn-danger { background: #fdecec; color: #b71c1c; }
+    .btn-danger-solid { background: #c8553d; color: #fff; }
+    .btn-green { background: #2f9e66; color: #fff; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 10.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
+      background: rgba(0,0,0,0.06); color: var(--ink); white-space: nowrap;
+    }
+    .today-strip .badge { background: rgba(255,255,255,0.14); color: #f2f2f7; }
+    .badge-batch { background: #e2eeff; color: #0055b3; }
+    .today-strip .badge-batch { background: rgba(0,113,227,0.45); color: #dcecff; }
+    .badge-prep { background: #fff0c7; color: #8c5a00; }
+    .today-strip .badge-prep { background: rgba(232,164,23,0.36); color: #ffe6a8; }
+    .badge-gf { background: #fce4ed; color: #a1204c; }
+    .today-strip .badge-gf { background: rgba(214,69,122,0.42); color: #ffd1e2; }
+    .badge-leftover { background: #e3f5eb; color: #1b6b42; }
+    .today-strip .badge-leftover { background: rgba(47,158,102,0.42); color: #cbf5dd; }
+
+    /* ==================== WEEK SUBBAR & BALANCE PILL ==================== */
+    .week-subbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 8px; flex-wrap: wrap;
+    }
+    .week-pills { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .w-pill {
+      min-height: 30px; padding: 0 10px; border-radius: 999px;
+      border: 1px solid var(--soft-border); background: #fff;
+      font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .w-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .w-pill.is-cur:not(.active) { border-color: var(--amber-pill); color: #9c6200; background: #fffaf0; }
+
+    .balance-pill {
+      font-size: 12px; font-weight: 600; color: var(--muted);
+      background: #fff; border: 1px solid var(--soft-border);
+      padding: 4px 11px; border-radius: 999px;
+    }
+
+    /* ==================== 7-DAY SINGLE-ROW BOARD (MAIN + HEALTHY SIDE) ==================== */
+    .board-card {
+      background: var(--surface);
+      border: 1px solid var(--soft-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .week-board {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(146px, 1fr));
+      min-width: 100%;
+    }
+    .day-col {
+      border-right: 1px solid rgba(29, 29, 31, 0.06);
+      display: flex; flex-direction: column; min-width: 0;
+    }
+    .day-col:last-child { border-right: none; }
+    .day-col.is-today { background: #f8fbff; }
+
+    .day-col-head {
+      padding: 9px 8px;
+      text-align: center;
+      border-bottom: 1px solid rgba(29, 29, 31, 0.06);
+      position: relative;
+    }
+    .day-col.is-today .day-col-head::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+      background: var(--blue);
+    }
+    .day-col-name {
+      font-size: 13.5px; font-weight: 700; color: var(--ink);
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .day-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    .day-col-body {
+      padding: 8px 7px 10px;
+      display: flex; flex-direction: column; gap: 7px;
+      flex: 1;
+    }
+
+    /* Protein-coded Main Dish Tile */
+    .meal-tile {
+      position: relative;
+      border-radius: 15px;
+      padding: 11px 10px 9px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      display: flex; flex-direction: column; gap: 4px;
+      min-height: 158px;
+      transition: transform 0.14s, box-shadow 0.14s;
+    }
+    .meal-tile:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.07); }
+    .meal-tile.cat-chicken { background: #fff9ed; border-color: #f4dfae; }
+    .meal-tile.cat-redmeat { background: #fdf3f2; border-color: #f2d0cc; }
+    .meal-tile.cat-fish    { background: #eff7ff; border-color: #c5e0fc; }
+    .meal-tile.cat-veg     { background: #eef9f2; border-color: #c7e9d3; }
+    .meal-tile.cat-treat   { background: #f6f1ff; border-color: #dfd0fc; }
+    .meal-tile.cat-leftover{ background: #f4f5f7; border-color: #d8dce3; border-style: dashed; }
+
+    .tile-top-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .tile-emoji { font-size: 26px; line-height: 1; }
+    .corner-stack { display: flex; gap: 3px; flex-wrap: wrap; justify-content: flex-end; }
+    .mini-chip {
+      height: 20px; padding: 0 6px; border-radius: 999px;
+      font-size: 10px; font-weight: 800; color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    .tile-dish { font-size: 14.5px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.22; color: var(--ink); margin-top: 2px; }
+    .tile-sub { font-size: 12px; color: var(--muted); line-height: 1.2; }
+    .tile-meta {
+      margin-top: auto; padding-top: 6px;
+      display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: space-between;
+    }
+    .tile-min { font-size: 11.5px; font-weight: 700; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
+    .effort-dots { display: inline-flex; gap: 2px; align-items: center; }
+    .e-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(0,0,0,0.14); }
+    .e-dot.on-1 { background: var(--ef1); }
+    .e-dot.on-2 { background: var(--ef2); }
+    .e-dot.on-3 { background: var(--ef3); }
+
+    /* Healthy Side / Salad / Shake Card beneath Main Dish */
+    .side-tile {
+      border-radius: 13px;
+      padding: 8px 9px;
+      border: 1px solid #d5ebd9;
+      background: #f6fcf7;
+      cursor: pointer;
+      display: flex; flex-direction: column; gap: 3px;
+      min-height: 76px;
+      transition: transform 0.12s, background 0.12s;
+    }
+    .side-tile:hover { transform: translateY(-1px); background: #edf9ef; }
+    .side-tile.side-juice { background: #f2f9ff; border-color: #cbe3fa; }
+    .side-tile.side-protein { background: #fbf4ff; border-color: #e4cef7; }
+    .side-tile.side-day2 { background: #f7f8f7; border-color: #dfe3df; border-style: dashed; }
+    .side-tile.side-empty { background: #fafaf8; border: 1px dashed #d8d8d4; align-items: center; justify-content: center; color: var(--muted); font-size: 12px; font-weight: 600; }
+
+    .side-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .side-kicker { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #2f7d4b; }
+    .side-tile.side-juice .side-kicker { color: #2563eb; }
+    .side-tile.side-protein .side-kicker { color: #7c3aed; }
+    .side-tile.side-day2 .side-kicker { color: var(--muted); }
+    .side-name { font-size: 12.5px; font-weight: 700; line-height: 1.22; color: var(--ink); }
+    .side-foot { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: auto; }
+
+    /* ==================== DISH & SIDES LIBRARY ==================== */
+    .page-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; margin: 6px 0 12px;
+    }
+    .page-title { font-size: clamp(24px, 3.6vw, 32px); font-weight: 800; letter-spacing: -0.03em; margin: 0; }
+    .seg {
+      display: inline-flex; background: #e8e8e4; border-radius: 12px; padding: 3px; gap: 2px;
+      max-width: 100%; overflow-x: auto;
+    }
+    .seg button {
+      border: none; background: transparent; color: var(--ink);
+      padding: 7px 13px; min-height: 36px; border-radius: 9px;
+      font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .seg button.active { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    .search-box { position: relative; flex: 1 1 240px; max-width: 380px; }
+    .search-box input {
+      width: 100%; padding: 10px 14px 10px 38px;
+      border-radius: 13px; border: 1px solid var(--soft-border);
+      background: #fff; box-shadow: var(--shadow-card); outline: none;
+    }
+    .search-box span { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+
+    .dish-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 11px; margin-top: 12px;
+    }
+    .dish-card {
+      position: relative; background: var(--surface);
+      border-radius: 16px; border: 1px solid var(--soft-border);
+      box-shadow: var(--shadow-card);
+      padding: 13px 14px 13px 19px; overflow: hidden; cursor: pointer;
+      transition: transform 0.14s;
+    }
+    .dish-card:hover { transform: translateY(-2px); }
+    .effort-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 5px; }
+
+    /* ==================== SIDE-BY-SIDE SHOPPING LIST + CUSTOM TABLE ==================== */
+    .shop-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .shop-progress-bar {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      background: #fff; border: 1px solid var(--soft-border); border-radius: 14px;
+      padding: 9px 14px; margin-bottom: 14px; box-shadow: var(--shadow-card);
+    }
+    .progress-track { flex: 1; min-width: 140px; height: 8px; background: #e6e8e3; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--cat-produce); border-radius: 999px; transition: width 0.25s; }
+
+    /* Side-by-Side Multi-Column Grid! */
+    .shop-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+    .cat-card {
+      background: #fff; border: 1px solid var(--soft-border);
+      border-radius: 20px; overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .cat-head {
+      padding: 11px 16px; color: #fff; font-weight: 800; font-size: 14.5px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cat-list { max-height: none; overflow: visible; }
+    .shop-row {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      padding: 8px 12px; border-bottom: 1px solid rgba(0,0,0,0.05);
+      cursor: pointer; min-height: 40px;
+    }
+    .shop-row:last-child { border-bottom: none; }
+    .shop-row.checked { background: #fafbfa; }
+    .shop-row.checked .shop-name { text-decoration: line-through; color: #9c9ca3; }
+    .shop-name { font-size: 13.5px; line-height: 1.3; font-weight: 500; word-break: break-word; }
+    .shop-qty { font-weight: 800; color: var(--ink); margin-right: 4px; }
+    .shop-row.checked .shop-qty { color: #9c9ca3; }
+    .shop-item-main { flex: 1; min-width: 0; }
+    .shop-sources {
+      font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.32;
+      white-space: normal; word-break: break-word;
+    }
+    .shop-section-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin: 18px 0 10px; padding: 8px 14px;
+      border-radius: 14px; background: #fff; border: 1px solid var(--soft-border);
+      box-shadow: var(--shadow-card);
+    }
+    .shop-section-bar.sides-bar {
+      background: #f2fbf5; border-color: #c5e8d0;
+    }
+    .shop-section-title {
+      font-size: 15px; font-weight: 800; letter-spacing: -0.015em;
+      display: flex; align-items: center; gap: 7px;
+    }
+
+    /* Favorite Heart Buttons */
+    .fav-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: #f4f4f1; color: #8e8e93;
+      font-size: 17px; line-height: 1; cursor: pointer; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 0.12s, background 0.15s, color 0.15s;
+    }
+    .fav-btn:hover { background: #fce8ee; color: #e11d48; }
+    .fav-btn:active { transform: scale(0.88); }
+    .fav-btn.is-fav { background: #ffe4ec; color: #e11d48; }
+    .hero-circle-btn.fav-hero { right: 12px; width: 38px; padding: 0; font-size: 18px; }
+    .hero-circle-btn.fav-hero.is-fav { background: #ffe4ec; color: #e11d48; }
+    .hero-circle-btn.edit-shift { right: 58px; }
+    .hero-circle-btn.cook-shift { right: 138px; background: #1d1d1f; color: #fff; }
+    .fav-group-title {
+      font-size: 15px; font-weight: 800; color: var(--ink);
+      margin: 18px 0 8px; display: flex; align-items: center; gap: 6px;
+    }
+    .shop-gf-pill {
+      display: inline-block; font-size: 10px; font-weight: 800;
+      padding: 1px 6px; border-radius: 999px; margin-left: 5px;
+      background: #fce4ed; color: #a1204c; vertical-align: middle;
+    }
+    .shop-export-row {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+
+    /* ==================== ALWAYS-ON IPAD NIGHT DIM SCREEN ==================== */
+    .night-dim-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: #090a0c;
+      color: #c8ccd4;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 28px 24px;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.45s ease;
+    }
+    .night-clock {
+      font-size: clamp(64px, 13vw, 124px);
+      font-weight: 200;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: #e4e7ee;
+      font-variant-numeric: tabular-nums;
+    }
+    .night-date {
+      font-size: clamp(18px, 2.8vw, 26px);
+      font-weight: 500;
+      color: #8a909e;
+      margin-top: 10px;
+    }
+    .night-wx {
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 600;
+      color: #9bb4d4;
+      margin-top: 14px;
+    }
+    .night-tomorrow-card {
+      margin-top: 34px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 22px;
+      padding: 16px 26px;
+      max-width: 520px;
+      width: 100%;
+    }
+    .night-tomorrow-kicker {
+      font-size: 11.5px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.1em; color: #7e8594; margin-bottom: 6px;
+    }
+    .night-tomorrow-dish {
+      font-size: clamp(19px, 3vw, 25px); font-weight: 700; color: #dce0e8;
+    }
+    .night-prep-note {
+      margin-top: 8px; display: inline-block;
+      font-size: 13px; font-weight: 700; color: #f2c46d;
+      background: rgba(232, 164, 23, 0.14);
+      padding: 4px 12px; border-radius: 999px;
+    }
+    .night-hint {
+      position: absolute; bottom: calc(24px + var(--safe-bottom));
+      font-size: 13px; color: #565c69; font-weight: 600;
+    }
+    .night-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--soft-border); background: #f4f4f1;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 15px; cursor: pointer;
+    }
+    .night-btn:hover { background: #e8e8e2; }
+
+    .circle-check {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      border: 2px solid #d1d5db;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; color: #fff;
+    }
+    .shop-row.checked .circle-check { background: var(--cat-produce); border-color: var(--cat-produce); }
+
+    /* Dedicated Custom Grocery Table */
+    .custom-shop-panel {
+      margin-top: 16px;
+      background: #fff; border: 1.5px solid #cfe3fc;
+      border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-card);
+    }
+    .custom-add-form {
+      display: flex; gap: 8px; padding: 12px 14px;
+      background: #f6faff; border-bottom: 1px solid rgba(0,0,0,0.06);
+      flex-wrap: wrap;
+    }
+    .custom-add-form input, .custom-add-form select {
+      padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.14); background: #fff;
+    }
+    .custom-table { width: 100%; border-collapse: collapse; }
+    .custom-table th {
+      text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); padding: 9px 14px; border-bottom: 1px solid rgba(0,0,0,0.06);
+      background: #fafaf8;
+    }
+    .custom-table td {
+      padding: 10px 14px; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 14.5px;
+      vertical-align: middle;
+    }
+    .custom-table tr:last-child td { border-bottom: none; }
+    .custom-table tr.checked td { color: #9c9ca3; text-decoration: line-through; }
+
+    /* Toggle switch */
+    .switch {
+      position: relative; width: 44px; height: 26px; background: #d1d1d6; border-radius: 999px;
+      border: none; cursor: pointer; transition: background 0.2s; flex-shrink: 0;
+    }
+    .switch.on { background: #2f9e66; }
+    .switch::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+      border-radius: 50%; background: #fff; transition: transform 0.2s;
+    }
+    .switch.on::after { transform: translateX(18px); }
+
+    /* ==================== MODALS, RECIPE SHEET & COOK MODE ==================== */
+    .backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(15, 20, 28, 0.48); backdrop-filter: blur(4px);
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    @media (min-width: 720px) {
+      .backdrop { align-items: center; padding: 18px; }
+      .sheet { border-radius: 26px !important; max-height: 91vh !important; }
+    }
+    .sheet {
+      width: 100%; max-width: 660px; max-height: 93vh; overflow-y: auto;
+      background: #fff; border-radius: 26px 26px 0 0; box-shadow: var(--shadow-float);
+      position: relative;
+    }
+    .sheet-pad { padding: 20px 20px calc(24px + var(--safe-bottom)); }
+
+    .recipe-hero {
+      position: relative; height: 146px;
+      background: linear-gradient(135deg, #f8e5d2 0%, #f1d0b0 48%, #e5be9e 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .recipe-hero.side-hero { background: linear-gradient(135deg, #dff5e6 0%, #c6ebd3 100%); }
+    .recipe-hero-emoji { font-size: 68px; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.16)); transform: translateY(-6px); }
+    .hero-circle-btn {
+      position: absolute; top: 12px;
+      height: 38px; min-width: 38px; border-radius: 999px; border: none;
+      background: rgba(255,255,255,0.92); color: var(--ink);
+      font-size: 14px; font-weight: 700; cursor: pointer; padding: 0 12px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .hero-circle-btn.left { left: 12px; padding: 0; font-size: 19px; }
+    .hero-circle-btn.right { right: 12px; }
+    .hero-circle-btn.right2 { right: 92px; background: #1d1d1f; color: #fff; }
+
+    .recipe-body {
+      margin-top: -24px; position: relative; z-index: 2;
+      background: #fff; border-radius: 24px 24px 0 0;
+      padding: 18px 20px calc(24px + var(--safe-bottom));
+    }
+    .recipe-title { text-align: center; font-size: 24px; font-weight: 800; letter-spacing: -0.025em; margin: 0; }
+    .recipe-sub { text-align: center; font-size: 13.5px; color: var(--muted); margin: 3px 0 14px; }
+
+    .recipe-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 14px; }
+    .kpi-tile {
+      background: #f5f5fa; border-radius: 13px; padding: 9px 10px;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      font-size: 13.5px; font-weight: 700; color: #3b3b5c;
+    }
+    .stepper { display: inline-flex; align-items: center; gap: 10px; }
+    .step-btn {
+      width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.14);
+      background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    }
+
+    .pill-tabs {
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: #f0f0f2; border-radius: 999px; padding: 4px; margin-bottom: 16px;
+    }
+    .pill-tabs.has-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .pill-tabs button {
+      border: none; background: transparent; color: var(--muted);
+      min-height: 38px; border-radius: 999px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .pill-tabs button.active { background: #1d1d1f; color: #fff; }
+
+    .r-ing-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 4px; border-bottom: 1px solid rgba(0,0,0,0.06); cursor: pointer;
+    }
+    .r-ing-row:last-child { border-bottom: none; }
+    .r-ing-row.done { opacity: 0.45; text-decoration: line-through; }
+    .r-ing-name { font-size: 15px; flex: 1; }
+    .r-ing-qty { font-size: 14px; font-weight: 700; white-space: nowrap; }
+    .r-ing-box {
+      width: 22px; height: 22px; border-radius: 6px; background: #f0f0f3;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; flex-shrink: 0;
+    }
+
+    .timer-tray { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; }
+    .timer-chip {
+      min-width: 96px; padding: 7px 11px; border-radius: 14px;
+      background: #fff7e6; border: 1px solid #f2d99b; text-align: center; flex-shrink: 0; cursor: pointer;
+    }
+    .timer-chip.running { background: #e8f5ff; border-color: #b4dcff; }
+    .timer-chip.done { background: #fdecec; border-color: #f5b4ad; }
+    .timer-chip-lbl { font-size: 11px; font-weight: 700; color: #8c5a00; }
+    .timer-chip.running .timer-chip-lbl { color: #0055b3; }
+    .timer-chip-time { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    .step-card {
+      background: #fafaf8; border: 1px solid var(--soft-border);
+      border-radius: 16px; padding: 13px 15px; margin-bottom: 9px;
+    }
+    .step-num { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .step-text { font-size: 15px; color: #2c2c2e; line-height: 1.5; margin: 0; }
+    .step-timer-btn {
+      margin-top: 9px; display: inline-flex; align-items: center; gap: 5px;
+      background: #2f9e66; color: #fff; border: none; border-radius: 999px;
+      padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Hands-Free Cook Mode (Huge Text for Stove Distance) */
+    .cook-mode-box {
+      background: #1d1d1f; color: #fff; border-radius: 22px; padding: 26px 22px;
+      text-align: left; min-height: 280px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .cook-step-kicker { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #98c6ff; }
+    .cook-step-big { font-size: clamp(21px, 3.2vw, 27px); font-weight: 600; line-height: 1.45; margin: 14px 0 20px; }
+
+    /* Shared Forms & Cards */
+    .card {
+      background: var(--surface); border-radius: var(--radius-lg);
+      border: 1px solid var(--soft-border); box-shadow: var(--shadow-card);
+      padding: 18px;
+    }
+    .notice-box {
+      background: #fff8eb; border: 1px solid #f0d7a3; border-radius: 13px;
+      padding: 11px 14px; font-size: 13.5px; color: #6b4500; margin: 10px 0;
+    }
+    .gf-box {
+      background: #fdf2f6; border: 1px solid #f2cad8; border-radius: 13px;
+      padding: 10px 14px; font-size: 13px; color: #7a173a; margin: 12px 0;
+    }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 13px; border-radius: 11px;
+      border: 1px solid rgba(0,0,0,0.14); background: #fff; color: var(--ink);
+    }
+    .field textarea { min-height: 115px; resize: vertical; }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .sheet-title { font-size: 20px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+    .close-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: #ebebee; color: var(--ink); font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .rate-stack { display: flex; flex-direction: column; gap: 9px; }
+    .rate-btn {
+      width: 100%; min-height: 56px; border-radius: 15px; border: 1px solid var(--soft-border);
+      background: #fafaf8; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 16.5px; font-weight: 700; cursor: pointer;
+    }
+    .log-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .log-row:last-child { border-bottom: none; }
+
+    /* Bottom Tab Bar */
+    .tabbar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-top: 1px solid var(--soft-border);
+      padding: 5px 10px calc(7px + var(--safe-bottom));
+    }
+    .tabbar-inner { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .tab-btn {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      min-height: 48px; cursor: pointer; font-size: 12px; font-weight: 600;
+    }
+    .tab-btn.active { color: var(--blue); }
+    .tab-btn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: calc(74px + var(--safe-bottom)); transform: translateX(-50%);
+      z-index: 120; background: #1d1d1f; color: #fff;
+      padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.24); max-width: 92vw; text-align: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); }
+    .small { font-size: 12.5px; }
+    .row-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  </style>
+</head>
+<body>
+
+<div id="alarmRoot"></div>
+
+<div class="topbar-wrap">
+  <header class="topbar">
+    <div class="brand-cluster">
+      <button class="brand-pill" onclick="syncNow(true)" title="Tap to sync with Google Sheet">
+        <span id="syncDot" class="status-dot"></span>
+        <span>Kitchen Menu</span>
+      </button>
+      <div class="avatar-stack" title="Shared live between Umair, Maham & Kitchen iPad">
+        <span class="avatar" style="background:#2f9e66">U</span>
+        <span class="avatar" style="background:#2d2a6e">M</span>
+      </div>
+      <span id="syncText" class="small muted">Synced</span>
+      <button id="ambientPill" class="ambient-pill" onclick="fetchWeather(true)" title="Live Time & Weather — tap to refresh temperature">
+        <span id="clockPill" class="ambient-time">--:--</span>
+        <span class="ambient-sep"></span>
+        <span id="weatherPill" class="ambient-wx">🌤️ --°</span>
+      </button>
+      <button class="night-btn" onclick="enterNightDim(true)" title="Dim into Ambient Night Screen">🌙</button>
+      <div id="headerTimers" class="header-timers"></div>
+    </div>
+    <div id="topRightControls" class="top-right"></div>
+  </header>
+</div>
+
+<main id="app"></main>
+
+<nav class="tabbar">
+  <div class="tabbar-inner">
+    <button class="tab-btn active" data-tab="menu" onclick="switchTab('menu')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+      <span>Menu</span>
+    </button>
+    <button class="tab-btn" data-tab="dishes" onclick="switchTab('dishes')">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Library</span>
+    </button>
+    <button class="tab-btn" data-tab="shop" onclick="switchTab('shop')">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>Shop</span>
+    </button>
+    <button class="tab-btn" data-tab="more" onclick="switchTab('more')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Log &amp; More</span>
+    </button>
+  </div>
+</nav>
+
+<div id="modalRoot"></div>
+<div id="nightDimRoot"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+const DEFAULT_CONFIG = { apiUrl: '', token: '' };
+
+const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const DAY_COLORS = ['#d6457a', '#d9731f', '#2f9e66', '#2563eb', '#8a4fb5', '#b88a12', '#4a6fc2'];
+const EFFORT_COLORS = { 1: '#2f9e66', 2: '#d9962b', 3: '#c8553d' };
+const EFFORT_LABELS = { 1: 'Easy', 2: 'Medium', 3: 'Big cook' };
+const UNITS_SET = new Set(['g','kg','ml','l','tsp','tbsp','cup','cups','lb','oz','inch','bunch','clove','cloves','pinch','can','cans','pack','bag','head','stalk','stalks','piece','pieces','scoop','scoops','slice','slices']);
+const UNIT_SINGULAR = { cups: 'cup', cloves: 'clove', cans: 'can', stalks: 'stalk', pieces: 'piece', scoops: 'scoop', slices: 'slice' };
+
+const LS_CFG = 'kitchen_app_cfg_v1';
+const LS_STATE = 'kitchen_app_state_v1';
+const LS_USER = 'kitchen_app_user_v1';
+const LS_WX_CFG = 'kitchen_app_wx_cfg_v1';
+const LS_WX_CACHE = 'kitchen_app_wx_cache_v1';
+const LS_NIGHT_CFG = 'kitchen_app_night_cfg_v1';
+const LS_FAVS = 'kitchen_app_favs_v1';
+
+let cfg = loadConfig();
+let state = loadCachedState();
+let ui = {
+  tab: 'menu',
+  viewWeek: null,
+  libMode: 'dishes', // 'dishes' | 'sides'
+  effortFilter: 0,
+  sideCatFilter: 'All',
+  dishSearch: '',
+  shopWhich: isWeekend() ? 'next' : 'this',
+  shopIncludeWeekend: false,
+  shopIncludeSides: true,
+  shopSearch: '',
+  deleteConfirmId: null,
+  recipe: { dishId: null, typeId: null, isBatch: false, servings: 3, subTab: 'ingredients', checkedIngs: {}, cookMode: false, cookStep: 0 },
+  timers: [], // { id, label, totalSec, remainingSec, endsAt, running, ringing }
+  customTimer: { inputMins: 15, totalSec: 900, remainingSec: 900, endsAt: null, running: false, ringing: false },
+  testingAlarm: false
+};
+
+let audioCtx = null;
+let alarmInterval = null;
+let wakeLockSentinel = null;
+
+/* ==================== AUDIO BELL & WAKE LOCK ==================== */
+
+function unlockAudio() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  } catch (e) {}
+}
+
+function playBellChime() {
+  try {
+    unlockAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    // Rich 2-bar kitchen bell melody (A5-C#6-E6-A6 then E6-A6) with harmonic overtone to carry across the kitchen
+    const pattern = [
+      { f: 880.00, t: 0.00, d: 0.48 },
+      { f: 1108.73, t: 0.15, d: 0.48 },
+      { f: 1318.51, t: 0.30, d: 0.52 },
+      { f: 1760.00, t: 0.46, d: 0.68 },
+      { f: 1318.51, t: 0.96, d: 0.48 },
+      { f: 1760.00, t: 1.12, d: 0.78 }
+    ];
+    pattern.forEach(n => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(n.f, now + n.t);
+      gain.gain.setValueAtTime(0.001, now + n.t);
+      gain.gain.exponentialRampToValueAtTime(0.32, now + n.t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + n.t);
+      osc.stop(now + n.t + n.d + 0.03);
+
+      const osc2 = audioCtx.createOscillator();
+      const gain2 = audioCtx.createGain();
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(n.f * 2, now + n.t);
+      gain2.gain.setValueAtTime(0.001, now + n.t);
+      gain2.gain.exponentialRampToValueAtTime(0.11, now + n.t + 0.015);
+      gain2.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d * 0.65);
+      osc2.connect(gain2);
+      gain2.connect(audioCtx.destination);
+      osc2.start(now + n.t);
+      osc2.stop(now + n.t + n.d * 0.7);
+    });
+  } catch (e) {}
+}
+
+function anyTimerRinging() {
+  return ui.testingAlarm || ui.customTimer.ringing || ui.timers.some(t => t.ringing);
+}
+
+function startAlarmLoop(maxCycles = 28) {
+  // Loops ~2.2s bell melody up to 28 times (~60 seconds continuous ring) until user taps Silence
+  playBellChime();
+  if (alarmInterval) return;
+  let rings = 1;
+  alarmInterval = setInterval(() => {
+    if (!anyTimerRinging() || rings >= maxCycles) {
+      clearInterval(alarmInterval);
+      alarmInterval = null;
+      if (ui.testingAlarm) {
+        ui.testingAlarm = false;
+        renderHeaderTimers();
+      }
+      return;
+    }
+    playBellChime();
+    rings++;
+  }, 2200);
+}
+
+function stopAlarmLoop() {
+  if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
+}
+
+function testLongTimerRing() {
+  unlockAudio();
+  ui.testingAlarm = true;
+  renderHeaderTimers();
+  startAlarmLoop(5); // ~11-second preview; tap Silence at top anytime to stop early
+  toast('🔔 Playing longer kitchen alarm (tap Silence at top to stop)');
+}
+
+async function requestWakeLock() {
+  try {
+    if ('wakeLock' in navigator && !wakeLockSentinel) {
+      wakeLockSentinel = await navigator.wakeLock.request('screen');
+      wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+    }
+  } catch (e) {}
+}
+
+function releaseWakeLockIfIdle() {
+  const active = ui.customTimer.running || ui.customTimer.ringing || ui.timers.some(t => t.running || t.ringing) || ui.recipe.cookMode;
+  if (!active && wakeLockSentinel) {
+    try { wakeLockSentinel.release(); } catch (e) {}
+    wakeLockSentinel = null;
+  }
+}
+
+/* ==================== CONFIG & CACHE ==================== */
+
+function loadConfig() {
+  const hash = window.location.hash.startsWith('#') ? window.location.hash.slice(1) : '';
+  const params = new URLSearchParams(hash || window.location.search);
+  const urlApi = params.get('api');
+  const urlToken = params.get('token');
+  if (urlApi) {
+    const saved = { apiUrl: urlApi.trim(), token: (urlToken || '').trim() };
+    localStorage.setItem(LS_CFG, JSON.stringify(saved));
+    try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+    return saved;
+  }
+  try {
+    const raw = localStorage.getItem(LS_CFG);
+    if (raw) { const p = JSON.parse(raw); if (p.apiUrl) return p; }
+  } catch (e) {}
+  return { ...DEFAULT_CONFIG };
+}
+function getDeviceName() { return localStorage.getItem(LS_USER) || 'Kitchen'; }
+
+function loadCachedState() {
+  try {
+    const raw = localStorage.getItem(LS_STATE);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        settings: parsed.settings || { start_date: '2026-12-07', household_portions: '3' },
+        dishes: parsed.dishes || [],
+        types: parsed.types || [],
+        plan: parsed.plan || [],
+        log: parsed.log || [],
+        shopTicks: parsed.shopTicks || {},
+        sides: parsed.sides || [],
+        shopExtras: parsed.shopExtras || [],
+        dayOverrides: parsed.dayOverrides || {}
+      };
+    }
+  } catch (e) {}
+  return { settings: { start_date: '2026-12-07', household_portions: '3' }, dishes: [], types: [], plan: [], log: [], shopTicks: {}, sides: [], shopExtras: [], dayOverrides: {} };
+}
+function saveCachedState() { try { localStorage.setItem(LS_STATE, JSON.stringify(state)); } catch (e) {} }
+
+/* ==================== LIVE WEATHER (OPEN-METEO, FREE, NO API KEY) ==================== */
+
+function loadWeatherCfg() {
+  try {
+    const raw = localStorage.getItem(LS_WX_CFG);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { city: 'Calgary', lat: 51.0447, lon: -114.0719, unit: 'C' };
+}
+let wxCfg = loadWeatherCfg();
+let wxData = (() => {
+  try { const r = localStorage.getItem(LS_WX_CACHE); return r ? JSON.parse(r) : null; } catch (e) { return null; }
+})();
+
+function weatherCodeToMeta(code, isDay = 1) {
+  const c = Number(code);
+  if (c === 0) return { icon: isDay ? '☀️' : '🌙', desc: 'Clear' };
+  if (c === 1 || c === 2) return { icon: isDay ? '⛅' : '☁️', desc: 'Partly cloudy' };
+  if (c === 3) return { icon: '☁️', desc: 'Cloudy' };
+  if (c === 45 || c === 48) return { icon: '🌫️', desc: 'Fog' };
+  if ((c >= 51 && c <= 57) || (c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return { icon: '🌧️', desc: 'Rain' };
+  if ((c >= 71 && c <= 77) || c === 85 || c === 86) return { icon: '❄️', desc: 'Snow' };
+  if (c >= 95) return { icon: '⛈️', desc: 'Storm' };
+  return { icon: '🌤️', desc: 'Weather' };
+}
+
+function renderWeatherPill() {
+  const el = document.getElementById('weatherPill');
+  if (!el) return;
+  if (!wxData || typeof wxData.temp !== 'number') {
+    el.innerHTML = `🌤️ ${esc(wxCfg.city)}`;
+    return;
+  }
+  const m = weatherCodeToMeta(wxData.code, wxData.isDay);
+  const u = wxData.unit === 'F' ? '°F' : '°C';
+  const hl = (typeof wxData.high === 'number' && typeof wxData.low === 'number')
+    ? ` <span class="ambient-wx-hl">H:${Math.round(wxData.high)}° L:${Math.round(wxData.low)}°</span>` : '';
+  el.innerHTML = `${m.icon} ${Math.round(wxData.temp)}${u}${hl}`;
+}
+
+function updateLiveClockDisplay() {
+  const clk = document.getElementById('clockPill');
+  if (!clk) return;
+  const now = new Date();
+  clk.textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+}
+
+async function fetchWeather(showToastMsg = false) {
+  try {
+    const unitParam = wxCfg.unit === 'F' ? '&temperature_unit=fahrenheit' : '';
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${wxCfg.lat}&longitude=${wxCfg.lon}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1${unitParam}`;
+    const res = await fetch(url);
+    const json = await res.json();
+    if (json && json.current) {
+      wxData = {
+        temp: json.current.temperature_2m,
+        code: json.current.weather_code,
+        isDay: json.current.is_day,
+        high: json.daily?.temperature_2m_max?.[0],
+        low: json.daily?.temperature_2m_min?.[0],
+        unit: wxCfg.unit,
+        city: wxCfg.city,
+        fetchedAt: Date.now()
+      };
+      try { localStorage.setItem(LS_WX_CACHE, JSON.stringify(wxData)); } catch (e) {}
+      renderWeatherPill();
+      if (showToastMsg) toast(`${wxCfg.city}: ${Math.round(wxData.temp)}°${wxCfg.unit} (${weatherCodeToMeta(wxData.code, wxData.isDay).desc})`);
+    }
+  } catch (e) {
+    renderWeatherPill();
+    if (showToastMsg) toast('Could not refresh weather right now');
+  }
+}
+
+async function saveWeatherCity() {
+  const cityIn = document.getElementById('wxCityInput').value.trim();
+  const unitIn = document.getElementById('wxUnitSelect').value;
+  if (!cityIn) { toast('Enter a city name'); return; }
+  try {
+    const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityIn)}&count=1&language=en&format=json`);
+    const json = await res.json();
+    if (!json.results || !json.results.length) {
+      toast('City not found — try a nearby major city');
+      return;
+    }
+    const r = json.results[0];
+    wxCfg = { city: r.name, lat: r.latitude, lon: r.longitude, unit: unitIn };
+    localStorage.setItem(LS_WX_CFG, JSON.stringify(wxCfg));
+    toast(`Weather set to ${r.name} (°${unitIn})`);
+    await fetchWeather(false);
+    render();
+  } catch (e) {
+    toast('Could not look up city right now');
+  }
+}
+
+function getDayOverride(dateObjOrYmd) {
+  const ymd = typeof dateObjOrYmd === 'string' ? dateObjOrYmd.slice(0, 10) : formatYMD(dateObjOrYmd);
+  return (state.dayOverrides && state.dayOverrides[ymd]) ? state.dayOverrides[ymd] : null;
+}
+
+/* ==================== ALWAYS-ON IPAD: NIGHT DIMMER & MIDNIGHT ROLLOVER ==================== */
+
+function loadNightCfg() {
+  try {
+    const raw = localStorage.getItem(LS_NIGHT_CFG);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { enabled: true, startHour: 22, endHour: 6 }; // 10:00 PM to 6:00 AM
+}
+let nightCfg = loadNightCfg();
+let nightState = {
+  active: false,
+  manual: false,
+  snoozedUntil: 0
+};
+let lastKnownYmd = formatYMD(todayMidnight());
+
+function isWithinNightWindow(dateObj = new Date()) {
+  if (!nightCfg.enabled) return false;
+  const h = dateObj.getHours();
+  const s = Number(nightCfg.startHour);
+  const e = Number(nightCfg.endHour);
+  if (s === e) return false;
+  return s > e ? (h >= s || h < e) : (h >= s && h < e);
+}
+
+function enterNightDim(isManual = false) {
+  nightState.active = true;
+  nightState.manual = isManual;
+  nightState.snoozedUntil = 0;
+  renderNightDimOverlay();
+}
+
+function wakeFromNightDim() {
+  nightState.active = false;
+  nightState.manual = false;
+  // Snooze scheduled dimming for 5 minutes so you can check the screen at night
+  nightState.snoozedUntil = Date.now() + 5 * 60 * 1000;
+  const root = document.getElementById('nightDimRoot');
+  if (root) root.innerHTML = '';
+}
+
+function renderNightDimOverlay() {
+  const root = document.getElementById('nightDimRoot');
+  if (!root) return;
+  if (!nightState.active) { root.innerHTML = ''; return; }
+
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  const dateStr = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  let wxStr = '';
+  if (wxData && typeof wxData.temp === 'number') {
+    const m = weatherCodeToMeta(wxData.code, wxData.isDay);
+    const u = wxData.unit === 'F' ? '°F' : '°C';
+    const hl = (typeof wxData.high === 'number' && typeof wxData.low === 'number')
+      ? ` · H:${Math.round(wxData.high)}° L:${Math.round(wxData.low)}°` : '';
+    wxStr = `${m.icon} ${Math.round(wxData.temp)}${u}${hl}`;
+  }
+
+  // Show Tomorrow's menu (or Today's if after midnight before 6 AM!)
+  const targetOffset = now.getHours() < 6 ? 0 : 1;
+  const targetDate = addDays(todayMidnight(), targetOffset);
+  const targetLabel = targetOffset === 0 ? "Today's Menu" : "Tomorrow's Menu";
+  const targetIdx = getSlotIndexForDate(targetDate);
+  const targetInfo = getSlotDisplay(getSlot(targetIdx));
+  const targetOv = getDayOverride(targetDate);
+
+  let mealBlock = '';
+  if (targetOv) {
+    mealBlock = `
+      <div class="night-tomorrow-card">
+        <div class="night-tomorrow-kicker">${targetLabel}</div>
+        <div class="night-tomorrow-dish">${esc(targetOv.icon || '🍽️')} ${esc(targetOv.label)}</div>
+        ${targetOv.notes ? `<div style="font-size:14px;color:#9aa2b1;margin-top:4px">${esc(targetOv.notes)}</div>` : ''}
+      </div>
+    `;
+  } else if (targetInfo) {
+    mealBlock = `
+      <div class="night-tomorrow-card">
+        <div class="night-tomorrow-kicker">${targetLabel} · ${esc(formatPrettyDate(targetDate, true))}</div>
+        <div class="night-tomorrow-dish">${esc(targetInfo.dish.icon || '🍽️')} ${esc(targetInfo.title)}${targetInfo.subtitle ? ` <span style="font-weight:400;color:#98a0b0">· ${esc(targetInfo.subtitle)}</span>` : ''}</div>
+        ${targetInfo.hasPrep ? `<div class="night-prep-note">⏰ Prep ahead: marinate or soak</div>` : ''}
+      </div>
+    `;
+  }
+
+  root.innerHTML = `
+    <div class="night-dim-overlay" onclick="wakeFromNightDim()">
+      <div id="nightClockEl" class="night-clock">${esc(timeStr)}</div>
+      <div class="night-date">${esc(dateStr)}</div>
+      ${wxStr ? `<div class="night-wx">${wxStr}</div>` : ''}
+      ${mealBlock}
+      <div class="night-hint">Tap anywhere to wake</div>
+    </div>
+  `;
+}
+
+function checkNightDimAndRollover() {
+  const now = new Date();
+  const todayYmd = formatYMD(todayMidnight());
+
+  // 1) Automatic Midnight Rollover (keeps always-on iPad advancing week-to-week hands-free)
+  if (todayYmd !== lastKnownYmd) {
+    lastKnownYmd = todayYmd;
+    const newCurWeek = Math.floor(getTodayIndex() / 7) + 1;
+    ui.viewWeek = newCurWeek;
+    ui.shopWhich = isWeekend() ? 'next' : 'this';
+    fetchWeather(false);
+    render();
+  }
+
+  // 2) Scheduled Night Dim Mode (never dims over an active ringing alarm or running timer)
+  const timerBusy = ui.customTimer.running || ui.customTimer.ringing || ui.timers.some(t => t.running || t.ringing) || ui.recipe.cookMode;
+  if (timerBusy) {
+    if (nightState.active) {
+      nightState.active = false;
+      nightState.manual = false;
+      renderNightDimOverlay();
+    }
+    return;
+  }
+
+  if (!nightState.manual) {
+    const shouldDim = isWithinNightWindow(now) && Date.now() >= nightState.snoozedUntil;
+    if (shouldDim && !nightState.active) {
+      nightState.active = true;
+      renderNightDimOverlay();
+    } else if (!shouldDim && nightState.active) {
+      nightState.active = false;
+      renderNightDimOverlay();
+    }
+  }
+
+  if (nightState.active) {
+    const el = document.getElementById('nightClockEl');
+    if (el) el.textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  }
+}
+
+function saveNightCfg() {
+  const enabled = Boolean(document.getElementById('nightEnabledToggle')?.checked);
+  const startHour = Number(document.getElementById('nightStartSel')?.value ?? 22);
+  const endHour = Number(document.getElementById('nightEndSel')?.value ?? 6);
+  nightCfg = { enabled, startHour, endHour };
+  localStorage.setItem(LS_NIGHT_CFG, JSON.stringify(nightCfg));
+  nightState.snoozedUntil = 0;
+  toast(enabled ? `Night Dimmer active (${formatHour12(startHour)} – ${formatHour12(endHour)})` : 'Night Dimmer turned off');
+}
+
+function formatHour12(h) {
+  const hr = ((Number(h) % 24) + 24) % 24;
+  const suffix = hr >= 12 ? 'PM' : 'AM';
+  const h12 = hr % 12 === 0 ? 12 : hr % 12;
+  return `${h12}:00 ${suffix}`;
+}
+
+/* ==================== DATE & UPCOMING-CYCLE MATH (FIXED) ==================== */
+
+function parseLocalDate(yyyyMmDd) {
+  const m = String(yyyyMmDd || '2026-12-07').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return new Date(2026, 11, 7);
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+function todayMidnight() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+function addDays(date, days) { const d = new Date(date.getFullYear(), date.getMonth(), date.getDate()); d.setDate(d.getDate() + days); return d; }
+function formatYMD(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function formatYYYYMMDD(d) { return formatYMD(d).replace(/-/g, ''); }
+function formatPrettyDate(d, includeWeekday = true) {
+  const nowYear = new Date().getFullYear();
+  const opts = { month: 'short', day: 'numeric' };
+  if (includeWeekday) opts.weekday = 'short';
+  if (d.getFullYear() !== nowYear) opts.year = 'numeric';
+  return d.toLocaleDateString(undefined, opts);
+}
+function isWeekend() { const day = new Date().getDay(); return day === 0 || day === 6; }
+
+function getTodayIndex() {
+  const start = parseLocalDate(state.settings.start_date || '2026-12-07');
+  const diffDays = Math.round((todayMidnight() - start) / 86400000);
+  return ((diffDays % 42) + 42) % 42;
+}
+function getSlotIndexForDate(dateObj) {
+  const start = parseLocalDate(state.settings.start_date || '2026-12-07');
+  const diffDays = Math.round((dateObj - start) / 86400000);
+  return ((diffDays % 42) + 42) % 42;
+}
+function getMondayOfWeek(offsetWeeks = 0) {
+  const d = todayMidnight();
+  const jsDay = d.getDay();
+  return addDays(d, (jsDay === 0 ? -6 : 1 - jsDay) + offsetWeeks * 7);
+}
+/**
+ * FIXED CALENDAR MATH:
+ * Current cycle week always shows this week's real dates (Mon–Sun).
+ * Any other week W1–W6 always projects FORWARD to its upcoming occurrence
+ * (so on Fri Dec 4 with start_date Mon Dec 7, W6 = Nov 30–Dec 6 and W1 = Dec 7–13!).
+ */
+function getDateForDisplayedWeekDay(weekNum, weekday) {
+  const currentWeek = Math.floor(getTodayIndex() / 7) + 1;
+  const weekOffset = ((weekNum - currentWeek) % 6 + 6) % 6;
+  return addDays(getMondayOfWeek(weekOffset), weekday);
+}
+
+/* ==================== LOOKUPS & PROTEIN COLOR CODING ==================== */
+
+function getDish(id) { return state.dishes.find(d => d.dish_id === id); }
+function getTypesForDish(dishId) { return state.types.filter(t => t.dish_id === dishId); }
+function getType(dishId, typeId) { return state.types.find(t => t.dish_id === dishId && t.type_id === typeId) || getTypesForDish(dishId)[0]; }
+function getSlot(idx) { return state.plan.find(s => Number(s.slot_index) === Number(idx)); }
+function getSide(id) { return (state.sides || []).find(s => s.side_id === id); }
+
+function getProteinCategory(dish, type) {
+  const text = `${dish?.dish_id || ''} ${dish?.name || ''} ${type?.type_name || ''}`.toLowerCase();
+  if (/piz|pizza/.test(text)) return { key: 'treat', label: 'Treat' };
+  if (/fish|salmon|fsh|cod|tilapia/.test(text)) return { key: 'fish', label: 'Fish' };
+  if (/gosht|mutton|beef|lamb|goat|steak|keema|kofta|nihari|shami|istu|kabuli|burger/.test(text)) return { key: 'redmeat', label: 'Red Meat' };
+  if (/chicken|chk|tikka|tehri|yakhni|karachi|sindhi|bombay|hyderabadi|stir-fry|soup|biryani/.test(text)) return { key: 'chicken', label: 'Chicken' };
+  return { key: 'veg', label: 'Veg/Daal' };
+}
+
+function getSlotDisplay(slot) {
+  if (!slot) return null;
+  const isLeftover = slot.slot_type === 'L';
+  const isBatch = slot.slot_type === 'B';
+  let refSlot = slot;
+  if (isLeftover) {
+    const prev = getSlot((Number(slot.slot_index) + 41) % 42);
+    if (prev) refSlot = prev;
+  }
+  const dish = getDish(refSlot.dish_id) || { dish_id: refSlot.dish_id, name: refSlot.dish_id, icon: '🍽️', typical_minutes: 40, effort: 2, health: 2, dish_flags: '' };
+  const type = getType(refSlot.dish_id, refSlot.type_id) || { type_id: refSlot.type_id, type_name: 'Standard', minutes: dish.typical_minutes, type_flags: '', ingredients: '', steps: '', notes_links: '' };
+  const flags = new Set((String(dish.dish_flags || '') + ',' + String(type.type_flags || '')).split(/[\s,]+/).map(s => s.trim().toUpperCase()).filter(Boolean));
+  const protein = isLeftover ? { key: 'leftover', label: 'Leftover' } : getProteinCategory(dish, type);
+
+  // Healthy side lookup
+  const side = slot.side_id ? getSide(slot.side_id) : null;
+  const sideType = String(slot.side_slot_type || '').trim(); // '2D', 'L2', ''
+
+  return {
+    slot, dish, type, isLeftover, isBatch, protein, side, sideType,
+    title: isLeftover ? `Leftover ${dish.name}` : dish.name,
+    subtitle: (type.type_name && type.type_name !== 'Standard') ? type.type_name : '',
+    minutes: isLeftover ? 10 : (type.minutes || dish.typical_minutes || 40),
+    effort: isLeftover ? 1 : (dish.effort || 2),
+    hasPrep: !isLeftover && flags.has('P'),
+    hasGF: !isLeftover && flags.has('G')
+  };
+}
+
+function getDishStats(dishId) {
+  const entries = state.log.filter(l => l.dish_id === dishId);
+  if (!entries.length) return { count: 0, avg: 0, daysAgo: null };
+  const sum = entries.reduce((a, b) => a + (Number(b.stars) || 0), 0);
+  let latest = 0;
+  entries.forEach(e => { const t = new Date(e.timestamp).getTime(); if (!isNaN(t) && t > latest) latest = t; });
+  const daysAgo = latest ? Math.max(0, Math.floor((todayMidnight() - new Date(new Date(latest).getFullYear(), new Date(latest).getMonth(), new Date(latest).getDate())) / 86400000)) : null;
+  return { count: entries.length, avg: sum / entries.length, daysAgo };
+}
+
+function getLogsForDate(dateObj) {
+  const ymd = formatYMD(dateObj);
+  return state.log.filter(l => { const d = new Date(l.timestamp); return !isNaN(d) && formatYMD(d) === ymd; });
+}
+
+/* ==================== API ==================== */
+
+function setSyncUI(status, text) {
+  const dot = document.getElementById('syncDot');
+  const txt = document.getElementById('syncText');
+  if (dot) dot.className = 'status-dot' + (status === 'syncing' ? ' syncing' : status === 'offline' ? ' offline' : '');
+  if (txt) txt.textContent = text;
+}
+
+/* ==================== FAVORITES (SYNCED VIA SETTINGS TAB — ZERO EXTRA TABS) ==================== */
+
+function loadLocalFavs() {
+  try {
+    const raw = localStorage.getItem(LS_FAVS);
+    if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr)) return new Set(arr); }
+  } catch (e) {}
+  return new Set();
+}
+let favSet = loadLocalFavs();
+
+function hydrateFavsFromSettings() {
+  const raw = state.settings && state.settings.favorites_json;
+  if (!raw) return;
+  try {
+    const arr = JSON.parse(raw);
+    if (Array.isArray(arr)) {
+      favSet = new Set(arr);
+      localStorage.setItem(LS_FAVS, JSON.stringify(Array.from(favSet)));
+    }
+  } catch (e) {}
+}
+
+function hydrateFallbackOverridesFromSettings(serverOverrides) {
+  let merged = (serverOverrides && typeof serverOverrides === 'object') ? { ...serverOverrides } : {};
+  const raw = state.settings && state.settings.day_overrides_json;
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        // Sheet DayOverrides tab takes priority over fallback settings copy if present
+        merged = { ...parsed, ...merged };
+      }
+    } catch (e) {}
+  }
+  return merged;
+}
+
+function recipeFavKey(dishId, typeId) { return `recipe:${dishId}/${typeId}`; }
+function sideFavKey(sideId) { return `side:${sideId}`; }
+function isRecipeFav(dishId, typeId) { return favSet.has(recipeFavKey(dishId, typeId)); }
+function isAnyDishStyleFav(dishId) {
+  return getTypesForDish(dishId).some(t => favSet.has(recipeFavKey(dishId, t.type_id)));
+}
+function isSideFav(sideId) { return favSet.has(sideFavKey(sideId)); }
+
+async function persistFavorites() {
+  const arr = Array.from(favSet);
+  localStorage.setItem(LS_FAVS, JSON.stringify(arr));
+  if (!state.settings) state.settings = {};
+  state.settings.favorites_json = JSON.stringify(arr);
+  saveCachedState();
+  await apiPost('updateSetting', { key: 'favorites_json', value: state.settings.favorites_json });
+}
+
+function toggleRecipeFavorite(dishId, typeId, ev) {
+  if (ev) ev.stopPropagation();
+  const key = recipeFavKey(dishId, typeId);
+  const dish = getDish(dishId);
+  const type = getType(dishId, typeId);
+  if (favSet.has(key)) {
+    favSet.delete(key);
+    toast(`Removed ${dish ? dish.name : 'recipe'} from Favorites`);
+  } else {
+    favSet.add(key);
+    const lbl = dish ? (type && type.type_name !== 'Standard' ? `${dish.name} (${type.type_name})` : dish.name) : 'Recipe';
+    toast(`❤️ Saved ${lbl} to Favorites`);
+  }
+  persistFavorites();
+  render();
+  // Refresh open modals cleanly if open
+  if (document.querySelector('.recipe-hero') && ui.recipe.dishId === dishId && ui.recipe.typeId === typeId) {
+    renderRecipeModal();
+  }
+}
+
+function toggleDishDefaultFavorite(dishId, ev) {
+  if (ev) ev.stopPropagation();
+  const types = getTypesForDish(dishId);
+  if (!types.length) return;
+  const favTypes = types.filter(t => favSet.has(recipeFavKey(dishId, t.type_id)));
+  if (favTypes.length) {
+    favTypes.forEach(t => favSet.delete(recipeFavKey(dishId, t.type_id)));
+    const dish = getDish(dishId);
+    toast(`Removed ${dish ? dish.name : 'dish'} from Favorites`);
+  } else {
+    favSet.add(recipeFavKey(dishId, types[0].type_id));
+    const dish = getDish(dishId);
+    toast(`❤️ Saved ${dish ? dish.name : 'dish'} to Favorites`);
+  }
+  persistFavorites();
+  render();
+}
+
+function toggleSideFavorite(sideId, ev, reopenModal = false) {
+  if (ev) ev.stopPropagation();
+  const key = sideFavKey(sideId);
+  const s = getSide(sideId);
+  if (favSet.has(key)) {
+    favSet.delete(key);
+    toast(`Removed ${s ? s.name : 'side'} from Favorites`);
+  } else {
+    favSet.add(key);
+    toast(`❤️ Saved ${s ? s.name : 'side'} to Favorites`);
+  }
+  persistFavorites();
+  render();
+  if (reopenModal) openSideRecipeModal(sideId);
+}
+
+/* ==================== WRITE-SAFE SYNC ENGINE ==================== */
+
+let pendingWrites = 0;
+let lastWriteFinishedAt = 0;
+
+async function syncNow(showToastMsg = false) {
+  if (!cfg.apiUrl) { setSyncUI('offline', 'Not connected'); return; }
+  // Never let a background poll overwrite an active or just-finished user edit!
+  if (!showToastMsg && (pendingWrites > 0 || (Date.now() - lastWriteFinishedAt) < 5000)) {
+    return;
+  }
+  setSyncUI('syncing', 'Syncing…');
+  try {
+    const sep = cfg.apiUrl.includes('?') ? '&' : '?';
+    const url = `${cfg.apiUrl}${sep}action=state&token=${encodeURIComponent(cfg.token || '')}&_=${Date.now()}`;
+    const res = await fetch(url, { redirect: 'follow' });
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error || 'Sync failed');
+    // If a write started while this GET was in flight, discard stale GET so user's edit isn't clobbered
+    if (!showToastMsg && pendingWrites > 0) return;
+    const prevOverrides = state.dayOverrides || {};
+    state = {
+      ...json.data,
+      sides: json.data.sides || [],
+      shopExtras: json.data.shopExtras || [],
+      dayOverrides: json.data.dayOverrides !== undefined ? (json.data.dayOverrides || {}) : prevOverrides
+    };
+    state.dayOverrides = hydrateFallbackOverridesFromSettings(
+      json.data.dayOverrides !== undefined ? json.data.dayOverrides : prevOverrides
+    );
+    hydrateFavsFromSettings();
+    saveCachedState();
+    setSyncUI('ok', 'Synced');
+    if (showToastMsg) toast('Synced with Google Sheet');
+    render();
+  } catch (err) {
+    setSyncUI('offline', 'Offline cache');
+    if (showToastMsg) toast('Sync failed: ' + err.message);
+  }
+}
+
+async function apiPost(action, data, silentOnUnknown = false) {
+  if (!cfg.apiUrl) { toast('Connect your Google Sheet in Log & More first'); return { ok: false, error: 'Not connected' }; }
+  pendingWrites++;
+  setSyncUI('syncing', 'Saving…');
+  try {
+    const res = await fetch(cfg.apiUrl, {
+      method: 'POST', redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ token: cfg.token || '', action, data })
+    });
+    const json = await res.json();
+    if (!json.ok) {
+      if (silentOnUnknown && /Unknown POST action/i.test(json.error || '')) {
+        return { ok: false, unknownAction: true, error: json.error };
+      }
+      throw new Error(json.error || 'Save failed');
+    }
+    setSyncUI('ok', 'Synced');
+    return json;
+  } catch (err) {
+    setSyncUI('offline', 'Save error');
+    toast('Save failed: ' + err.message);
+    return { ok: false, error: err.message };
+  } finally {
+    pendingWrites = Math.max(0, pendingWrites - 1);
+    lastWriteFinishedAt = Date.now();
+  }
+}
+
+/* ==================== INGREDIENT PARSER & SHOPPING LIST ==================== */
+
+function parseNumberToken(str) {
+  const s = str.trim();
+  if (/^\d+\s+\d+\/\d+$/.test(s)) { const [w, f] = s.split(/\s+/); const [n, d] = f.split('/'); return Number(w) + Number(n) / Number(d); }
+  if (/^\d+\/\d+$/.test(s)) { const [n, d] = s.split('/'); return Number(n) / Number(d); }
+  if (/^\d+(\.\d+)?$/.test(s)) return Number(s);
+  return null;
+}
+
+function formatQty(num) {
+  if (num === null || num === undefined) return '';
+  const rounded = Math.round(num * 100) / 100;
+  const fracMap = { 0.25: '1/4', 0.33: '1/3', 0.5: '1/2', 0.67: '2/3', 0.75: '3/4' };
+  const whole = Math.floor(rounded);
+  const rem = Math.round((rounded - whole) * 100) / 100;
+  if (rem === 0) return String(whole);
+  if (fracMap[rem]) return whole > 0 ? `${whole} ${fracMap[rem]}` : fracMap[rem];
+  return String(rounded);
+}
+
+function parseIngredientLine(rawLine) {
+  let line = String(rawLine || '').trim().replace(/^[-•*]\s*/, '');
+  if (!line) return null;
+  let pantry = false;
+  if (line.startsWith('~')) { pantry = true; line = line.slice(1).trim(); }
+  let qty = null, rest = line;
+  const mMixed = line.match(/^(\d+\s+\d+\/\d+)\s+(.*)$/);
+  const mSingle = line.match(/^(\d+\/\d+|\d+(?:\.\d+)?)\s+(.*)$/);
+  if (mMixed) { qty = parseNumberToken(mMixed[1]); rest = mMixed[2].trim(); }
+  else if (mSingle) { qty = parseNumberToken(mSingle[1]); rest = mSingle[2].trim(); }
+  let unit = '', name = rest;
+  if (qty !== null) {
+    const parts = rest.split(/\s+/);
+    const firstLower = (parts[0] || '').toLowerCase().replace(/\.$/, '');
+    if (UNITS_SET.has(firstLower) && parts.length > 1) {
+      unit = UNIT_SINGULAR[firstLower] || firstLower;
+      name = parts.slice(1).join(' ').trim();
+    }
+  }
+  return { qty, unit, name: name || line, pantry };
+}
+
+function slugKey(str) { return str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+
+function classifyGroceryItem(name, isPantry) {
+  if (isPantry) return 'pantry';
+  const n = name.toLowerCase();
+  if (/(chicken|beef|mutton|lamb|goat|mince|steak|chops|shank|fish|salmon|cod|tilapia|basa|prawn|shrimp|tuna|turkey)/.test(n)) return 'meat';
+  if (/(yogurt|milk|butter|cream|mozzarella|cheddar|cheese|paneer|egg|feta|parmesan|labneh)/.test(n)) return 'dairy';
+  if (/(onion|tomato|potato|garlic|ginger|chilli|coriander|mint|lemon|lime|carrot|pea|broccoli|spinach|palak|cauliflower|okra|bhindi|capsicum|pepper|cucumber|salad|lettuce|romaine|pickle|asparagus|green bean|celery|methi|fenugreek|dill|parsley|kaddu|squash|pumpkin|gourd|lauki|sweetcorn|corn|apple|banana|berr|orange|mango|watermelon|grape|pomegranate|avocado|beetroot|cabbage|radish|basil|eggplant|baingan|zucchini)/.test(n)) return 'produce';
+  return 'dry';
+}
+
+/* --- Smart Grocery Normalization (merges prep variants & singular/plural cleanly) --- */
+
+const PLURAL_TO_SINGULAR = {
+  onions: 'onion',
+  tomatoes: 'tomato',
+  potatoes: 'potato',
+  carrots: 'carrot',
+  lemons: 'lemon',
+  limes: 'lime',
+  eggs: 'egg',
+  cucumbers: 'cucumber',
+  chillies: 'chilli',
+  chilies: 'chilli',
+  capsicums: 'capsicum',
+  cloves: 'clove',
+  stalks: 'stalk',
+  bananas: 'banana',
+  apples: 'apple',
+  oranges: 'orange',
+  radishes: 'radish',
+  avocados: 'avocado',
+  beetroots: 'beetroot',
+  dates: 'date',
+  plums: 'plum',
+  steaks: 'steak',
+  fillets: 'fillet',
+  chops: 'chop',
+  bases: 'base',
+  thighs: 'thigh',
+  breasts: 'breast',
+  drumsticks: 'drumstick',
+  peppers: 'pepper'
+};
+
+function normalizeForShopping(parsed) {
+  const raw = String(parsed.name || '').trim();
+  const needsGfCheck = /gluten-free|check\s+(gf\s+)?label|check\s+gf/i.test(raw);
+
+  // 1) Strip complete parenthetical notes FIRST so commas inside (...) never leave broken parentheses!
+  let clean = raw.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+
+  // 2) Strip prep instructions after commas (e.g. "onions, finely sliced" -> "onions")
+  clean = clean.split(',')[0].trim();
+
+  // 3) Clean any stray unmatched brackets just in case
+  clean = clean.replace(/[()]/g, '').replace(/\s+/g, ' ').trim();
+
+  // 4) Remove leading size/state/prep modifiers that fragment identical produce/groceries
+  clean = clean.replace(/^(large|medium|small|ripe|crisp|boiled|cooked|chilled|thick|thin|freshly\s+cracked|finely\s+\w+|thinly\s+\w+|roughly\s+\w+|coarsely\s+\w+|lightly\s+\w+|fresh\s+baby|baby\s+fresh)\s+/i, '').trim();
+  clean = clean.replace(/^(large|medium|small|ripe|crisp)\s+/i, '').trim();
+  clean = clean.replace(/\s+(finely|thinly|roughly|coarsely|lightly)?\s*(sliced|diced|chopped|cubed|halved|quartered|minced|grated|julienned|slit|shredded|peeled|deseeded|whisked|beaten|pureed|smashed|crushed|soaked|drained|rinsed|washed)$/i, '').trim();
+
+  // 5) Normalize common trailing plurals
+  const words = clean.split(/\s+/);
+  if (words.length) {
+    const lastLow = words[words.length - 1].toLowerCase();
+    if (PLURAL_TO_SINGULAR[lastLow]) {
+      words[words.length - 1] = PLURAL_TO_SINGULAR[lastLow];
+    }
+    clean = words.join(' ');
+  }
+
+  // 6) Canonicalize common desi grocery synonyms
+  let unit = String(parsed.unit || '').toLowerCase();
+  const low = clean.toLowerCase();
+  if (low === 'garlic clove' && !unit) { unit = 'clove'; clean = 'garlic'; }
+  else if (low === 'celery stalk' && !unit) { unit = 'stalk'; clean = 'celery'; }
+  else if (low === 'fresh ginger' || low === 'ginger root') { clean = 'ginger'; }
+  else if (low === 'coriander' && unit === 'bunch') { clean = 'fresh coriander'; }
+  else if (low === 'mint' && unit === 'bunch') { clean = 'fresh mint'; }
+  else if (low === 'mint leaves' && unit === 'bunch') { clean = 'fresh mint'; }
+  else if (low === 'fresh mint leaves') { clean = 'fresh mint'; }
+  else if (low === 'plain greek yogurt') { clean = 'Greek yogurt'; }
+  else if (low === 'baby spinach' || low === 'fresh baby spinach' || low === 'fresh spinach') { clean = 'fresh spinach'; }
+
+  const displayName = clean || raw;
+  return {
+    displayName,
+    normName: displayName.toLowerCase(),
+    unit,
+    needsGfCheck
+  };
+}
+
+function buildShoppingList() {
+  const offset = ui.shopWhich === 'next' ? 1 : 0;
+  const monday = getMondayOfWeek(offset);
+  const daysCount = ui.shopIncludeWeekend ? 7 : 5;
+  const weekStartStr = formatYYYYMMDD(monday);
+  const endDate = addDays(monday, daysCount - 1);
+  const weekNum = Math.floor(getSlotIndexForDate(monday) / 7) + 1;
+
+  const mainMap = new Map();
+  const sideMap = new Map();
+  const missing = [];
+
+  const ingestInto = (targetMap, prefix, rawIng, mult, sourceLabel) => {
+    rawIng.split(/\r?\n/).forEach(line => {
+      const parsed = parseIngredientLine(line);
+      if (!parsed) return;
+      const norm = normalizeForShopping(parsed);
+      const normKey = `${norm.normName}|${norm.unit}|${parsed.pantry ? 'P' : 'S'}`;
+      const itemKey = `${prefix}_${slugKey(normKey)}_${weekStartStr}`;
+      if (!targetMap.has(normKey)) {
+        targetMap.set(normKey, {
+          itemKey, weekStartStr,
+          name: norm.displayName,
+          unit: norm.unit,
+          pantry: parsed.pantry,
+          needsGfCheck: norm.needsGfCheck,
+          category: classifyGroceryItem(norm.displayName, parsed.pantry),
+          qty: parsed.qty !== null ? parsed.qty * mult : null,
+          sources: sourceLabel ? [sourceLabel] : []
+        });
+      } else {
+        const ex = targetMap.get(normKey);
+        if (ex.qty !== null && parsed.qty !== null) ex.qty += parsed.qty * mult;
+        if (norm.needsGfCheck) ex.needsGfCheck = true;
+        if (sourceLabel && !ex.sources.includes(sourceLabel)) ex.sources.push(sourceLabel);
+      }
+    });
+  };
+
+  const skippedDays = [];
+  for (let i = 0; i < daysCount; i++) {
+    const d = addDays(monday, i);
+    const info = getSlotDisplay(getSlot(getSlotIndexForDate(d)));
+    if (!info) continue;
+    const ov = getDayOverride(d);
+
+    if (ov) {
+      skippedDays.push(`${formatPrettyDate(d, true)}: ${ov.label}`);
+      if (ui.shopIncludeSides && !ov.skip_side && info.side && info.sideType !== 'L2') {
+        const sIng = String(info.side.ingredients || '').trim();
+        if (sIng) ingestInto(sideMap, 's', sIng, 1, info.side.name);
+      }
+      continue;
+    }
+
+    // Main dish ingredients -> mainMap
+    if (!info.isLeftover) {
+      const rawIng = String(info.type.ingredients || '').trim();
+      const dishLabel = info.subtitle ? `${info.dish.name} (${info.subtitle})` : info.dish.name;
+      if (!rawIng) {
+        if (!missing.includes(dishLabel)) missing.push(dishLabel);
+      } else {
+        ingestInto(mainMap, 'm', rawIng, info.isBatch ? 2 : 1, info.isBatch ? `${dishLabel} 2×` : dishLabel);
+      }
+    }
+
+    // Healthy Side / Salad / Shake ingredients -> sideMap (skip Day 2 'L2')
+    if (ui.shopIncludeSides && info.side && info.sideType !== 'L2') {
+      const sIng = String(info.side.ingredients || '').trim();
+      if (sIng) ingestInto(sideMap, 's', sIng, 1, info.side.name);
+    }
+  }
+
+  const mainItems = Array.from(mainMap.values()).sort((a, b) => a.name.localeCompare(b.name));
+  const sideItems = Array.from(sideMap.values()).sort((a, b) => a.name.localeCompare(b.name));
+  const extras = (state.shopExtras || []).filter(x => String(x.week_start) === weekStartStr);
+  return { monday, endDate, weekStartStr, weekNum, mainItems, sideItems, missing, extras, skippedDays };
+}
+
+function copyUncheckedShopList(mode = 'keep') {
+  const shop = buildShoppingList();
+  const uncheckedMain = shop.mainItems.filter(it => !state.shopTicks[`${it.weekStartStr}::${it.itemKey}`]);
+  const uncheckedSides = shop.sideItems.filter(it => !state.shopTicks[`${it.weekStartStr}::${it.itemKey}`]);
+  const uncheckedExtras = shop.extras.filter(x => !x.bought);
+
+  if (!uncheckedMain.length && !uncheckedSides.length && !uncheckedExtras.length) {
+    toast('Everything is already checked off!');
+    return;
+  }
+
+  const fmtItem = (it) => {
+    const qtyStr = it.qty !== null ? `${formatQty(it.qty)}${it.unit ? ' ' + it.unit : ''} ` : '';
+    const gfStr = it.needsGfCheck ? ' [check GF]' : '';
+    return `${qtyStr}${it.name}${gfStr}`.trim();
+  };
+
+  let out = '';
+  const order = ['produce', 'meat', 'dairy', 'dry', 'pantry'];
+  if (mode === 'keep') {
+    const lines = [];
+    if (uncheckedMain.length) {
+      lines.push('--- MAIN MEALS ---');
+      order.forEach(cat => uncheckedMain.filter(x => x.category === cat).forEach(it => lines.push(fmtItem(it))));
+    }
+    if (uncheckedSides.length) {
+      lines.push('--- SALADS, SHAKES & SNACKS ---');
+      order.forEach(cat => uncheckedSides.filter(x => x.category === cat).forEach(it => lines.push(fmtItem(it))));
+    }
+    if (uncheckedExtras.length) {
+      lines.push('--- CUSTOM EXTRAS ---');
+      uncheckedExtras.forEach(x => lines.push(`${x.qty ? x.qty + ' ' : ''}${x.item_name}`.trim()));
+    }
+    out = lines.join('\n');
+  } else {
+    const rangeText = `${formatPrettyDate(shop.monday, false)} – ${formatPrettyDate(shop.endDate, false)}`;
+    const cats = [
+      { key: 'produce', label: '🥦 Produce' },
+      { key: 'meat',    label: '🥩 Meat & Seafood' },
+      { key: 'dairy',   label: '🧀 Dairy & Eggs' },
+      { key: 'dry',     label: '🌾 Grains, Lentils & Dry' },
+      { key: 'pantry',  label: '🧂 Check Pantry' }
+    ];
+    const parts = [`*🛒 Shopping List (${rangeText} · W${shop.weekNum})*`];
+    if (uncheckedMain.length) {
+      parts.push(`\n*🍛 MAIN MEALS*`);
+      cats.forEach(c => {
+        const items = uncheckedMain.filter(x => x.category === c.key);
+        if (!items.length) return;
+        parts.push(`_${c.label}_`);
+        items.forEach(it => parts.push(`• ${fmtItem(it)}`));
+      });
+    }
+    if (uncheckedSides.length) {
+      parts.push(`\n*🥗 SALADS, SHAKES & SNACKS*`);
+      cats.forEach(c => {
+        const items = uncheckedSides.filter(x => x.category === c.key);
+        if (!items.length) return;
+        parts.push(`_${c.label}_`);
+        items.forEach(it => parts.push(`• ${fmtItem(it)}`));
+      });
+    }
+    if (uncheckedExtras.length) {
+      parts.push(`\n*📝 CUSTOM EXTRAS*`);
+      uncheckedExtras.forEach(x => parts.push(`• ${x.qty ? x.qty + ' ' : ''}${x.item_name}`));
+    }
+    out = parts.join('\n');
+  }
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(out).then(() => {
+      toast(mode === 'keep'
+        ? '📋 Copied! Paste in Google Keep → tap + → Checkboxes'
+        : '💬 Unchecked list copied for WhatsApp / Texts!');
+    });
+  } else {
+    prompt(mode === 'keep' ? 'Copy for Google Keep:' : 'Copy for WhatsApp:', out);
+  }
+}
+
+/* ==================== RENDERING HELPERS ==================== */
+
+function esc(str) { return String(str ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+function linkify(text) { return esc(text).replace(/(https?:\/\/[^\s<]+)/g, url => `<a href="${url}" target="_blank" rel="noopener">${url}</a>`).replace(/\n/g, '<br>'); }
+function renderHearts(h) { const n = Math.max(1, Math.min(3, Number(h) || 2)); return `<span style="color:#d6457a">${'♥'.repeat(n)}</span><span style="color:#d2d2d7">${'♥'.repeat(3 - n)}</span>`; }
+function renderEffortDots(e) {
+  const n = Math.max(1, Math.min(3, Number(e) || 2));
+  return `<span class="effort-dots" title="Effort ${n}/3">${[1,2,3].map(i => `<span class="e-dot ${i <= n ? 'on-' + n : ''}"></span>`).join('')}</span>`;
+}
+
+function switchTab(tab) {
+  ui.tab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  render();
+}
+
+function renderTopRight() {
+  const el = document.getElementById('topRightControls');
+  if (!el) return;
+  if (ui.tab === 'menu' && state.plan.length) {
+    const curW = Math.floor(getTodayIndex() / 7) + 1;
+    const isCur = (ui.viewWeek || curW) === curW;
+    el.innerHTML = `
+      <button class="nav-pill" onclick="changeWeek(-1)">← Prev</button>
+      <button class="nav-pill ${isCur ? 'amber' : ''}" onclick="ui.viewWeek=${curW};render()">This Week</button>
+      <button class="nav-pill" onclick="changeWeek(1)">Next →</button>
+    `;
+  } else if (ui.tab === 'dishes') {
+    el.innerHTML = ui.libMode === 'dishes'
+      ? `<button class="nav-pill amber" onclick="openAddDishModal()">+ Add Dish</button>`
+      : `<button class="nav-pill amber" onclick="openAddSideModal()">+ Add Side/Snack</button>`;
+  } else {
+    el.innerHTML = `<button class="nav-pill" onclick="syncNow(true)">↻ Sync</button>`;
+  }
+}
+
+function renderHeaderTimers() {
+  const el = document.getElementById('headerTimers');
+  const alarmEl = document.getElementById('alarmRoot');
+  const ct = ui.customTimer;
+  if (el) {
+    let pills = '';
+    if ((ct.running || ct.ringing) && (ui.tab !== 'menu' || ct.ringing)) {
+      pills += `
+        <span class="hdr-timer ${ct.ringing ? 'done' : ''}" onclick="${ct.ringing ? 'stopCustomTimerAlarm()' : 'toggleCustomTimer()'}" title="Kitchen Timer — tap to pause/silence">
+          ⏱ Kitchen ${ct.ringing ? 'DONE!' : formatDigitalHMS(ct.remainingSec)}
+        </span>
+      `;
+    }
+    pills += ui.timers.map(t => `
+      <span class="hdr-timer ${t.ringing || t.remainingSec === 0 ? 'done' : ''}" onclick="toggleTimer('${t.id}')" title="Tap to pause/resume or dismiss">
+        ⏱ ${esc(t.label)} ${t.remainingSec === 0 ? 'DONE!' : formatTimerClock(t.remainingSec)}
+      </span>
+    `).join('');
+    el.innerHTML = pills;
+  }
+  const ringingNames = [];
+  if (ct.ringing) ringingNames.push('Kitchen Timer');
+  ui.timers.filter(t => t.ringing).forEach(t => ringingNames.push(t.label));
+  if (ui.testingAlarm) ringingNames.push('Alarm Sound Test');
+
+  if (alarmEl) {
+    alarmEl.innerHTML = ringingNames.length ? `
+      <div class="alarm-banner">
+        <span>🔔 ${ui.testingAlarm && ringingNames.length === 1 ? 'Testing Kitchen Alarm Ring…' : 'Timer Finished: ' + esc(ringingNames.join(', '))}</span>
+        <button class="btn btn-xs" style="background:#fff;color:#b71c1c" onclick="dismissRingingTimers()">🔇 Silence &amp; Stop</button>
+      </div>
+    ` : '';
+  }
+}
+
+function render() {
+  renderTopRight();
+  renderHeaderTimers();
+  const root = document.getElementById('app');
+  if (!cfg.apiUrl && !state.dishes.length) { root.innerHTML = renderSetupHero(); return; }
+  if (ui.tab === 'menu') root.innerHTML = renderMenuTab();
+  else if (ui.tab === 'dishes') root.innerHTML = renderDishesTab();
+  else if (ui.tab === 'shop') root.innerHTML = renderShopTab();
+  else root.innerHTML = renderMoreTab();
+}
+
+function renderSetupHero() {
+  return `
+    <div style="max-width:540px;margin:24px auto">
+      <div class="card">
+        <h1 class="page-title" style="margin-bottom:8px">Connect Kitchen Menu</h1>
+        <p class="muted" style="margin-top:0">Paste your Apps Script Web App URL and secret passphrase once.</p>
+        <div class="field"><label>Apps Script Web App URL</label><input id="setupUrl" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(cfg.apiUrl)}" /></div>
+        <div class="field"><label>Secret Passphrase</label><input id="setupToken" placeholder="Matches SECRET_TOKEN in Code.gs" value="${esc(cfg.token)}" /></div>
+        <div class="field"><label>Device Name</label><input id="setupUser" placeholder="Kitchen iPad / Umair / Maham" value="${esc(getDeviceName())}" /></div>
+        <button class="btn btn-primary" style="width:100%" onclick="saveConnection('setupUrl','setupToken','setupUser')">Connect &amp; Load Menu</button>
+      </div>
+    </div>
+  `;
+}
+
+/* ==================== TAB 1: FLAGSHIP IPAD MENU DISPLAY ==================== */
+
+function renderMenuTab() {
+  const todayIdx = getTodayIndex();
+  const currentWeek = Math.floor(todayIdx / 7) + 1;
+  if (!ui.viewWeek) ui.viewWeek = currentWeek;
+
+  const todayDate = todayMidnight();
+  const todayYmd = formatYMD(todayDate);
+  const tomorrowDate = addDays(todayDate, 1);
+  const todayOv = getDayOverride(todayYmd);
+  const tomorrowOv = getDayOverride(tomorrowDate);
+  const todayInfo = getSlotDisplay(getSlot(todayIdx));
+  const tomorrowInfo = getSlotDisplay(getSlot((todayIdx + 1) % 42));
+  const todayLogs = getLogsForDate(todayDate);
+
+  let html = `<div class="today-row">`;
+
+  if (todayOv && todayInfo) {
+    html += `
+      <section class="today-strip" style="background:linear-gradient(135deg,#243447 0%,#30475e 100%)">
+        <div class="today-left">
+          <div class="today-emoji">${esc(todayOv.icon || '🍽️')}</div>
+          <div class="today-info">
+            <div class="today-kicker">
+              <span>Today · ${esc(formatPrettyDate(todayDate, true))}</span>
+              <span class="badge badge-batch">No Cooking Today</span>
+            </div>
+            <div class="today-title">
+              <span>${esc(todayOv.label)}</span>
+              ${todayOv.notes ? `<span style="font-weight:500;color:#d0dce8;font-size:14px">· ${esc(todayOv.notes)}</span>` : ''}
+            </div>
+            <div class="today-side-note" style="color:#b8d4f0">Planned meal (${esc(todayInfo.title)}) stays saved for next cycle</div>
+          </div>
+        </div>
+        <div class="today-actions">
+          <button class="btn btn-primary btn-xs" onclick="clearDayOverride('${todayYmd}')">↺ Restore Meal</button>
+          <button class="btn btn-dark-ghost btn-xs" onclick="openOverrideModal(${todayIdx},'${todayYmd}')">✎ Edit Note</button>
+        </div>
+      </section>
+    `;
+  } else if (todayInfo) {
+    const sideText = todayInfo.side
+      ? `${todayInfo.side.icon} ${todayInfo.sideType === 'L2' ? 'Day 2: ' : 'Side: '}${todayInfo.side.name}`
+      : '';
+    html += `
+      <section class="today-strip">
+        <div class="today-left">
+          <div class="today-emoji">${esc(todayInfo.dish.icon || '🍽️')}</div>
+          <div class="today-info">
+            <div class="today-kicker">
+              <span>Today · ${esc(formatPrettyDate(todayDate, true))}</span>
+              <span>· Week ${currentWeek}/6</span>
+              ${todayLogs.length ? `<span class="badge badge-leftover">✓ Logged</span>` : ''}
+            </div>
+            <div class="today-title">
+              <span>${esc(todayInfo.title)}</span>
+              ${todayInfo.subtitle ? `<span style="font-weight:500;color:#b8b8be;font-size:14.5px">· ${esc(todayInfo.subtitle)}</span>` : ''}
+              <span class="badge">${todayInfo.minutes}m</span>
+              ${todayInfo.isBatch ? '<span class="badge badge-batch">Batch 2×</span>' : ''}
+              ${todayInfo.hasPrep ? '<span class="badge badge-prep">Prep</span>' : ''}
+              ${todayInfo.hasGF ? '<span class="badge badge-gf">GF</span>' : ''}
+            </div>
+            ${sideText ? `<div class="today-side-note">${esc(sideText)}</div>` : ''}
+          </div>
+        </div>
+        <div class="today-actions">
+          <button class="btn btn-primary btn-xs" onclick="openRecipeModal('${esc(todayInfo.dish.dish_id)}','${esc(todayInfo.type.type_id)}',${todayInfo.isBatch})">Recipe</button>
+          ${!todayInfo.isLeftover ? `<button class="btn btn-dark-ghost btn-xs" onclick="openRateModal('${esc(todayInfo.dish.dish_id)}','${esc(todayInfo.type.type_id)}','${esc(todayInfo.dish.dish_id)}')">✓ Log</button>` : ''}
+          <button class="btn btn-dark-ghost btn-xs" onclick="openSomethingElseModal('${esc(todayInfo.dish.dish_id)}')">Cooked else</button>
+          <button class="btn btn-dark-ghost btn-xs" onclick="openOverrideModal(${todayIdx},'${todayYmd}')" title="Eating out, takeout, or visiting friends today">🍽️ Out</button>
+          <button class="btn btn-dark-ghost btn-xs" onclick="jumpToEasyDishes()">Easy?</button>
+        </div>
+      </section>
+    `;
+  }
+
+  html += renderMainDigitalTimer();
+
+  if (tomorrowInfo && tomorrowInfo.hasPrep && !tomorrowOv) {
+    const tName = tomorrowInfo.subtitle ? `${tomorrowInfo.dish.name} (${tomorrowInfo.subtitle})` : tomorrowInfo.dish.name;
+    html += `
+      <div class="prep-strip" onclick="openSlotModal(${(todayIdx + 1) % 42})">
+        <div>
+          <div class="prep-strip-label">⏰ Prep tonight for tomorrow</div>
+          <div class="prep-strip-dish">${esc(tomorrowInfo.dish.icon)} ${esc(tName)}</div>
+        </div>
+        <span style="font-size:18px;font-weight:800">›</span>
+      </div>
+    `;
+  }
+  html += `</div>`;
+
+  // Compute weekly balance stats for the displayed week
+  const weekStartSlot = (ui.viewWeek - 1) * 7;
+  const wStart = getDateForDisplayedWeekDay(ui.viewWeek, 0);
+  const wEnd = getDateForDisplayedWeekDay(ui.viewWeek, 6);
+  const counts = { chicken: 0, redmeat: 0, fish: 0, veg: 0, treat: 0 };
+  for (let d = 0; d < 7; d++) {
+    const info = getSlotDisplay(getSlot(weekStartSlot + d));
+    if (info && !info.isLeftover && counts[info.protein.key] !== undefined) counts[info.protein.key]++;
+  }
+  const balParts = [];
+  if (counts.chicken) balParts.push(`${counts.chicken} Chicken`);
+  if (counts.redmeat) balParts.push(`${counts.redmeat} Red Meat`);
+  if (counts.fish) balParts.push(`${counts.fish} Fish`);
+  if (counts.veg) balParts.push(`${counts.veg} Veg/Daal`);
+  if (counts.treat) balParts.push(`${counts.treat} Treat`);
+
+  html += `
+    <div class="week-subbar">
+      <div class="week-pills">
+        ${[1,2,3,4,5,6].map(w => `
+          <button class="w-pill ${ui.viewWeek === w ? 'active' : ''} ${currentWeek === w ? 'is-cur' : ''}" onclick="ui.viewWeek=${w};render()">W${w}</button>
+        `).join('')}
+        <span class="small muted" style="margin-left:6px;font-weight:700">${esc(formatPrettyDate(wStart, false))} – ${esc(formatPrettyDate(wEnd, false))}${ui.viewWeek === currentWeek ? ' · Current' : ''}</span>
+      </div>
+      <div class="row-wrap">
+        ${balParts.length ? `<div class="balance-pill">${esc(balParts.join(' · '))}</div>` : ''}
+        ${(() => {
+          let ovCount = 0;
+          for (let d = 0; d < 7; d++) { if (getDayOverride(getDateForDisplayedWeekDay(ui.viewWeek, d))) ovCount++; }
+          return ovCount >= 5
+            ? `<button class="w-pill" style="background:#e8f2ff;border-color:#9bc5fa;color:#004b99" onclick="restoreWholeWeek(${ui.viewWeek})">↺ Restore W${ui.viewWeek}</button>`
+            : `<button class="w-pill" onclick="openSkipWeekModal(${ui.viewWeek})" title="Skip all 7 days of this week temporarily">✈️ Skip W${ui.viewWeek}</button>`;
+        })()}
+      </div>
+    </div>
+  `;
+
+  // 7-Column Single-Row Calendar Board (Main Dish + Healthy Side Card, ZERO footer bloat, ZERO logs on home!)
+  html += `<div class="board-card"><div class="week-board">`;
+  for (let d = 0; d < 7; d++) {
+    const idx = weekStartSlot + d;
+    const info = getSlotDisplay(getSlot(idx));
+    if (!info) continue;
+    const dateObj = getDateForDisplayedWeekDay(ui.viewWeek, d);
+    const dateYmd = formatYMD(dateObj);
+    const isToday = dateYmd === formatYMD(todayMidnight());
+    const ov = getDayOverride(dateYmd);
+    const logged = getLogsForDate(dateObj).length > 0;
+    const st = getDishStats(info.dish.dish_id);
+    const shortDate = dateObj.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+
+    const chips = [];
+    if (logged) chips.push(`<span class="mini-chip" style="background:#2f9e66" title="Logged">✓</span>`);
+    if (info.isBatch) chips.push(`<span class="mini-chip" style="background:#0071e3" title="Batch cook 2 days">2×</span>`);
+    if (info.hasPrep) chips.push(`<span class="mini-chip" style="background:#d9962b" title="Prep ahead">Prep</span>`);
+    if (info.hasGF) chips.push(`<span class="mini-chip" style="background:#c43c6d" title="GF swap">GF</span>`);
+
+    let sideHtml = '';
+    if (ov && ov.skip_side) {
+      sideHtml = `<div class="side-tile side-day2" onclick="openOverrideModal(${idx},'${dateYmd}')">
+        <div class="side-head"><span class="side-kicker">Skipped</span><span>—</span></div>
+        <div class="side-name muted" style="font-weight:600">No side needed</div>
+        <div class="side-foot">Excluded from shop</div>
+      </div>`;
+    } else if (info.side) {
+      const catLow = info.side.category.toLowerCase();
+      let sClass = '';
+      if (info.sideType === 'L2') sClass = 'side-day2';
+      else if (catLow.includes('juice') || catLow.includes('shake')) sClass = 'side-juice';
+      else if (catLow.includes('protein')) sClass = 'side-protein';
+
+      const sLabel = info.sideType === 'L2' ? 'Day 2 Ready' : (info.sideType === '2D' ? '2-Day Prep' : info.side.category);
+      sideHtml = `
+        <div class="side-tile ${sClass}" onclick="openSideSlotModal(${idx})">
+          <div class="side-head">
+            <span class="side-kicker">${esc(sLabel)}</span>
+            <span style="font-size:15px">${esc(info.side.icon || '🥗')}</span>
+          </div>
+          <div class="side-name">${esc(info.side.name)}</div>
+          <div class="side-foot">${info.sideType === 'L2' ? 'From fridge · 1m' : `⏱ ${info.side.prep_minutes}m`}</div>
+        </div>
+      `;
+    } else {
+      sideHtml = `<div class="side-tile side-empty" onclick="openSideSlotModal(${idx})">+ Add salad / shake</div>`;
+    }
+
+    const mainTileHtml = ov ? `
+      <div class="meal-tile cat-override" onclick="openSlotModal(${idx},'${dateYmd}')">
+        <div class="tile-top-bar">
+          <div class="tile-emoji">${esc(ov.icon || '🍽️')}</div>
+          <div class="corner-stack"><span class="mini-chip" style="background:#4b6482">Temp</span></div>
+        </div>
+        <div class="tile-dish">${esc(ov.label)}</div>
+        ${ov.notes ? `<div class="override-note">${esc(ov.notes)}</div>` : ''}
+        <div class="tile-meta">
+          <span class="tile-min">No cooking · Shop off</span>
+        </div>
+      </div>
+    ` : `
+      <div class="meal-tile cat-${info.protein.key}" onclick="openSlotModal(${idx},'${dateYmd}')">
+        <div class="tile-top-bar">
+          <div class="tile-emoji">${esc(info.dish.icon || '🍽️')}</div>
+          <div class="corner-stack">${chips.join('')}</div>
+        </div>
+        <div class="tile-dish">${esc(info.title)}</div>
+        ${info.subtitle ? `<div class="tile-sub">${esc(info.subtitle)}</div>` : ''}
+        <div class="tile-meta">
+          <span class="tile-min">⏱ ${info.minutes}m ${renderEffortDots(info.effort)}</span>
+          ${info.isLeftover
+            ? '<span class="badge badge-leftover">Leftover</span>'
+            : (st.count ? `<span style="font-size:11.5px;font-weight:800;color:#b88a12">★${st.avg.toFixed(1)}</span>` : '')}
+        </div>
+      </div>
+    `;
+
+    html += `
+      <div class="day-col ${isToday ? 'is-today' : ''}">
+        <div class="day-col-head">
+          <span class="day-col-name">
+            <span class="day-dot" style="background:${DAY_COLORS[d]}"></span>
+            ${DAY_NAMES[d]}, ${esc(shortDate)}
+          </span>
+        </div>
+        <div class="day-col-body">
+          ${mainTileHtml}
+          ${sideHtml}
+        </div>
+      </div>
+    `;
+  }
+  html += `</div></div>`;
+  return html;
+}
+
+function changeWeek(delta) {
+  let w = (ui.viewWeek || 1) + delta;
+  if (w < 1) w = 6;
+  if (w > 6) w = 1;
+  ui.viewWeek = w;
+  render();
+}
+function jumpToEasyDishes() { ui.libMode = 'dishes'; ui.effortFilter = 1; switchTab('dishes'); }
+
+/* ==================== TAB 2: LIBRARY (MAINS + 60 SIDES & SNACKS) ==================== */
+
+function renderDishesTab() {
+  const q = ui.dishSearch.trim().toLowerCase();
+  const favTotal = favSet.size;
+  const modeToggle = `
+    <div class="seg">
+      <button class="${ui.libMode === 'dishes' ? 'active' : ''}" onclick="ui.libMode='dishes';render()">Main Dishes (${state.dishes.length})</button>
+      <button class="${ui.libMode === 'sides' ? 'active' : ''}" onclick="ui.libMode='sides';render()">Salads &amp; Shakes (${(state.sides || []).length})</button>
+      <button class="${ui.libMode === 'favorites' ? 'active' : ''}" onclick="ui.libMode='favorites';render()">❤️ Favorites (${favTotal})</button>
+    </div>
+  `;
+
+  if (ui.libMode === 'favorites') {
+    const favRecipes = [];
+    const favSalads = [];
+    const favShakes = [];
+    const favSnacks = [];
+
+    favSet.forEach(key => {
+      if (key.startsWith('recipe:')) {
+        const [dId, tId] = key.slice(7).split('/');
+        const dish = getDish(dId);
+        const type = getType(dId, tId);
+        if (dish && type && (!q || dish.name.toLowerCase().includes(q) || type.type_name.toLowerCase().includes(q))) {
+          favRecipes.push({ dish, type });
+        }
+      } else if (key.startsWith('side:')) {
+        const s = getSide(key.slice(5));
+        if (s && (!q || s.name.toLowerCase().includes(q) || s.category.toLowerCase().includes(q))) {
+          const catLow = s.category.toLowerCase();
+          if (catLow.includes('salad')) favSalads.push(s);
+          else if (catLow.includes('juice') || catLow.includes('shake')) favShakes.push(s);
+          else favSnacks.push(s);
+        }
+      }
+    });
+
+    favRecipes.sort((a, b) => a.dish.name.localeCompare(b.dish.name));
+    favSalads.sort((a, b) => a.name.localeCompare(b.name));
+    favShakes.sort((a, b) => a.name.localeCompare(b.name));
+    favSnacks.sort((a, b) => a.name.localeCompare(b.name));
+
+    const renderFavSideGroup = (title, items) => {
+      if (!items.length) return '';
+      return `
+        <div class="fav-group-title">${title} (${items.length})</div>
+        <div class="dish-grid">
+          ${items.map(s => `
+            <div class="dish-card" onclick="openSideRecipeModal('${esc(s.side_id)}')">
+              <div class="effort-bar" style="background:${s.category.includes('Juice') ? '#2563eb' : s.category === 'Protein' ? '#7c3aed' : '#2f9e66'}"></div>
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                  <span style="font-size:24px">${esc(s.icon || '🥗')}</span>
+                  <div style="min-width:0">
+                    <div style="font-size:15px;font-weight:700;line-height:1.25">${esc(s.name)}</div>
+                    <div class="small muted">${esc(s.category)} · ${s.prep_minutes} min</div>
+                  </div>
+                </div>
+                <button class="fav-btn is-fav" onclick="toggleSideFavorite('${esc(s.side_id)}', event)" title="Remove from Favorites">♥</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    };
+
+    const hasAny = favRecipes.length || favSalads.length || favShakes.length || favSnacks.length;
+    return `
+      <div class="page-header">
+        <h1 class="page-title">❤️ Family Favorites</h1>
+        ${modeToggle}
+      </div>
+      <div class="search-box" style="margin-bottom:10px">
+        <span>🔍</span>
+        <input placeholder="Filter your favorites..." value="${esc(ui.dishSearch)}" oninput="ui.dishSearch=this.value;render()" />
+      </div>
+      ${!hasAny ? `
+        <div class="card" style="text-align:center;padding:34px 20px;margin-top:12px">
+          <div style="font-size:38px;margin-bottom:8px">🤍</div>
+          <div style="font-size:18px;font-weight:800;margin-bottom:6px">No favorites saved yet</div>
+          <p class="muted small" style="max-width:440px;margin:0 auto 14px">Tap the heart (♡) on any Main Recipe, Salad, Protein Shake, or Snack to build your top-hits collection — synced across your phones and kitchen iPad.</p>
+          <div class="row-wrap" style="justify-content:center">
+            <button class="btn btn-primary btn-sm" onclick="ui.libMode='dishes';render()">Browse Main Dishes</button>
+            <button class="btn btn-light btn-sm" onclick="ui.libMode='sides';render()">Browse Salads &amp; Shakes</button>
+          </div>
+        </div>
+      ` : `
+        ${favRecipes.length ? `
+          <div class="fav-group-title">🍛 Favorite Main Recipes (${favRecipes.length})</div>
+          <div class="dish-grid">
+            ${favRecipes.map(({ dish, type }) => `
+              <div class="dish-card" onclick="openRecipeModal('${esc(dish.dish_id)}','${esc(type.type_id)}',false)">
+                <div class="effort-bar" style="background:${EFFORT_COLORS[dish.effort] || '#d9962b'}"></div>
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+                  <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                    <span style="font-size:24px">${esc(dish.icon || '🍽️')}</span>
+                    <div style="min-width:0">
+                      <div style="font-size:15.5px;font-weight:700;line-height:1.22">${esc(dish.name)}</div>
+                      <div class="small muted">${type.type_name !== 'Standard' ? esc(type.type_name) + ' · ' : ''}${type.minutes} min</div>
+                    </div>
+                  </div>
+                  <button class="fav-btn is-fav" onclick="toggleRecipeFavorite('${esc(dish.dish_id)}','${esc(type.type_id)}', event)" title="Remove from Favorites">♥</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+        ${renderFavSideGroup('🥗 Favorite Salads', favSalads)}
+        ${renderFavSideGroup('🥤 Favorite Shakes & Juices', favShakes)}
+        ${renderFavSideGroup('💪 Favorite Protein & Light Snacks', favSnacks)}
+      `}
+    `;
+  }
+
+  if (ui.libMode === 'sides') {
+    const cats = ['All', 'Salad', 'Protein', 'Juice & Shake', 'Desi Side & Snack'];
+    const list = (state.sides || [])
+      .filter(s => (ui.sideCatFilter === 'All' || s.category === ui.sideCatFilter) && (!q || s.name.toLowerCase().includes(q)))
+      .slice().sort((a, b) => a.name.localeCompare(b.name));
+
+    return `
+      <div class="page-header">
+        <h1 class="page-title">Healthy Sides &amp; Snacks</h1>
+        ${modeToggle}
+      </div>
+      <div class="row-wrap" style="justify-content:space-between">
+        <div class="search-box"><span>🔍</span><input placeholder="Search salads, shakes, snacks..." value="${esc(ui.dishSearch)}" oninput="ui.dishSearch=this.value;render()" /></div>
+        <div class="seg">
+          ${cats.map(c => `<button class="${ui.sideCatFilter === c ? 'active' : ''}" onclick="ui.sideCatFilter='${c}';render()">${c}</button>`).join('')}
+        </div>
+      </div>
+      <div class="dish-grid">
+        ${list.map(s => {
+          const fav = isSideFav(s.side_id);
+          return `
+            <div class="dish-card" onclick="openSideRecipeModal('${esc(s.side_id)}')">
+              <div class="effort-bar" style="background:${s.category.includes('Juice') ? '#2563eb' : s.category === 'Protein' ? '#7c3aed' : '#2f9e66'}"></div>
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                  <span style="font-size:25px">${esc(s.icon || '🥗')}</span>
+                  <div style="min-width:0">
+                    <div style="font-size:15px;font-weight:700;line-height:1.25">${esc(s.name)}</div>
+                    <div class="small muted">${esc(s.category)} · ${s.prep_minutes} min</div>
+                  </div>
+                </div>
+                <button class="fav-btn ${fav ? 'is-fav' : ''}" onclick="toggleSideFavorite('${esc(s.side_id)}', event)" title="${fav ? 'Remove from Favorites' : 'Add to Favorites'}">${fav ? '♥' : '♡'}</button>
+              </div>
+              <div class="row-wrap small muted" style="margin-top:8px">
+                ${s.batch_days >= 2 ? '<span class="badge badge-leftover">2-Day Prep ✓</span>' : '<span class="badge">Fresh 1-Day</span>'}
+                <span class="badge">GF · Halal</span>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  const list = state.dishes
+    .filter(d => (!ui.effortFilter || Number(d.effort) === ui.effortFilter) && (!q || d.name.toLowerCase().includes(q)))
+    .slice().sort((a, b) => a.name.localeCompare(b.name));
+
+  return `
+    <div class="page-header">
+      <h1 class="page-title">Dish Library</h1>
+      ${modeToggle}
+    </div>
+    <div class="row-wrap" style="justify-content:space-between">
+      <div class="search-box"><span>🔍</span><input placeholder="Search main dishes..." value="${esc(ui.dishSearch)}" oninput="ui.dishSearch=this.value;render()" /></div>
+      <div class="seg">
+        ${[0,1,2,3].map(e => `
+          <button class="${ui.effortFilter === e ? 'active' : ''}" onclick="ui.effortFilter=${e};render()">
+            ${e === 0 ? 'All' : 'Effort ' + e + ' · ' + EFFORT_LABELS[e]}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+    <div class="dish-grid">
+      ${list.map(d => {
+        const types = getTypesForDish(d.dish_id);
+        const st = getDishStats(d.dish_id);
+        const fav = isAnyDishStyleFav(d.dish_id);
+        const readyCount = types.filter(t => String(t.ingredients || '').trim()).length;
+        const madeText = st.daysAgo === null ? 'Never made' : (st.daysAgo === 0 ? 'Made today' : `Made ${st.daysAgo}d ago`);
+        return `
+          <div class="dish-card" onclick="openDishModal('${esc(d.dish_id)}')">
+            <div class="effort-bar" style="background:${EFFORT_COLORS[d.effort] || '#d9962b'}"></div>
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                <span style="font-size:25px">${esc(d.icon || '🍽️')}</span>
+                <div style="min-width:0">
+                  <div style="font-size:15.5px;font-weight:700;line-height:1.22">${esc(d.name)}</div>
+                  <div class="small muted">${d.typical_minutes} min · ${types.length} ${types.length === 1 ? 'style' : 'styles'}</div>
+                </div>
+              </div>
+              <button class="fav-btn ${fav ? 'is-fav' : ''}" onclick="toggleDishDefaultFavorite('${esc(d.dish_id)}', event)" title="${fav ? 'Remove from Favorites' : 'Add to Favorites'}">${fav ? '♥' : '♡'}</button>
+            </div>
+            <div class="row-wrap small muted" style="margin-top:8px">
+              <span>${renderHearts(d.health)}</span>
+              ${st.count ? `<span style="color:#b88a12;font-weight:700">★ ${st.avg.toFixed(1)} (${st.count})</span>` : ''}
+              <span>· ${madeText}</span>
+              ${readyCount === types.length ? '<span class="badge badge-leftover">Recipe ✓</span>' : ''}
+              ${String(d.dish_flags || '').includes('G') ? '<span class="badge badge-gf">GF swap</span>' : ''}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+/* ==================== TAB 3: SIDE-BY-SIDE SHOPPING LIST + CUSTOM TABLE ==================== */
+
+function renderShopTab() {
+  const shop = buildShoppingList();
+  const q = ui.shopSearch.trim().toLowerCase();
+  const matchQ = it => !q || it.name.toLowerCase().includes(q) || (it.sources || []).some(s => s.toLowerCase().includes(q));
+  const filteredMain = shop.mainItems.filter(matchQ);
+  const filteredSides = shop.sideItems.filter(matchQ);
+
+  const totalCount = shop.mainItems.length + shop.sideItems.length + shop.extras.length;
+  const checkedCount = shop.mainItems.filter(it => !!state.shopTicks[`${it.weekStartStr}::${it.itemKey}`]).length
+    + shop.sideItems.filter(it => !!state.shopTicks[`${it.weekStartStr}::${it.itemKey}`]).length
+    + shop.extras.filter(x => x.bought).length;
+  const pct = totalCount ? Math.round((checkedCount / totalCount) * 100) : 0;
+  const rangeText = `${formatPrettyDate(shop.monday, true)} – ${formatPrettyDate(shop.endDate, true)}`;
+  const thisW = Math.floor(getSlotIndexForDate(getMondayOfWeek(0)) / 7) + 1;
+  const nextW = Math.floor(getSlotIndexForDate(getMondayOfWeek(1)) / 7) + 1;
+
+  const categories = [
+    { key: 'produce', label: '🥦 Produce', color: 'var(--cat-produce)' },
+    { key: 'meat',    label: '🥩 Meat & Seafood', color: 'var(--cat-meat)' },
+    { key: 'dairy',   label: '🧀 Dairy & Eggs', color: 'var(--cat-dairy)' },
+    { key: 'dry',     label: '🌾 Grains, Lentils & Dry', color: 'var(--cat-dry)' },
+    { key: 'pantry',  label: '🧂 Check Your Pantry', color: 'var(--cat-pantry)' }
+  ];
+
+  const renderCategoryGrid = (list) => `
+    <div class="shop-columns">
+      ${categories.map(cat => {
+        const items = list.filter(x => x.category === cat.key);
+        if (!items.length) return '';
+        return `
+          <div class="cat-card">
+            <div class="cat-head" style="background:${cat.color}">
+              <span>${cat.label}</span>
+              <span style="opacity:0.92;font-size:13px">${items.length}</span>
+            </div>
+            <div class="cat-list">
+              ${items.map(it => {
+                const checked = !!state.shopTicks[`${it.weekStartStr}::${it.itemKey}`];
+                const qtyStr = it.qty !== null ? `${formatQty(it.qty)}${it.unit ? ' ' + it.unit : ''}` : '';
+                return `
+                  <div class="shop-row ${checked ? 'checked' : ''}" onclick="toggleTick('${esc(it.weekStartStr)}','${esc(it.itemKey)}')">
+                    <div class="shop-item-main">
+                      <div class="shop-name">${qtyStr ? `<span class="shop-qty">${esc(qtyStr)}</span>` : ''}${esc(it.name)}${it.needsGfCheck ? '<span class="shop-gf-pill">GF</span>' : ''}</div>
+                      ${it.sources && it.sources.length ? `<div class="shop-sources">${esc(it.sources.join(' · '))}</div>` : ''}
+                    </div>
+                    <span class="circle-check">${checked ? '✓' : ''}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+
+  return `
+    <div class="shop-toolbar">
+      <div>
+        <h1 class="page-title">Shopping List</h1>
+        <div class="small muted">Week ${shop.weekNum} · ${esc(rangeText)} · Auto-updates on skip, swap, or replace</div>
+      </div>
+      <div class="row-wrap">
+        <div class="seg">
+          <button class="${ui.shopWhich === 'this' ? 'active' : ''}" onclick="ui.shopWhich='this';render()">This week (W${thisW})</button>
+          <button class="${ui.shopWhich === 'next' ? 'active' : ''}" onclick="ui.shopWhich='next';render()">Next week (W${nextW})</button>
+        </div>
+        <label class="row-wrap small" style="font-weight:700;cursor:pointer">
+          <span>Sat &amp; Sun</span>
+          <button class="switch ${ui.shopIncludeWeekend ? 'on' : ''}" onclick="ui.shopIncludeWeekend=!ui.shopIncludeWeekend;render()"></button>
+        </label>
+        <label class="row-wrap small" style="font-weight:700;cursor:pointer">
+          <span>Include Sides</span>
+          <button class="switch ${ui.shopIncludeSides ? 'on' : ''}" onclick="ui.shopIncludeSides=!ui.shopIncludeSides;render()"></button>
+        </label>
+      </div>
+    </div>
+
+    <div class="shop-progress-bar">
+      <div class="search-box" style="max-width:260px;margin:0">
+        <span>🔍</span>
+        <input placeholder="Filter groceries or dish..." value="${esc(ui.shopSearch)}" oninput="ui.shopSearch=this.value;render()" />
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <span class="small" style="font-weight:800;white-space:nowrap">${checkedCount} / ${totalCount}</span>
+      <div class="shop-export-row">
+        <button class="btn btn-outline btn-xs" onclick="copyUncheckedShopList('keep')" title="Copies 1 item per line — paste into a Google Keep checklist">📋 Copy for Keep</button>
+        <button class="btn btn-light btn-xs" onclick="copyUncheckedShopList('whatsapp')" title="Copies grouped unchecked list for WhatsApp or Texts">💬 WhatsApp</button>
+      </div>
+    </div>
+
+    ${shop.skippedDays.length ? `<div class="notice-box" style="background:#f0f6ff;border-color:#c2dbfa;color:#0f4178"><strong>🍽️ Skipped ${shop.skippedDays.length} no-cook ${shop.skippedDays.length === 1 ? 'day' : 'days'} from groceries:</strong> ${esc(shop.skippedDays.join(' · '))}</div>` : ''}
+    ${shop.missing.length ? `<div class="notice-box"><strong>No ingredients written yet for:</strong> ${esc(shop.missing.join(', '))}</div>` : ''}
+
+    <!-- SECTION 1: MAIN MEALS GROCERIES -->
+    <div class="shop-section-bar">
+      <div class="shop-section-title">🍛 Main Meals Groceries</div>
+      <span class="badge">${filteredMain.length} items</span>
+    </div>
+    ${filteredMain.length
+      ? renderCategoryGrid(filteredMain)
+      : `<div class="card" style="text-align:center;padding:22px;color:var(--muted)"><strong>${shop.skippedDays.length ? '🍽️ All main meals skipped for this week — 0 main groceries needed!' : 'No main meal ingredients match this filter.'}</strong></div>`}
+
+    <!-- SECTION 2: SEPARATE SALADS, SHAKES & SNACKS GROCERIES -->
+    ${ui.shopIncludeSides ? `
+      <div class="shop-section-bar sides-bar">
+        <div class="shop-section-title" style="color:#1b6b42">🥗 Salads, Shakes &amp; Snacks Groceries</div>
+        <span class="badge badge-leftover">${filteredSides.length} items</span>
+      </div>
+      ${filteredSides.length
+        ? renderCategoryGrid(filteredSides)
+        : `<div class="card" style="text-align:center;padding:18px;color:var(--muted)">No salad, shake, or snack ingredients needed for this range.</div>`}
+    ` : ''}
+
+    <!-- DEDICATED CUSTOM EXTRAS TABLE (SEPARATE FROM RECIPE ITEMS) -->
+    <div class="custom-shop-panel">
+      <div class="cat-head" style="background:var(--cat-custom)">
+        <span>📝 Custom Extra Items (Separate from Menu Plan)</span>
+        <span style="font-size:13px;opacity:0.9">${shop.extras.length} items</span>
+      </div>
+      <div class="custom-add-form">
+        <input id="exName" style="flex:2;min-width:170px" placeholder="Add custom item (e.g. Coffee beans, Diapers, Milk)..." onkeydown="if(event.key==='Enter') addCustomExtra('${shop.weekStartStr}')" />
+        <input id="exQty" style="flex:0 1 110px" placeholder="Qty (e.g. 2 L)" onkeydown="if(event.key==='Enter') addCustomExtra('${shop.weekStartStr}')" />
+        <select id="exCat" style="flex:0 1 140px">
+          <option value="Groceries">Groceries</option>
+          <option value="Baby">Baby</option>
+          <option value="Household">Household</option>
+          <option value="Snacks">Snacks</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="addCustomExtra('${shop.weekStartStr}')">+ Add</button>
+      </div>
+      ${shop.extras.length ? `
+        <table class="custom-table">
+          <thead>
+            <tr><th style="width:42px">Done</th><th>Item</th><th>Qty</th><th>Category</th><th style="width:76px">Remove</th></tr>
+          </thead>
+          <tbody>
+            ${shop.extras.map(x => `
+              <tr class="${x.bought ? 'checked' : ''}">
+                <td onclick="toggleCustomExtra('${esc(x.extra_id)}')" style="cursor:pointer"><span class="circle-check" style="${x.bought ? 'background:var(--cat-produce);border-color:var(--cat-produce)' : ''}">${x.bought ? '✓' : ''}</span></td>
+                <td onclick="toggleCustomExtra('${esc(x.extra_id)}')" style="cursor:pointer;font-weight:600">${esc(x.item_name)}</td>
+                <td>${esc(x.qty || '—')}</td>
+                <td><span class="badge">${esc(x.category)}</span></td>
+                <td><button class="btn btn-danger btn-xs" onclick="deleteCustomExtra('${esc(x.extra_id)}')">×</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      ` : `<div class="small muted" style="padding:14px 16px">No custom items for this week yet. Add household items, coffee, fruit, or baby supplies above without touching your auto-generated recipe list.</div>`}
+    </div>
+
+    <div class="gf-box">
+      <strong>Coeliac safety reminder:</strong> Always verify labels on masalas, tamari, sauces, stock cubes, protein powders, and pizza bases for hidden gluten or cross-contact.
+    </div>
+  `;
+}
+
+/* ==================== TAB 4: LOG HISTORY, AI REBALANCE EXPORT & SETTINGS ==================== */
+
+function renderMoreTab() {
+  const sortedLogs = state.log.slice().sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+  const totalLogs = sortedLogs.length;
+  const uniqueCooked = new Set(sortedLogs.map(l => l.dish_id)).size;
+  const swapsLogged = sortedLogs.filter(l => l.planned_dish_id && l.planned_dish_id !== l.dish_id).length;
+
+  return `
+    <div style="max-width:820px;margin:0 auto">
+      <h1 class="page-title" style="margin-bottom:14px">Cook Log &amp; Settings</h1>
+
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <div>
+            <h2 style="margin:0;font-size:18px">Cook Log History (${totalLogs})</h2>
+            <div class="small muted">${uniqueCooked} unique dishes made · ${swapsLogged} off-plan cooks captured for AI rebalancing</div>
+          </div>
+          <button class="btn btn-green btn-sm" onclick="downloadAiRebalanceExport()">Export for AI Rebalance</button>
+        </div>
+        ${!sortedLogs.length
+          ? '<p class="muted" style="margin:0">No meals logged yet. Tap "✓ Log" on today\'s dish to build your 3–6 month eating pattern.</p>'
+          : sortedLogs.map(l => renderLogRow(l)).join('')}
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <h2 style="margin:0 0 12px;font-size:18px">Cycle &amp; Device</h2>
+        <div class="field">
+          <label>6-Week Start Date (must be a Monday)</label>
+          <div class="row-wrap">
+            <input id="startDateInput" type="date" style="flex:1;min-width:180px" value="${esc(state.settings.start_date || '2026-12-07')}" />
+            <button class="btn btn-primary btn-sm" onclick="saveStartDate()">Save Date</button>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>Device Label (for Cook Log)</label>
+          <div class="row-wrap">
+            <input id="deviceNameInput" style="flex:1;min-width:180px" value="${esc(getDeviceName())}" placeholder="Kitchen iPad / Umair / Maham" />
+            <button class="btn btn-light btn-sm" onclick="saveDeviceName()">Save Name</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <h2 style="margin:0 0 8px;font-size:18px">Live Weather Display</h2>
+        <p class="small muted" style="margin-top:0">Powers the live temperature in the top header (free Open-Meteo feed, no API key needed).</p>
+        <div class="row-wrap">
+          <input id="wxCityInput" style="flex:1;min-width:160px;padding:10px 13px;border-radius:11px;border:1px solid rgba(0,0,0,0.14)" value="${esc(wxCfg.city)}" placeholder="City name (e.g. Calgary)" />
+          <select id="wxUnitSelect" style="padding:10px 13px;border-radius:11px;border:1px solid rgba(0,0,0,0.14);background:#fff">
+            <option value="C" ${wxCfg.unit === 'C' ? 'selected' : ''}>°C (Celsius)</option>
+            <option value="F" ${wxCfg.unit === 'F' ? 'selected' : ''}>°F (Fahrenheit)</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="saveWeatherCity()">Update Weather</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+          <h2 style="margin:0;font-size:18px">Always-On iPad Night Dimmer</h2>
+          <button class="btn btn-light btn-xs" onclick="enterNightDim(true)">🌙 Preview Night Screen</button>
+        </div>
+        <p class="small muted" style="margin-top:0">Automatically switches to a dark, low-glare clock, temperature &amp; tomorrow's dish screen overnight (tap anywhere to wake for 5 min). Also auto-advances weeks at midnight.</p>
+        <div class="row-wrap">
+          <label class="row-wrap small" style="font-weight:700;cursor:pointer;margin-right:8px">
+            <input type="checkbox" id="nightEnabledToggle" ${nightCfg.enabled ? 'checked' : ''} onchange="saveNightCfg()" style="width:18px;height:18px" />
+            <span>Enable schedule</span>
+          </label>
+          <select id="nightStartSel" onchange="saveNightCfg()" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(0,0,0,0.14);background:#fff">
+            ${Array.from({length:24}, (_,h) => `<option value="${h}" ${Number(nightCfg.startHour)===h?'selected':''}>Dim at ${formatHour12(h)}</option>`).join('')}
+          </select>
+          <select id="nightEndSel" onchange="saveNightCfg()" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(0,0,0,0.14);background:#fff">
+            ${Array.from({length:24}, (_,h) => `<option value="${h}" ${Number(nightCfg.endHour)===h?'selected':''}>Wake at ${formatHour12(h)}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 6px;font-size:18px">Share &amp; Backup</h2>
+        <p class="small muted" style="margin-top:0">Copy a one-tap setup link for your wife or kitchen iPad — zero login or typing required.</p>
+        <div class="row-wrap">
+          <button class="btn btn-primary btn-sm" onclick="copyShareLink()">Copy Setup Link for Wife / iPad</button>
+          <button class="btn btn-light btn-sm" onclick="downloadBackup()">Download Full JSON Backup</button>
+          <button class="btn btn-outline btn-sm" onclick="openConnectionModal()">Edit Sheet Connection</button>
+          <button class="btn btn-outline btn-sm" onclick="testLongTimerRing()">Test Timer Ring</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderLogRow(l) {
+  const dish = getDish(l.dish_id);
+  const type = getType(l.dish_id, l.type_id);
+  const planned = l.planned_dish_id && l.planned_dish_id !== l.dish_id ? getDish(l.planned_dish_id) : null;
+  const dt = new Date(l.timestamp);
+  const dateStr = isNaN(dt) ? l.timestamp : formatPrettyDate(dt, true);
+  const stars = '★'.repeat(Number(l.stars) || 0) + '☆'.repeat(3 - (Number(l.stars) || 0));
+  const confirming = ui.deleteConfirmId === l.log_id;
+  return `
+    <div class="log-row">
+      <div>
+        <div style="font-weight:700">${esc(dish ? dish.icon + ' ' + dish.name : l.dish_id)}${type && type.type_name !== 'Standard' ? ' · ' + esc(type.type_name) : ''}</div>
+        <div class="small muted"><span style="color:#b88a12;font-weight:700">${stars}</span> · ${esc(dateStr)} · by ${esc(l.logged_by || 'Kitchen')}${planned ? `<br>Planned instead: ${esc(planned.name)}` : ''}</div>
+      </div>
+      ${confirming
+        ? `<div class="row-wrap"><button class="btn btn-danger-solid btn-xs" onclick="confirmDeleteLog('${esc(l.log_id)}')">Confirm</button><button class="btn btn-light btn-xs" onclick="ui.deleteConfirmId=null;render()">Cancel</button></div>`
+        : `<button class="btn btn-danger btn-xs" onclick="ui.deleteConfirmId='${esc(l.log_id)}';render()">Delete</button>`}
+    </div>
+  `;
+}
+
+/* ==================== MODALS: MAIN SLOT, SIDE SLOT, RECIPE, COOK MODE ==================== */
+
+function openModal(html, rawSheet = false) {
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="backdrop" onclick="if(event.target===this) closeModal()">
+      <div class="sheet">${rawSheet ? html : `<div class="sheet-pad">${html}</div>`}</div>
+    </div>
+  `;
+}
+function closeModal() {
+  ui.recipe.cookMode = false;
+  releaseWakeLockIfIdle();
+  document.getElementById('modalRoot').innerHTML = '';
+}
+
+function openSlotModal(slotIndex, forcedYmd = null) {
+  const slot = getSlot(slotIndex);
+  const info = getSlotDisplay(slot);
+  if (!info) return;
+  const dateObj = forcedYmd ? parseLocalDate(forcedYmd) : getDateForDisplayedWeekDay(slot.week, slot.weekday);
+  const dateYmd = formatYMD(dateObj);
+  const ov = getDayOverride(dateYmd);
+  const types = getTypesForDish(info.dish.dish_id);
+
+  openModal(`
+    <div class="sheet-head">
+      <div>
+        <div class="small muted">Week ${slot.week} · ${DAY_NAMES[slot.weekday]} · ${esc(formatPrettyDate(dateObj, false))}</div>
+        <h2 class="sheet-title">${ov ? esc((ov.icon || '🍽️') + ' ' + ov.label) : esc((info.dish.icon || '🍽️') + ' ' + info.title)}</h2>
+      </div>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+
+    ${ov ? `
+      <div class="notice-box" style="background:#eef5ff;border-color:#bfd8fa;color:#103e73;margin-top:0">
+        <strong>Temporary override for ${esc(formatPrettyDate(dateObj, true))}</strong>${ov.notes ? `<br>${esc(ov.notes)}` : ''}<br>
+        <span class="small">Your regular 6-week plan (${esc(info.title)}) is untouched and will return next cycle. Groceries for this date are excluded.</span>
+      </div>
+      <div class="row-wrap" style="margin-bottom:16px">
+        <button class="btn btn-primary btn-sm" onclick="clearDayOverride('${dateYmd}')">↺ Restore Planned Meal</button>
+        <button class="btn btn-light btn-sm" onclick="openOverrideModal(${slotIndex},'${dateYmd}')">✎ Edit Override</button>
+      </div>
+    ` : `
+      <div class="row-wrap" style="margin-bottom:14px">
+        <span class="badge">⏱ ${info.minutes}m</span>
+        <span class="badge">${EFFORT_LABELS[info.effort]}</span>
+        ${info.isBatch ? '<span class="badge badge-batch">Batch (2 days)</span>' : ''}
+        ${info.isLeftover ? '<span class="badge badge-leftover">Leftover day</span>' : ''}
+        ${info.hasPrep ? '<span class="badge badge-prep">Prep ahead</span>' : ''}
+        ${info.hasGF ? '<span class="badge badge-gf">GF swap</span>' : ''}
+      </div>
+      <div class="row-wrap" style="margin-bottom:16px">
+        ${!info.isLeftover ? `<button class="btn btn-primary btn-sm" onclick="openRateModal('${esc(info.dish.dish_id)}','${esc(info.type.type_id)}','${esc(info.dish.dish_id)}')">✓ Log as cooked</button>` : ''}
+        <button class="btn btn-light btn-sm" onclick="openOverrideModal(${slotIndex},'${dateYmd}')">🍽️ Eating Out / Skip</button>
+        <button class="btn btn-light btn-sm" onclick="openSwapModal(${slotIndex})">⇄ Swap day</button>
+        <button class="btn btn-light btn-sm" onclick="openReplaceModal(${slotIndex})">Replace dish</button>
+      </div>
+    `}
+
+    <div style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">${ov ? 'Original Planned Recipe' : 'Open Recipe / Style'}</div>
+    ${types.map(t => `
+      <div class="log-row" style="cursor:pointer" onclick="openRecipeModal('${esc(info.dish.dish_id)}','${esc(t.type_id)}',${info.isBatch})">
+        <div>
+          <div style="font-weight:700">${esc(t.type_name)}${t.type_id === info.type.type_id ? ' <span class="badge badge-batch" style="margin-left:6px">Planned</span>' : ''}</div>
+          <div class="small muted">${t.minutes} min · ${t.ingredients ? 'Full recipe ready' : 'Tap to write recipe'}</div>
+        </div>
+        <span style="font-size:20px;color:var(--muted)">›</span>
+      </div>
+    `).join('')}
+  `);
+}
+
+const OVERRIDE_PRESETS = [
+  { status: 'Eating Out', label: 'Eating Out', icon: '🍽️' },
+  { status: 'Takeout', label: 'Takeout / Delivery', icon: '🥡' },
+  { status: 'Friends / Family', label: "Friends / Family", icon: '🏡' },
+  { status: 'No Cooking', label: 'Away / No Cooking', icon: '✈️' }
+];
+let pendingOvPresetIdx = 0;
+
+function openOverrideModal(slotIndex, dateYmd) {
+  const dateObj = parseLocalDate(dateYmd);
+  const existing = getDayOverride(dateYmd);
+  const slot = getSlot(slotIndex);
+  const nextSlot = getSlot((slotIndex + 1) % 42);
+  const isBatchWithLeftover = slot && slot.slot_type === 'B' && nextSlot && nextSlot.slot_type === 'L';
+  const nextDateYmd = formatYMD(addDays(dateObj, 1));
+
+  pendingOvPresetIdx = existing
+    ? Math.max(0, OVERRIDE_PRESETS.findIndex(p => p.status === existing.status))
+    : 0;
+
+  openModal(`
+    <div class="sheet-head">
+      <div>
+        <div class="small muted">Temporary Override · ${esc(formatPrettyDate(dateObj, true))} only</div>
+        <h2 class="sheet-title">Skip Cooking This Day</h2>
+      </div>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+    <p class="small muted" style="margin-top:0">Replaces this single calendar date and removes it from your Shopping List — your 6-week plan stays untouched for future cycles.</p>
+
+    <div class="override-presets">
+      ${OVERRIDE_PRESETS.map((p, idx) => `
+        <button type="button" id="ovPre${idx}" class="ov-preset-btn ${idx === pendingOvPresetIdx ? 'active' : ''}" onclick="selectOvPreset(${idx})">
+          <span style="font-size:22px">${p.icon}</span>
+          <span>${esc(p.label)}</span>
+        </button>
+      `).join('')}
+    </div>
+
+    <div class="field">
+      <label>Optional Note (restaurant, friend's place, takeout spot)</label>
+      <input id="ovNotesInput" placeholder="e.g. Dinner at friends' place / Restaurant" value="${esc(existing ? existing.notes : '')}" />
+    </div>
+
+    <label class="row-wrap small" style="margin-bottom:10px;font-weight:700;cursor:pointer">
+      <input type="checkbox" id="ovSkipSide" ${(!existing || existing.skip_side !== false) ? 'checked' : ''} style="width:18px;height:18px" />
+      <span>Also skip this day's Healthy Side / Salad from Shopping List</span>
+    </label>
+
+    ${isBatchWithLeftover ? `
+      <label class="notice-box" style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:14px">
+        <input type="checkbox" id="ovAlsoNextLeftover" checked style="width:18px;height:18px" />
+        <span><strong>Also clear tomorrow's Leftover day (${esc(formatPrettyDate(addDays(dateObj, 1), false))})</strong> since this batch dish won't be cooked</span>
+      </label>
+    ` : ''}
+
+    <div class="row-wrap">
+      <button class="btn btn-primary" style="flex:1" onclick="saveDayOverride('${dateYmd}', '${isBatchWithLeftover ? nextDateYmd : ''}')">Save Temporary Plan</button>
+      ${existing ? `<button class="btn btn-danger" onclick="clearDayOverride('${dateYmd}')">Restore Meal</button>` : ''}
+    </div>
+  `);
+}
+
+function selectOvPreset(idx) {
+  pendingOvPresetIdx = idx;
+  OVERRIDE_PRESETS.forEach((_, i) => {
+    const el = document.getElementById('ovPre' + i);
+    if (el) el.classList.toggle('active', i === idx);
+  });
+}
+
+async function saveDayOverride(dateYmd, nextLeftoverYmd) {
+  const pre = OVERRIDE_PRESETS[pendingOvPresetIdx] || OVERRIDE_PRESETS[0];
+  const notes = (document.getElementById('ovNotesInput')?.value || '').trim();
+  const skip_side = Boolean(document.getElementById('ovSkipSide')?.checked);
+  const alsoNext = Boolean(nextLeftoverYmd && document.getElementById('ovAlsoNextLeftover')?.checked);
+
+  const item = {
+    date_ymd: dateYmd,
+    status: pre.status,
+    label: pre.label,
+    icon: pre.icon,
+    notes,
+    skip_side
+  };
+  if (!state.dayOverrides) state.dayOverrides = {};
+  state.dayOverrides[dateYmd] = item;
+
+  let nextDayOverride = null;
+  if (alsoNext) {
+    nextDayOverride = {
+      date_ymd: nextLeftoverYmd,
+      status: 'No Cooking',
+      label: 'Open Day (No Leftovers)',
+      icon: '🗓️',
+      notes: 'Batch dish skipped yesterday',
+      skip_side: false
+    };
+    state.dayOverrides[nextLeftoverYmd] = nextDayOverride;
+  }
+
+  saveCachedState();
+  closeModal();
+  render();
+  toast(`${pre.icon} ${pre.label} set for ${formatPrettyDate(parseLocalDate(dateYmd), false)} — Shop updated`);
+  const res = await apiPost('setDayOverride', nextDayOverride ? { ...item, nextDayOverride } : item, true);
+  if (res && res.unknownAction) {
+    // Fallback if Code.gs hasn't been redeployed to v5/v7 yet — saves via updateSetting so it still syncs!
+    if (!state.settings) state.settings = {};
+    state.settings.day_overrides_json = JSON.stringify(state.dayOverrides);
+    saveCachedState();
+    await apiPost('updateSetting', { key: 'day_overrides_json', value: state.settings.day_overrides_json });
+  }
+}
+
+async function clearDayOverride(dateYmd) {
+  if (state.dayOverrides) delete state.dayOverrides[dateYmd];
+  saveCachedState();
+  closeModal();
+  render();
+  toast('Planned meal restored — Shop updated');
+  const res = await apiPost('clearDayOverride', { date_ymd: dateYmd }, true);
+  if (res && res.unknownAction) {
+    if (!state.settings) state.settings = {};
+    state.settings.day_overrides_json = JSON.stringify(state.dayOverrides);
+    saveCachedState();
+    await apiPost('updateSetting', { key: 'day_overrides_json', value: state.settings.day_overrides_json });
+  }
+}
+
+function openSkipWeekModal(weekNum) {
+  const wStart = getDateForDisplayedWeekDay(weekNum, 0);
+  const wEnd = getDateForDisplayedWeekDay(weekNum, 6);
+  openModal(`
+    <div class="sheet-head">
+      <div>
+        <div class="small muted">Week ${weekNum} · ${esc(formatPrettyDate(wStart, false))} – ${esc(formatPrettyDate(wEnd, false))}</div>
+        <h2 class="sheet-title">Skip Entire Week ${weekNum}?</h2>
+      </div>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+    <p class="small muted" style="margin-top:0">Temporarily marks all 7 days of Week ${weekNum} as No Cooking and clears them from the Shopping List — your 6-week plan stays untouched for future cycles.</p>
+    <div class="field">
+      <label>Reason / Label</label>
+      <input id="skipWeekLbl" value="Away / No Cooking" placeholder="e.g. Travelling / Eating Out" />
+    </div>
+    <label class="row-wrap small" style="margin-bottom:14px;font-weight:700;cursor:pointer">
+      <input type="checkbox" id="skipWeekSides" checked style="width:18px;height:18px" />
+      <span>Also skip all Salads, Shakes &amp; Snacks for this week</span>
+    </label>
+    <button class="btn btn-primary" style="width:100%" onclick="skipWholeWeek(${weekNum})">Skip All 7 Days</button>
+  `);
+}
+
+async function skipWholeWeek(weekNum) {
+  const label = (document.getElementById('skipWeekLbl')?.value || 'Away / No Cooking').trim();
+  const skip_side = Boolean(document.getElementById('skipWeekSides')?.checked);
+  if (!state.dayOverrides) state.dayOverrides = {};
+  const items = [];
+  for (let d = 0; d < 7; d++) {
+    const dt = formatYMD(getDateForDisplayedWeekDay(weekNum, d));
+    const item = { date_ymd: dt, status: 'No Cooking', label, icon: '✈️', notes: '', skip_side };
+    state.dayOverrides[dt] = item;
+    items.push(item);
+  }
+  saveCachedState();
+  closeModal();
+  render();
+  toast(`✈️ Week ${weekNum} skipped — Shopping List cleared!`);
+  const res = await apiPost('setDayOverridesBatch', { items }, true);
+  if (res && res.unknownAction) {
+    if (!state.settings) state.settings = {};
+    state.settings.day_overrides_json = JSON.stringify(state.dayOverrides);
+    saveCachedState();
+    await apiPost('updateSetting', { key: 'day_overrides_json', value: state.settings.day_overrides_json });
+  }
+}
+
+async function restoreWholeWeek(weekNum) {
+  const dates = [];
+  for (let d = 0; d < 7; d++) {
+    const dt = formatYMD(getDateForDisplayedWeekDay(weekNum, d));
+    dates.push(dt);
+    if (state.dayOverrides) delete state.dayOverrides[dt];
+  }
+  saveCachedState();
+  render();
+  toast(`↺ Week ${weekNum} restored — Shopping List updated!`);
+  const res = await apiPost('clearDayOverridesBatch', { dates }, true);
+  if (res && res.unknownAction) {
+    if (!state.settings) state.settings = {};
+    state.settings.day_overrides_json = JSON.stringify(state.dayOverrides);
+    saveCachedState();
+    await apiPost('updateSetting', { key: 'day_overrides_json', value: state.settings.day_overrides_json });
+  }
+}
+
+function openSideSlotModal(slotIndex) {
+  const slot = getSlot(slotIndex);
+  if (!slot) return;
+  const side = slot.side_id ? getSide(slot.side_id) : null;
+  const allSides = (state.sides || []).slice().sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+
+  openModal(`
+    <div class="sheet-head">
+      <div>
+        <div class="small muted">Week ${slot.week} · ${DAY_NAMES[slot.weekday]} · Healthy Side / Shake</div>
+        <h2 class="sheet-title">${side ? esc(side.icon + ' ' + side.name) : 'Choose a Healthy Side'}</h2>
+      </div>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+    ${side ? `
+      <div class="row-wrap" style="margin-bottom:14px">
+        <button class="btn btn-primary btn-sm" onclick="openSideRecipeModal('${esc(side.side_id)}')">View Recipe &amp; Ingredients</button>
+        <button class="btn btn-danger btn-sm" onclick="saveSideSlot(${slotIndex}, '', '', false)">Clear Side</button>
+      </div>
+    ` : ''}
+    <div class="field">
+      <label>Pick from 60 Halal &amp; Gluten-Free Salads, Shakes &amp; Snacks</label>
+      <select id="sidePicker">
+        <option value="">— Select a side —</option>
+        ${(() => {
+          const favS = allSides.filter(s => isSideFav(s.side_id));
+          const opt = s => `<option value="${esc(s.side_id)}" ${s.side_id === slot.side_id ? 'selected' : ''}>[${esc(s.category)}] ${esc(s.icon)} ${esc(s.name)} (${s.prep_minutes}m${s.batch_days>=2?', 2-day':''})</option>`;
+          return (favS.length ? `<optgroup label="❤️ Your Favorites">${favS.map(opt).join('')}</optgroup>` : '')
+            + `<optgroup label="All 60 Salads, Shakes &amp; Snacks">${allSides.map(opt).join('')}</optgroup>`;
+        })()}
+      </select>
+    </div>
+    <label class="row-wrap small" style="margin-bottom:14px;font-weight:700;cursor:pointer">
+      <input type="checkbox" id="sideMake2Day" ${slot.side_slot_type === '2D' ? 'checked' : ''} style="width:18px;height:18px" />
+      <span>Make for 2 days (auto-sets tomorrow as "Day 2 Ready" so ingredients aren't doubled)</span>
+    </label>
+    <button class="btn btn-primary" style="width:100%" onclick="applyPickedSide(${slotIndex})">Save Healthy Side</button>
+  `);
+}
+
+async function applyPickedSide(slotIndex) {
+  const sideId = document.getElementById('sidePicker').value;
+  const make2 = document.getElementById('sideMake2Day').checked;
+  const sideType = (sideId && make2) ? '2D' : '';
+  await saveSideSlot(slotIndex, sideId, sideType, Boolean(sideId && make2));
+}
+
+async function saveSideSlot(slotIndex, sideId, sideSlotType, setNextAsDay2) {
+  const slot = getSlot(slotIndex);
+  if (!slot) return;
+  slot.side_id = sideId;
+  slot.side_slot_type = sideSlotType;
+  if (setNextAsDay2 && sideId) {
+    const next = getSlot((slotIndex + 1) % 42);
+    if (next) { next.side_id = sideId; next.side_slot_type = 'L2'; }
+  }
+  saveCachedState();
+  closeModal();
+  render();
+  toast(sideId ? 'Healthy side updated — Shop list synced' : 'Side cleared');
+  await apiPost('updateSlotSide', { slot_index: slotIndex, side_id: sideId, side_slot_type: sideSlotType, setNextAsDay2 });
+}
+
+function openSideRecipeModal(sideId) {
+  const s = getSide(sideId);
+  if (!s) return;
+  const ings = String(s.ingredients || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  const steps = String(s.steps || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  openModal(`
+    <div class="recipe-hero side-hero">
+      <button class="hero-circle-btn left" onclick="closeModal()">×</button>
+      <div class="recipe-hero-emoji">${esc(s.icon || '🥗')}</div>
+      <button class="hero-circle-btn edit-shift" onclick="openEditSideModal('${esc(s.side_id)}')">✎ Edit</button>
+      <button class="hero-circle-btn fav-hero ${isSideFav(s.side_id) ? 'is-fav' : ''}" onclick="toggleSideFavorite('${esc(s.side_id)}', event, true)" title="Toggle Favorite">${isSideFav(s.side_id) ? '♥' : '♡'}</button>
+    </div>
+    <div class="recipe-body">
+      <h2 class="recipe-title">${esc(s.name)}</h2>
+      <div class="recipe-sub">${esc(s.category)} · ⏱ ${s.prep_minutes} min · ${s.batch_days >= 2 ? 'Great for 2-Day Prep' : 'Best Fresh (1 Day)'}</div>
+      <div style="font-size:13px;font-weight:800;text-transform:uppercase;color:var(--muted);margin:14px 0 6px">Ingredients</div>
+      ${ings.map(line => {
+        const p = parseIngredientLine(line);
+        if (!p) return '';
+        const q = p.qty !== null ? `${formatQty(p.qty)}${p.unit ? ' ' + p.unit : ''}` : '';
+        return `<div class="r-ing-row"><div class="r-ing-name">${esc(p.name)}${p.pantry ? ' <span class="small muted">(pantry)</span>' : ''}</div><div class="r-ing-qty">${esc(q)}</div></div>`;
+      }).join('')}
+      <div style="font-size:13px;font-weight:800;text-transform:uppercase;color:var(--muted);margin:16px 0 8px">Quick Steps</div>
+      ${steps.map((st, i) => `<div class="step-card"><div class="step-num">Step ${i + 1}</div><p class="step-text">${esc(st.replace(/^\d+\.\s*/, ''))}</p></div>`).join('')}
+      <div class="gf-box"><strong>GF &amp; Halal Reminder:</strong> Check labels on protein powders, chaat masala, tamari, tahini, and nut butters. Omit whole nuts or honey for baby under 12 months.</div>
+    </div>
+  `, true);
+}
+
+function openEditSideModal(sideId) {
+  const s = getSide(sideId);
+  if (!s) return;
+  openModal(`
+    <div class="sheet-head"><h2 class="sheet-title">Edit Side: ${esc(s.name)}</h2><button class="close-btn" onclick="closeModal()">×</button></div>
+    <div class="field"><label>Name</label><input id="esName" value="${esc(s.name)}" /></div>
+    <div class="row-wrap">
+      <div class="field" style="flex:1"><label>Category</label>
+        <select id="esCat">
+          ${['Salad','Protein','Juice & Shake','Desi Side & Snack'].map(c => `<option ${s.category===c?'selected':''}>${c}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field" style="flex:0 1 80px"><label>Emoji</label><input id="esIcon" value="${esc(s.icon)}" /></div>
+      <div class="field" style="flex:0 1 85px"><label>Mins</label><input id="esMin" type="number" value="${s.prep_minutes}" /></div>
+      <div class="field" style="flex:0 1 95px"><label>Days</label><select id="esDays"><option value="1" ${s.batch_days==1?'selected':''}>1 Day</option><option value="2" ${s.batch_days>=2?'selected':''}>2 Days</option></select></div>
+    </div>
+    <div class="field"><label>Ingredients (one per line; ~ for pantry)</label><textarea id="esIng">${esc(s.ingredients)}</textarea></div>
+    <div class="field"><label>Steps</label><textarea id="esSteps">${esc(s.steps)}</textarea></div>
+    <button class="btn btn-primary" style="width:100%" onclick="submitEditSide('${esc(sideId)}')">Save Changes</button>
+  `);
+}
+
+async function submitEditSide(sideId) {
+  const s = getSide(sideId);
+  if (!s) return;
+  const updated = {
+    side_id: sideId,
+    name: document.getElementById('esName').value.trim(),
+    category: document.getElementById('esCat').value,
+    icon: document.getElementById('esIcon').value.trim() || '🥗',
+    prep_minutes: Number(document.getElementById('esMin').value) || 10,
+    batch_days: Number(document.getElementById('esDays').value) || 1,
+    ingredients: document.getElementById('esIng').value.trim(),
+    steps: document.getElementById('esSteps').value.trim()
+  };
+  Object.assign(s, updated);
+  saveCachedState(); closeModal(); render(); toast('Side recipe saved');
+  await apiPost('saveSide', updated);
+}
+
+function openAddSideModal() {
+  openModal(`
+    <div class="sheet-head"><h2 class="sheet-title">Add Healthy Side / Snack</h2><button class="close-btn" onclick="closeModal()">×</button></div>
+    <div class="field"><label>Name</label><input id="nsName" placeholder="e.g. Avocado Mango Salad" /></div>
+    <div class="row-wrap">
+      <div class="field" style="flex:1"><label>Category</label>
+        <select id="nsCat"><option>Salad</option><option>Protein</option><option>Juice & Shake</option><option>Desi Side & Snack</option></select>
+      </div>
+      <div class="field" style="flex:0 1 80px"><label>Emoji</label><input id="nsIcon" value="🥗" /></div>
+      <div class="field" style="flex:0 1 85px"><label>Mins</label><input id="nsMin" type="number" value="10" /></div>
+      <div class="field" style="flex:0 1 95px"><label>Prep Days</label><select id="nsDays"><option value="1">1 Day</option><option value="2">2 Days</option></select></div>
+    </div>
+    <div class="field"><label>Ingredients (one per line; ~ for pantry)</label><textarea id="nsIng"></textarea></div>
+    <div class="field"><label>Steps</label><textarea id="nsSteps"></textarea></div>
+    <button class="btn btn-primary" style="width:100%" onclick="submitAddSide()">Add to Library</button>
+  `);
+}
+
+async function submitAddSide() {
+  const name = document.getElementById('nsName').value.trim();
+  if (!name) { toast('Enter a name'); return; }
+  const s = {
+    side_id: 's' + Date.now().toString(36),
+    name,
+    category: document.getElementById('nsCat').value,
+    icon: document.getElementById('nsIcon').value.trim() || '🥗',
+    prep_minutes: Number(document.getElementById('nsMin').value) || 10,
+    batch_days: Number(document.getElementById('nsDays').value) || 1,
+    ingredients: document.getElementById('nsIng').value.trim(),
+    steps: document.getElementById('nsSteps').value.trim()
+  };
+  state.sides.push(s); saveCachedState(); closeModal(); render(); toast('Added to Healthy Sides');
+  await apiPost('addSide', s);
+}
+
+/* ==================== RECIPE SHEET, TIMERS & HANDS-FREE COOK MODE ==================== */
+
+function openDishModal(dishId) {
+  const dish = getDish(dishId);
+  if (!dish) return;
+  const types = getTypesForDish(dishId);
+  const st = getDishStats(dishId);
+  openModal(`
+    <div class="sheet-head">
+      <div>
+        <h2 class="sheet-title">${esc(dish.icon || '🍽️')} ${esc(dish.name)}</h2>
+        <div class="small muted">${dish.typical_minutes}m · Effort ${dish.effort} · ${renderHearts(dish.health)} ${st.count ? '· ★ ' + st.avg.toFixed(1) : ''}</div>
+      </div>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+    <div class="row-wrap" style="margin-bottom:14px"><button class="btn btn-primary btn-sm" onclick="openAddTypeModal('${esc(dishId)}')">+ Add Style</button></div>
+    ${types.map(t => {
+      const fav = isRecipeFav(dishId, t.type_id);
+      return `
+        <div class="log-row" style="cursor:pointer" onclick="openRecipeModal('${esc(dishId)}','${esc(t.type_id)}',false)">
+          <div>
+            <div style="font-weight:700">${esc(t.type_name)}</div>
+            <div class="small muted">${t.minutes} min · ${t.ingredients ? 'Full recipe ready' : 'Tap to write recipe'}</div>
+          </div>
+          <div class="row-wrap">
+            <button class="fav-btn ${fav ? 'is-fav' : ''}" onclick="toggleRecipeFavorite('${esc(dishId)}','${esc(t.type_id)}', event); openDishModal('${esc(dishId)}')" title="Toggle Favorite">${fav ? '♥' : '♡'}</button>
+            <span style="font-size:20px;color:var(--muted)">›</span>
+          </div>
+        </div>
+      `;
+    }).join('')}
+  `);
+}
+
+function openRecipeModal(dishId, typeId, isBatch = false) {
+  const basePortions = Number(state.settings.household_portions) || 3;
+  ui.recipe = {
+    dishId, typeId, isBatch,
+    servings: isBatch ? basePortions * 2 : basePortions,
+    subTab: 'ingredients', checkedIngs: {}, cookMode: false, cookStep: 0
+  };
+  renderRecipeModal();
+}
+
+function detectMinutesInStep(text) {
+  const m = text.match(/(\d+)\s*(?:to\s*\d+\s*)?(?:min|mins|minute|minutes)\b/i);
+  return m ? Number(m[1]) : null;
+}
+function formatDigitalHMS(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const hrs = Math.floor(s / 3600);
+  const mins = Math.floor((s % 3600) / 60);
+  const secs = s % 60;
+  return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+function formatTimerClock(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  if (s >= 3600) return formatDigitalHMS(s);
+  const m = Math.floor(s / 60), r = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+}
+
+/* --- Main-Screen Custom Digital Timer (HH:MM:SS) --- */
+
+function renderMainDigitalTimer() {
+  const ct = ui.customTimer;
+  const isPaused = !ct.running && !ct.ringing && ct.remainingSec > 0 && ct.remainingSec < ct.totalSec;
+  const cardState = ct.ringing ? 'ringing' : (ct.running ? 'running' : (isPaused ? 'paused' : ''));
+  const pctLeft = ct.totalSec > 0 ? Math.max(0, Math.min(100, (ct.remainingSec / ct.totalSec) * 100)) : 0;
+  const statusLbl = ct.ringing ? '🔔 TIME UP!' : (ct.running ? '⏱ RUNNING' : (isPaused ? '⏸ PAUSED' : '⏱ KITCHEN TIMER'));
+  const presets = [5, 10, 15, 30, 60];
+
+  return `
+    <section id="mainTimerCard" class="kitchen-timer-card ${cardState}">
+      <div class="kt-top">
+        <div class="kt-clock-group">
+          <div>
+            <div id="mainTimerStatus" class="kt-label">${statusLbl}</div>
+            <div id="mainTimerClock" class="kt-digits">${formatDigitalHMS(ct.remainingSec)}</div>
+          </div>
+        </div>
+        <div class="kt-controls">
+          ${ct.ringing ? `
+            <button class="btn btn-danger-solid btn-xs" onclick="stopCustomTimerAlarm()">🔇 Stop Ring</button>
+          ` : `
+            ${(!ct.running && !isPaused) ? `
+              <div class="kt-min-wrap" title="Enter minutes (e.g. 15, 45, 90)">
+                <input id="customMinInput" class="kt-min-input" type="number" min="1" max="600" value="${ct.inputMins}"
+                  oninput="onCustomMinChange(this.value)"
+                  onkeydown="if(event.key==='Enter') startCustomTimer()" />
+                <span class="kt-min-unit">min</span>
+              </div>
+              <button class="btn btn-primary btn-xs" onclick="startCustomTimer()">▶ Start</button>
+            ` : `
+              <button class="btn ${ct.running ? 'btn-light' : 'btn-primary'} btn-xs" onclick="toggleCustomTimer()">${ct.running ? '⏸ Pause' : '▶ Resume'}</button>
+              <button class="btn btn-outline btn-xs" onclick="resetCustomTimer()">↺ Reset</button>
+            `}
+          `}
+        </div>
+      </div>
+      <div class="kt-presets">
+        ${(!ct.running && !isPaused && !ct.ringing) ? presets.map(m => `
+          <button class="kt-chip ${ct.inputMins === m ? 'active' : ''}" onclick="setAndStartCustomTimer(${m})">${m === 60 ? '1h' : m + 'm'}</button>
+        `).join('') : `
+          ${!ct.ringing ? `
+            <button class="kt-chip" onclick="adjustCustomTimer(60)">+1m</button>
+            <button class="kt-chip" onclick="adjustCustomTimer(300)">+5m</button>
+            <button class="kt-chip" onclick="adjustCustomTimer(600)">+10m</button>
+          ` : `<span class="small" style="color:#b71c1c;font-weight:700">Tap Stop Ring to silence alarm</span>`}
+        `}
+      </div>
+      <div class="kt-progress-track">
+        <div id="mainTimerProgress" class="kt-progress-fill" style="width:${(ct.running || isPaused || ct.ringing) ? pctLeft.toFixed(1) : 0}%"></div>
+      </div>
+    </section>
+  `;
+}
+
+function updateMainTimerDOMOnly() {
+  const ct = ui.customTimer;
+  const clockEl = document.getElementById('mainTimerClock');
+  const progEl = document.getElementById('mainTimerProgress');
+  if (clockEl) clockEl.textContent = formatDigitalHMS(ct.remainingSec);
+  if (progEl) {
+    const isPaused = !ct.running && !ct.ringing && ct.remainingSec > 0 && ct.remainingSec < ct.totalSec;
+    const pct = ct.totalSec > 0 ? Math.max(0, Math.min(100, (ct.remainingSec / ct.totalSec) * 100)) : 0;
+    progEl.style.width = ((ct.running || isPaused || ct.ringing) ? pct.toFixed(1) : 0) + '%';
+  }
+}
+
+function onCustomMinChange(val) {
+  const mins = Math.max(1, Math.min(600, Number(val) || 1));
+  const ct = ui.customTimer;
+  ct.inputMins = mins;
+  ct.totalSec = mins * 60;
+  ct.remainingSec = mins * 60;
+  updateMainTimerDOMOnly();
+}
+
+function startCustomTimer() {
+  unlockAudio();
+  requestWakeLock();
+  const inp = document.getElementById('customMinInput');
+  const mins = Math.max(1, Math.min(600, Number(inp ? inp.value : ui.customTimer.inputMins) || 1));
+  const ct = ui.customTimer;
+  ct.inputMins = mins;
+  ct.totalSec = mins * 60;
+  ct.remainingSec = mins * 60;
+  ct.endsAt = Date.now() + ct.remainingSec * 1000;
+  ct.running = true;
+  ct.ringing = false;
+  render();
+}
+
+function setAndStartCustomTimer(mins) {
+  unlockAudio();
+  requestWakeLock();
+  const ct = ui.customTimer;
+  ct.inputMins = mins;
+  ct.totalSec = mins * 60;
+  ct.remainingSec = mins * 60;
+  ct.endsAt = Date.now() + ct.remainingSec * 1000;
+  ct.running = true;
+  ct.ringing = false;
+  render();
+}
+
+function toggleCustomTimer() {
+  unlockAudio();
+  const ct = ui.customTimer;
+  if (ct.ringing) { stopCustomTimerAlarm(); return; }
+  if (ct.running) {
+    ct.remainingSec = Math.max(0, Math.ceil((ct.endsAt - Date.now()) / 1000));
+    ct.running = false;
+    ct.endsAt = null;
+    releaseWakeLockIfIdle();
+  } else if (ct.remainingSec > 0) {
+    ct.endsAt = Date.now() + ct.remainingSec * 1000;
+    ct.running = true;
+    requestWakeLock();
+  }
+  render();
+}
+
+function adjustCustomTimer(deltaSec) {
+  const ct = ui.customTimer;
+  if (ct.running && ct.endsAt) {
+    ct.endsAt += deltaSec * 1000;
+    ct.remainingSec = Math.max(0, Math.ceil((ct.endsAt - Date.now()) / 1000));
+  } else {
+    ct.remainingSec += deltaSec;
+  }
+  ct.totalSec = Math.max(ct.totalSec, ct.remainingSec);
+  updateMainTimerDOMOnly();
+  renderHeaderTimers();
+}
+
+function resetCustomTimer() {
+  const ct = ui.customTimer;
+  ct.running = false;
+  ct.ringing = false;
+  ct.endsAt = null;
+  ct.totalSec = ct.inputMins * 60;
+  ct.remainingSec = ct.inputMins * 60;
+  if (!anyTimerRinging()) stopAlarmLoop();
+  releaseWakeLockIfIdle();
+  render();
+}
+
+function stopCustomTimerAlarm() {
+  resetCustomTimer();
+  toast('Alarm silenced');
+}
+
+/* --- Recipe Step Timers --- */
+
+function startStepTimer(label, mins) {
+  unlockAudio();
+  requestWakeLock();
+  const id = 'tm_' + Date.now();
+  const sec = mins * 60;
+  ui.timers.push({ id, label, totalSec: sec, remainingSec: sec, endsAt: Date.now() + sec * 1000, running: true, ringing: false });
+  toast(`⏱ Timer started: ${label} (${mins}m)`);
+  renderHeaderTimers();
+  if (document.getElementById('timerTrayRoot')) renderRecipeModal();
+}
+
+function toggleTimer(id) {
+  unlockAudio();
+  const t = ui.timers.find(x => x.id === id);
+  if (!t) return;
+  if (t.remainingSec <= 0 || t.ringing) {
+    ui.timers = ui.timers.filter(x => x.id !== id);
+    if (!anyTimerRinging()) stopAlarmLoop();
+    releaseWakeLockIfIdle();
+  } else if (t.running) {
+    t.remainingSec = Math.max(0, Math.ceil((t.endsAt - Date.now()) / 1000));
+    t.running = false;
+    t.endsAt = null;
+  } else {
+    t.endsAt = Date.now() + t.remainingSec * 1000;
+    t.running = true;
+    requestWakeLock();
+  }
+  renderHeaderTimers();
+  if (document.getElementById('timerTrayRoot')) renderRecipeModal();
+}
+
+function dismissRingingTimers() {
+  ui.testingAlarm = false;
+  if (ui.customTimer.ringing) {
+    ui.customTimer.ringing = false;
+    ui.customTimer.running = false;
+    ui.customTimer.endsAt = null;
+    ui.customTimer.totalSec = ui.customTimer.inputMins * 60;
+    ui.customTimer.remainingSec = ui.customTimer.inputMins * 60;
+  }
+  ui.timers = ui.timers.filter(t => !t.ringing && t.remainingSec > 0);
+  stopAlarmLoop();
+  releaseWakeLockIfIdle();
+  render();
+  if (document.getElementById('timerTrayRoot')) renderRecipeModal();
+}
+
+setInterval(() => {
+  // Update live ambient kitchen clock (HH:MM:SS) + check Midnight Rollover & Night Dimmer
+  updateLiveClockDisplay();
+  checkNightDimAndRollover();
+
+  const now = Date.now();
+  let stepChanged = false;
+  let justFinished = false;
+
+  // Tick Main-Screen Custom Digital Timer (wall-clock accurate)
+  const ct = ui.customTimer;
+  if (ct.running && ct.endsAt) {
+    const nextSec = Math.max(0, Math.ceil((ct.endsAt - now) / 1000));
+    if (nextSec !== ct.remainingSec) {
+      ct.remainingSec = nextSec;
+      if (ct.remainingSec === 0) {
+        ct.running = false;
+        ct.ringing = true;
+        ct.endsAt = null;
+        justFinished = true;
+        startAlarmLoop(28);
+        toast('🔔 Kitchen Timer Done!');
+      } else {
+        updateMainTimerDOMOnly();
+        if (ui.tab !== 'menu') renderHeaderTimers();
+      }
+    }
+  }
+
+  // Tick Recipe Step Timers (wall-clock accurate)
+  ui.timers.forEach(t => {
+    if (t.running && t.endsAt) {
+      const nextSec = Math.max(0, Math.ceil((t.endsAt - now) / 1000));
+      if (nextSec !== t.remainingSec) {
+        t.remainingSec = nextSec;
+        stepChanged = true;
+        if (t.remainingSec === 0) {
+          t.running = false;
+          t.ringing = true;
+          t.endsAt = null;
+          justFinished = true;
+          startAlarmLoop(28);
+          toast(`🔔 Timer done: ${t.label}!`);
+        }
+      }
+    }
+  });
+
+  if (justFinished) {
+    render();
+    if (document.getElementById('timerTrayRoot')) renderRecipeModal();
+  } else if (stepChanged) {
+    renderHeaderTimers();
+    if (document.getElementById('timerTrayRoot')) {
+      document.getElementById('timerTrayRoot').innerHTML = renderTimerChips();
+    }
+  }
+}, 250);
+
+function renderTimerChips() {
+  if (!ui.timers.length) return '';
+  return ui.timers.map(t => `
+    <div class="timer-chip ${t.ringing || t.remainingSec === 0 ? 'done' : t.running ? 'running' : ''}" onclick="toggleTimer('${t.id}')" title="Tap to pause/resume or dismiss">
+      <div class="timer-chip-lbl">${esc(t.label)}</div>
+      <div class="timer-chip-time">${t.remainingSec === 0 ? '🔔 Done!' : formatTimerClock(t.remainingSec)}</div>
+    </div>
+  `).join('');
+}
+
+function toggleCookMode() {
+  ui.recipe.cookMode = !ui.recipe.cookMode;
+  ui.recipe.cookStep = 0;
+  if (ui.recipe.cookMode) { unlockAudio(); requestWakeLock(); }
+  else releaseWakeLockIfIdle();
+  renderRecipeModal();
+}
+
+function renderRecipeModal() {
+  const { dishId, typeId, servings, subTab, checkedIngs, cookMode, cookStep } = ui.recipe;
+  const dish = getDish(dishId), type = getType(dishId, typeId);
+  if (!dish || !type) return;
+
+  const basePortions = Number(state.settings.household_portions) || 3;
+  const scale = servings / basePortions;
+  const st = getDishStats(dishId);
+  const ingLines = String(type.ingredients || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const stepLines = String(type.steps || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const freshIngs = ingLines.filter(l => !l.startsWith('~'));
+  const pantryIngs = ingLines.filter(l => l.startsWith('~'));
+  const hasNotes = Boolean(String(type.notes_links || '').trim());
+
+  if (cookMode && stepLines.length) {
+    const idx = Math.max(0, Math.min(stepLines.length - 1, cookStep));
+    const clean = stepLines[idx].replace(/^\d+\.\s*/, '');
+    const mins = detectMinutesInStep(clean);
+    openModal(`
+      <div class="sheet-head">
+        <div>
+          <div class="small muted">Hands-Free Cook Mode · Screen Awake</div>
+          <h2 class="sheet-title">${esc(dish.icon)} ${esc(dish.name)}</h2>
+        </div>
+        <button class="btn btn-light btn-xs" onclick="toggleCookMode()">Exit Cook Mode</button>
+      </div>
+      <div id="timerTrayRoot" class="timer-tray">${renderTimerChips()}</div>
+      <div class="cook-mode-box">
+        <div>
+          <div class="cook-step-kicker">Step ${idx + 1} of ${stepLines.length}</div>
+          <div class="cook-step-big">${esc(clean)}</div>
+          ${mins ? `<button class="step-timer-btn" style="font-size:15px;padding:10px 18px" onclick="startStepTimer('Step ${idx + 1}', ${mins})">⏱ Start ${mins}m Ringing Timer</button>` : ''}
+        </div>
+        <div class="row-wrap" style="justify-content:space-between;margin-top:20px">
+          <button class="btn btn-dark-ghost" ${idx === 0 ? 'disabled style="opacity:0.35"' : ''} onclick="ui.recipe.cookStep=${Math.max(0, idx - 1)};renderRecipeModal()">← Previous</button>
+          ${idx < stepLines.length - 1
+            ? `<button class="btn btn-primary" onclick="ui.recipe.cookStep=${idx + 1};renderRecipeModal()">Next Step →</button>`
+            : `<button class="btn btn-green" onclick="toggleCookMode();openRateModal('${esc(dishId)}','${esc(typeId)}','${esc(dishId)}')">Finish &amp; Log Dish ✓</button>`}
+        </div>
+      </div>
+    `);
+    return;
+  }
+
+  const renderIngItem = (rawLine, idxKey) => {
+    const p = parseIngredientLine(rawLine);
+    if (!p) return '';
+    const scaledQty = p.qty !== null ? `${formatQty(p.qty * scale)}${p.unit ? ' ' + p.unit : ''}` : '';
+    const isDone = !!checkedIngs[idxKey];
+    return `
+      <div class="r-ing-row ${isDone ? 'done' : ''}" onclick="ui.recipe.checkedIngs['${idxKey}']=!ui.recipe.checkedIngs['${idxKey}'];renderRecipeModal()">
+        <div class="r-ing-name">${esc(p.name)}</div>
+        ${scaledQty ? `<div class="r-ing-qty">${esc(scaledQty)}</div>` : ''}
+        <span class="r-ing-box">${isDone ? '✓' : ''}</span>
+      </div>
+    `;
+  };
+
+  let bodyContent = '';
+  if (subTab === 'ingredients') {
+    bodyContent = ingLines.length ? `
+      ${freshIngs.map((l, i) => renderIngItem(l, 'f' + i)).join('')}
+      ${pantryIngs.length ? `<div class="small muted" style="font-weight:800;text-transform:uppercase;letter-spacing:0.06em;margin:14px 0 6px">Pantry &amp; Spices</div>` : ''}
+      ${pantryIngs.map((l, i) => renderIngItem(l, 'p' + i)).join('')}
+    ` : `<p class="muted" style="text-align:center;padding:18px 0">No ingredients yet — tap Edit above.</p>`;
+  } else if (subTab === 'directions') {
+    bodyContent = `
+      <div id="timerTrayRoot" class="timer-tray">${renderTimerChips()}</div>
+      ${stepLines.length ? stepLines.map((s, idx) => {
+        const clean = s.replace(/^\d+\.\s*/, '');
+        const mins = detectMinutesInStep(clean);
+        return `
+          <div class="step-card">
+            <div class="step-num">Step ${idx + 1}</div>
+            <p class="step-text">${esc(clean)}</p>
+            ${mins ? `<button class="step-timer-btn" onclick="startStepTimer('Step ${idx + 1}', ${mins})">⏱ + Start ${mins}m Timer</button>` : ''}
+          </div>
+        `;
+      }).join('') : `<p class="muted" style="text-align:center;padding:18px 0">No steps yet.</p>`}
+    `;
+  } else {
+    bodyContent = `<div class="step-card">${linkify(type.notes_links)}</div>`;
+  }
+
+  openModal(`
+    <div class="recipe-hero">
+      <button class="hero-circle-btn left" onclick="closeModal()">×</button>
+      <div class="recipe-hero-emoji">${esc(dish.icon || '🍽️')}</div>
+      ${stepLines.length ? `<button class="hero-circle-btn cook-shift" onclick="toggleCookMode()">🍳 Cook Mode</button>` : ''}
+      <button class="hero-circle-btn edit-shift" onclick="openEditRecipeModal('${esc(dishId)}','${esc(typeId)}')">✎ Edit</button>
+      <button class="hero-circle-btn fav-hero ${isRecipeFav(dishId, typeId) ? 'is-fav' : ''}" onclick="toggleRecipeFavorite('${esc(dishId)}','${esc(typeId)}', event)" title="Toggle Favorite">${isRecipeFav(dishId, typeId) ? '♥' : '♡'}</button>
+    </div>
+    <div class="recipe-body">
+      <h2 class="recipe-title">${esc(dish.name)}</h2>
+      <div class="recipe-sub">${esc(type.type_name)} · Effort ${dish.effort} (${EFFORT_LABELS[dish.effort]})</div>
+
+      <div class="recipe-kpi-grid">
+        <div class="kpi-tile">
+          <div class="stepper">
+            <button class="step-btn" onclick="ui.recipe.servings=Math.max(1,ui.recipe.servings-1);renderRecipeModal()">−</button>
+            <span>${servings} servings</span>
+            <button class="step-btn" onclick="ui.recipe.servings=Math.min(18,ui.recipe.servings+1);renderRecipeModal()">+</button>
+          </div>
+        </div>
+        <div class="kpi-tile">⏱ ${type.minutes}m Time</div>
+        <div class="kpi-tile">${renderHearts(dish.health)} Health</div>
+        <div class="kpi-tile">${st.count ? `★ ${st.avg.toFixed(1)}/3 (${st.count})` : '★ Not rated yet'}</div>
+      </div>
+
+      <div class="pill-tabs ${hasNotes ? 'has-3' : ''}">
+        <button class="${subTab === 'ingredients' ? 'active' : ''}" onclick="ui.recipe.subTab='ingredients';renderRecipeModal()">Ingredients</button>
+        <button class="${subTab === 'directions' ? 'active' : ''}" onclick="ui.recipe.subTab='directions';renderRecipeModal()">Directions</button>
+        ${hasNotes ? `<button class="${subTab === 'notes' ? 'active' : ''}" onclick="ui.recipe.subTab='notes';renderRecipeModal()">Notes</button>` : ''}
+      </div>
+
+      ${bodyContent}
+
+      <div class="gf-box" style="margin-top:14px">
+        <strong>Coeliac &amp; Baby Note:</strong> Always verify labels on packaged masalas, sauces, tamari, and bases for hidden gluten. Set aside baby's portion before chilli, salt, or whole nuts. Home cooking guide, not medical advice.
+      </div>
+    </div>
+  `, true);
+}
+
+/* ==================== PAIRED BATCH SWAP, REPLACE + SUGGEST NEW, EDITORS ==================== */
+
+function openSwapModal(slotIndex) {
+  const slot = getSlot(slotIndex), info = getSlotDisplay(slot);
+  const nextSlot = getSlot((slotIndex + 1) % 42);
+  const hasPairedLeftover = info.isBatch && nextSlot && nextSlot.slot_type === 'L';
+
+  openModal(`
+    <div class="sheet-head"><h2 class="sheet-title">Swap Day</h2><button class="close-btn" onclick="closeModal()">×</button></div>
+    <p class="muted" style="margin-top:0">Swap <strong>Week ${slot.week} ${DAY_NAMES[slot.weekday]} (${esc(info.title)})</strong> with:</p>
+    ${hasPairedLeftover ? `
+      <label class="notice-box" style="display:flex;align-items:center;gap:10px;cursor:pointer">
+        <input type="checkbox" id="swapPairedChk" checked style="width:20px;height:20px" />
+        <span><strong>Also move tomorrow's Leftover day together</strong> (keeps Batch + Leftover paired!)</span>
+      </label>
+    ` : (info.isLeftover ? `<div class="notice-box">Tip: Swap the Batch cook day instead if you want to move both days together.</div>` : '')}
+    <div class="field">
+      <label>Target day</label>
+      <select id="swapTarget">
+        ${state.plan.filter(s => s.slot_index !== slotIndex).map(s => {
+          const i = getSlotDisplay(s);
+          return `<option value="${s.slot_index}">Week ${s.week} ${DAY_NAMES[s.weekday]} — ${esc(i.title)}${i.subtitle ? ' (' + esc(i.subtitle) + ')' : ''}</option>`;
+        }).join('')}
+      </select>
+    </div>
+    <button class="btn btn-primary" style="width:100%" onclick="performSwap(${slotIndex})">Swap Permanently</button>
+  `);
+}
+
+async function performSwap(slotA) {
+  const slotB = Number(document.getElementById('swapTarget').value);
+  const chk = document.getElementById('swapPairedChk');
+  const movePairedLeftover = Boolean(chk && chk.checked);
+
+  const swapLocal = (idxA, idxB) => {
+    const a = getSlot(idxA), b = getSlot(idxB);
+    if (!a || !b) return;
+    const tmp = { dish_id: a.dish_id, type_id: a.type_id, slot_type: a.slot_type };
+    a.dish_id = b.dish_id; a.type_id = b.type_id; a.slot_type = b.slot_type;
+    b.dish_id = tmp.dish_id; b.type_id = tmp.type_id; b.slot_type = tmp.slot_type;
+  };
+  swapLocal(slotA, slotB);
+  if (movePairedLeftover) {
+    const nextA = (slotA + 1) % 42, nextB = (slotB + 1) % 42;
+    if (nextA !== slotB && nextB !== slotA) swapLocal(nextA, nextB);
+  }
+  saveCachedState(); closeModal(); render();
+  toast(movePairedLeftover ? 'Batch + Leftover days swapped together!' : 'Days swapped — shopping list updated');
+  await apiPost('swapSlots', { slotA, slotB, movePairedLeftover });
+}
+
+function openReplaceModal(slotIndex) {
+  const slot = getSlot(slotIndex);
+  const sorted = state.dishes.slice().sort((a, b) => a.name.localeCompare(b.name));
+  openModal(`
+    <div class="sheet-head"><h2 class="sheet-title">Replace Dish</h2><button class="close-btn" onclick="closeModal()">×</button></div>
+    <p class="muted" style="margin-top:0">Replace <strong>Week ${slot.week} ${DAY_NAMES[slot.weekday]}</strong> permanently:</p>
+    ${slot.slot_type === 'B' ? `<div class="notice-box"><strong>Heads up:</strong> Replacing a batch day leaves tomorrow's leftover slot orphaned unless you update it too.</div>` : ''}
+    <div class="field">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
+        <label style="margin:0">Choose new dish</label>
+        <button class="btn btn-light btn-xs" onclick="suggestUnmadeDish()">✨ Suggest unmade dish</button>
+      </div>
+      <select id="replaceDishSel">${(() => {
+        const favD = sorted.filter(d => isAnyDishStyleFav(d.dish_id));
+        const opt = d => `<option value="${esc(d.dish_id)}">${esc(d.icon || '🍽️')} ${esc(d.name)} (${d.typical_minutes}m)</option>`;
+        return (favD.length ? `<optgroup label="❤️ Favorite Dishes">${favD.map(opt).join('')}</optgroup>` : '')
+          + `<optgroup label="All Dishes">${sorted.map(opt).join('')}</optgroup>`;
+      })()}</select>
+    </div>
+    <button class="btn btn-primary" style="width:100%" onclick="performReplace(${slotIndex})">Replace Permanently</button>
+  `);
+}
+
+function suggestUnmadeDish() {
+  const inPlan = new Set(state.plan.map(p => p.dish_id));
+  const logged = new Set(state.log.map(l => l.dish_id));
+  let pool = state.dishes.filter(d => !inPlan.has(d.dish_id) && !logged.has(d.dish_id));
+  if (!pool.length) pool = state.dishes.filter(d => !logged.has(d.dish_id));
+  if (!pool.length) pool = state.dishes;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  const sel = document.getElementById('replaceDishSel');
+  if (sel && pick) { sel.value = pick.dish_id; toast(`Suggested: ${pick.name}`); }
+}
+
+async function performReplace(slotIndex) {
+  const dishId = document.getElementById('replaceDishSel').value;
+  const firstType = getTypesForDish(dishId)[0];
+  const typeId = firstType ? firstType.type_id : 'std';
+  const slot = getSlot(slotIndex);
+  slot.dish_id = dishId; slot.type_id = typeId; slot.slot_type = '';
+  saveCachedState(); closeModal(); render(); toast('Dish replaced — shopping list updated');
+  await apiPost('replaceSlot', { slot_index: slotIndex, dish_id: dishId, type_id: typeId, slot_type: '' });
+}
+
+function openEditRecipeModal(dishId, typeId) {
+  const dish = getDish(dishId), type = getType(dishId, typeId);
+  if (!dish || !type) return;
+  openModal(`
+    <div class="sheet-head"><h2 class="sheet-title">Edit: ${esc(dish.name)} (${esc(type.type_name)})</h2><button class="close-btn" onclick="closeModal()">×</button></div>
+    <div class="row-wrap">
+      <div class="field" style="flex:1"><label>Minutes</label><input id="edMin" type="number" value="${type.minutes}" /></div>
+      <div class="field" style="flex:1"><label>Dish Effort</label>
+        <select id="edEffort">
+          <option value="1" ${dish.effort==1?'selected':''}>1 – Easy</option>
+          <option value="2" ${dish.effort==2?'selected':''}>2 – Medium</option>
+          <option value="3" ${dish.effort==3?'selected':''}>3 – Big cook</option>
+        </select>
+      </div>
+      <div class="field" style="flex:1"><label>Type Flags (P, G)</label><input id="edFlags" value="${esc(type.type_flags)}" /></div>
+    </div>
+    <div class="field">
+      <label>Ingredients (one per line; prefix pantry staples with ~)</label>
+      <textarea id="edIng" oninput="checkBrownRiceHint()">${esc(type.ingredients)}</textarea>
+      <div id="brownRiceHint" class="notice-box hidden">Tip: Brown rice cooks longer than basmati — check minutes and steps too.</div>
+    </div>
+    <div class="field"><label>Steps (one per line)</label><textarea id="edSteps">${esc(type.steps)}</textarea></div>
+    <div class="field"><label>Notes &amp; YouTube Links</label><textarea id="edNotes" style="min-height:80px">${esc(type.notes_links)}</textarea></div>
+    <button class="btn btn-primary" style="width:100%" onclick="saveEditedRecipe('${esc(dishId)}','${esc(typeId)}')">Save Changes</button>
+  `);
+  checkBrownRiceHint();
+}
+function checkBrownRiceHint() {
+  const el = document.getElementById('edIng'), h = document.getElementById('brownRiceHint');
+  if (el && h) h.classList.toggle('hidden', !/brown\s+rice/i.test(el.value));
+}
+async function saveEditedRecipe(dishId, typeId) {
+  const dish = getDish(dishId), type = getType(dishId, typeId);
+  const updated = {
+    dish_id: dishId, type_id: typeId, type_name: type.type_name,
+    minutes: Number(document.getElementById('edMin').value) || 40,
+    type_flags: document.getElementById('edFlags').value.trim(),
+    ingredients: document.getElementById('edIng').value.trim(),
+    steps: document.getElementById('edSteps').value.trim(),
+    notes_links: document.getElementById('edNotes').value.trim(),
+    dish_effort: Number(document.getElementById('edEffort').value) || dish.effort
+  };
+  Object.assign(type, updated); dish.effort = updated.dish_effort;
+  saveCachedState(); closeModal(); render(); toast('Recipe saved');
+  await apiPost('saveType', updated);
+}
+
+/* ==================== COOK LOG, CUSTOM EXTRAS, ADD DISH/TYPE, SETTINGS ==================== */
+
+function openRateModal(dishId, typeId, plannedDishId) {
+  const dish = getDish(dishId), type = getType(dishId, typeId);
+  openModal(`
+    <div class="sheet-head">
+      <div><div class="small muted">How was it?</div><h2 class="sheet-title">${esc(dish ? dish.icon + ' ' + dish.name : dishId)}${type && type.type_name !== 'Standard' ? ' (' + esc(type.type_name) + ')' : ''}</h2></div>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+    <div class="rate-stack">
+      <button class="rate-btn" onclick="submitLog('${esc(dishId)}','${esc(typeId)}',3,'${esc(plannedDishId)}')"><span>Make again</span><span style="color:#b88a12">★★★</span></button>
+      <button class="rate-btn" onclick="submitLog('${esc(dishId)}','${esc(typeId)}',2,'${esc(plannedDishId)}')"><span>Fine</span><span style="color:#b88a12">★★☆</span></button>
+      <button class="rate-btn" onclick="submitLog('${esc(dishId)}','${esc(typeId)}',1,'${esc(plannedDishId)}')"><span>Never again</span><span style="color:#c8553d">★☆☆</span></button>
+    </div>
+  `);
+}
+async function submitLog(dishId, typeId, stars, plannedDishId) {
+  const entry = {
+    log_id: 'log_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+    timestamp: new Date().toISOString(),
+    dish_id: dishId, type_id: typeId || 'std', stars,
+    planned_dish_id: plannedDishId || dishId, logged_by: getDeviceName()
+  };
+  state.log.push(entry); saveCachedState(); closeModal(); render(); toast('Logged to Cook Log');
+  await apiPost('addLog', entry);
+}
+async function confirmDeleteLog(logId) {
+  state.log = state.log.filter(l => l.log_id !== logId); ui.deleteConfirmId = null;
+  saveCachedState(); render(); toast('Log deleted');
+  await apiPost('deleteLog', { log_id: logId });
+}
+
+function openSomethingElseModal(plannedDishId) {
+  const sorted = state.dishes.slice().sort((a, b) => a.name.localeCompare(b.name));
+  openModal(`
+    <div class="sheet-head"><h2 class="sheet-title">I cooked something else</h2><button class="close-btn" onclick="closeModal()">×</button></div>
+    <div class="field">
+      <label>Pick from library</label>
+      <select id="seDish"><option value="">— Select a dish —</option>${sorted.map(d => `<option value="${esc(d.dish_id)}">${esc(d.icon || '🍽️')} ${esc(d.name)}</option>`).join('')}</select>
+    </div>
+    <div class="field"><label>Or type a brand-new dish (defaults: 40m, Effort 2, Health 2)</label><input id="seNewName" placeholder="e.g. Chapli Kebab" /></div>
+    <button class="btn btn-primary" style="width:100%" onclick="proceedSomethingElse('${esc(plannedDishId)}')">Next: Rate Dish</button>
+  `);
+}
+function proceedSomethingElse(plannedDishId) {
+  const chosenId = document.getElementById('seDish').value;
+  const newName = document.getElementById('seNewName').value.trim();
+  if (!chosenId && !newName) { toast('Pick a dish or enter a new name'); return; }
+  let dishId = chosenId, typeId = 'std';
+  if (newName) {
+    dishId = 'd' + Date.now().toString(36);
+    const d = { dish_id: dishId, name: newName, icon: '🍽️', typical_minutes: 40, effort: 2, health: 2, dish_flags: '' };
+    state.dishes.push(d);
+    state.types.push({ dish_id: dishId, type_id: 'std', type_name: 'Standard', minutes: 40, type_flags: '', ingredients: '', steps: '', notes_links: '' });
+    saveCachedState();
+    apiPost('addDish', { ...d, first_type_id: 'std', first_type_name: 'Standard' });
+  } else {
+    const t = getTypesForDish(dishId)[0]; if (t) typeId = t.type_id;
+  }
+  openRateModal(dishId, typeId, plannedDishId);
+}
+
+function openAddDishModal() {
+  openModal(`
+    <div class="sheet-head"><h2 class="sheet-title">Add New Dish</h2><button class="close-btn" onclick="closeModal()">×</button></div>
+    <div class="field"><label>Dish Name</label><input id="adName" placeholder="e.g. Chicken Sajji" /></div>
+    <div class="row-wrap">
+      <div class="field" style="flex:1"><label>Emoji</label><input id="adIcon" value="🍲" /></div>
+      <div class="field" style="flex:1"><label>Minutes</label><input id="adMin" type="number" value="40" /></div>
+    </div>
+    <div class="row-wrap">
+      <div class="field" style="flex:1"><label>Effort</label><select id="adEffort"><option value="1">1 – Easy</option><option value="2" selected>2 – Medium</option><option value="3">3 – Big cook</option></select></div>
+      <div class="field" style="flex:1"><label>Health</label><select id="adHealth"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div>
+    </div>
+    <div class="field"><label>Flags (P = Prep ahead, G = GF swap)</label><input id="adFlags" placeholder="Optional" /></div>
+    <button class="btn btn-primary" style="width:100%" onclick="submitAddDish()">Add Dish</button>
+  `);
+}
+async function submitAddDish() {
+  const name = document.getElementById('adName').value.trim();
+  if (!name) { toast('Enter a dish name'); return; }
+  const dishId = 'd' + Date.now().toString(36), mins = Number(document.getElementById('adMin').value) || 40;
+  const d = { dish_id: dishId, name, icon: document.getElementById('adIcon').value.trim() || '🍽️', typical_minutes: mins, effort: Number(document.getElementById('adEffort').value) || 2, health: Number(document.getElementById('adHealth').value) || 2, dish_flags: document.getElementById('adFlags').value.trim() };
+  state.dishes.push(d);
+  state.types.push({ dish_id: dishId, type_id: 'std', type_name: 'Standard', minutes: mins, type_flags: '', ingredients: '', steps: '', notes_links: '' });
+  saveCachedState(); closeModal(); render(); toast('Dish added');
+  await apiPost('addDish', { ...d, first_type_id: 'std', first_type_name: 'Standard' });
+}
+
+function openAddTypeModal(dishId) {
+  const dish = getDish(dishId);
+  openModal(`
+    <div class="sheet-head"><h2 class="sheet-title">Add Style to ${esc(dish.name)}</h2><button class="close-btn" onclick="closeModal()">×</button></div>
+    <div class="field"><label>Style Name</label><input id="atName" placeholder="e.g. White Karahi" /></div>
+    <div class="row-wrap">
+      <div class="field" style="flex:1"><label>Minutes</label><input id="atMin" type="number" value="${dish.typical_minutes}" /></div>
+      <div class="field" style="flex:1"><label>Flags (P, G)</label><input id="atFlags" placeholder="Optional" /></div>
+    </div>
+    <button class="btn btn-primary" style="width:100%" onclick="submitAddType('${esc(dishId)}')">Add Style</button>
+  `);
+}
+async function submitAddType(dishId) {
+  const typeName = document.getElementById('atName').value.trim();
+  if (!typeName) { toast('Enter a style name'); return; }
+  const t = { dish_id: dishId, type_id: 't' + Date.now().toString(36), type_name: typeName, minutes: Number(document.getElementById('atMin').value) || 40, type_flags: document.getElementById('atFlags').value.trim(), ingredients: '', steps: '', notes_links: '' };
+  state.types.push(t); saveCachedState(); closeModal(); openDishModal(dishId); toast('Style added');
+  await apiPost('addType', t);
+}
+
+/* ==================== TICKS, CUSTOM SHOP EXTRAS, SETTINGS, AI EXPORT ==================== */
+
+async function toggleTick(weekStart, itemKey) {
+  const key = `${weekStart}::${itemKey}`;
+  const nextVal = !state.shopTicks[key];
+  state.shopTicks[key] = nextVal; saveCachedState(); render();
+  await apiPost('setShopTick', { week_start: weekStart, item_key: itemKey, bought: nextVal });
+}
+
+async function addCustomExtra(weekStart) {
+  const nameEl = document.getElementById('exName');
+  const qtyEl = document.getElementById('exQty');
+  const catEl = document.getElementById('exCat');
+  const item_name = nameEl.value.trim();
+  if (!item_name) { toast('Enter an item name'); return; }
+  const item = {
+    extra_id: 'ex_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+    week_start: weekStart,
+    item_name,
+    qty: qtyEl.value.trim(),
+    category: catEl.value,
+    bought: false
+  };
+  state.shopExtras.push(item);
+  saveCachedState();
+  render();
+  toast('Added to Custom List');
+  await apiPost('addShopExtra', item);
+}
+
+async function toggleCustomExtra(extraId) {
+  const item = state.shopExtras.find(x => x.extra_id === extraId);
+  if (!item) return;
+  item.bought = !item.bought;
+  saveCachedState(); render();
+  await apiPost('toggleShopExtra', { extra_id: extraId, bought: item.bought });
+}
+
+async function deleteCustomExtra(extraId) {
+  state.shopExtras = state.shopExtras.filter(x => x.extra_id !== extraId);
+  saveCachedState(); render(); toast('Removed');
+  await apiPost('deleteShopExtra', { extra_id: extraId });
+}
+
+async function saveStartDate() {
+  const val = document.getElementById('startDateInput').value;
+  if (parseLocalDate(val).getDay() !== 1) { toast('Start date must be a Monday'); return; }
+  state.settings.start_date = val; saveCachedState(); ui.viewWeek = null; render(); toast('Start date updated');
+  await apiPost('updateSetting', { key: 'start_date', value: val });
+}
+function saveDeviceName() {
+  const name = document.getElementById('deviceNameInput').value.trim() || 'Kitchen';
+  localStorage.setItem(LS_USER, name); toast('Saved: ' + name);
+}
+function openConnectionModal() {
+  openModal(`
+    <div class="sheet-head"><h2 class="sheet-title">Google Sheet Connection</h2><button class="close-btn" onclick="closeModal()">×</button></div>
+    <div class="field"><label>Apps Script Web App URL</label><input id="mUrl" value="${esc(cfg.apiUrl)}" /></div>
+    <div class="field"><label>Secret Passphrase</label><input id="mToken" value="${esc(cfg.token)}" /></div>
+    <button class="btn btn-primary" style="width:100%" onclick="saveConnection('mUrl','mToken')">Save &amp; Sync</button>
+  `);
+}
+function saveConnection(urlId, tokenId, userId) {
+  const apiUrl = document.getElementById(urlId).value.trim();
+  const token = document.getElementById(tokenId).value.trim();
+  if (!apiUrl.startsWith('http')) { toast('Paste your Apps Script Web App URL'); return; }
+  cfg = { apiUrl, token }; localStorage.setItem(LS_CFG, JSON.stringify(cfg));
+  if (userId) { const u = document.getElementById(userId).value.trim(); if (u) localStorage.setItem(LS_USER, u); }
+  closeModal(); syncNow(true);
+}
+function copyShareLink() {
+  if (!cfg.apiUrl) { toast('Connect your Sheet first'); return; }
+  const link = `${window.location.origin}${window.location.pathname}#api=${encodeURIComponent(cfg.apiUrl)}&token=${encodeURIComponent(cfg.token || '')}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(() => toast('Setup link copied!'));
+  else prompt('Copy this link for your wife or iPad:', link);
+}
+function downloadBackup() {
+  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), data: state }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `kitchen-menu-backup-${formatYMD(new Date())}.json`; a.click();
+  toast('Full JSON backup downloaded');
+}
+function downloadAiRebalanceExport() {
+  const summary = state.dishes.map(d => {
+    const st = getDishStats(d.dish_id);
+    const skippedCount = state.log.filter(l => l.planned_dish_id === d.dish_id && l.dish_id !== d.dish_id).length;
+    return { dish_id: d.dish_id, name: d.name, effort: d.effort, health: d.health, times_cooked: st.count, avg_stars: st.count ? Number(st.avg.toFixed(2)) : null, times_swapped_away: skippedCount };
+  });
+  const payload = {
+    purpose: 'Upload this file to Gemini after 3-6 months to rebalance the 6-week Plan tab based on real cooking patterns while preserving all recipes in Dishes, Types, and Sides.',
+    exportedAt: new Date().toISOString(),
+    dishPerformanceSummary: summary,
+    cookLog: state.log,
+    currentPlan: state.plan,
+    sidesCount: (state.sides || []).length
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `kitchen-ai-rebalance-${formatYMD(new Date())}.json`; a.click();
+  toast('AI Rebalance export downloaded');
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+/* ==================== BOOT ==================== */
+hydrateFavsFromSettings();
+state.dayOverrides = hydrateFallbackOverridesFromSettings(state.dayOverrides || {});
+render();
+updateLiveClockDisplay();
+renderWeatherPill();
+fetchWeather(false);
+setInterval(() => { if (!document.hidden) fetchWeather(false); }, 20 * 60 * 1000); // refresh temp every 20m
+
+if (cfg.apiUrl) {
+  syncNow(false);
+  setInterval(() => { if (!document.hidden) syncNow(false); }, 45000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) syncNow(false); });
+}
+</script>
+</body>
+</html>
