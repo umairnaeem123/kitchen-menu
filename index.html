@@ -590,13 +590,13 @@
       display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
     }
 
-    /* ==================== ALWAYS-ON DISPLAY v26 (ZERO-SCROLL IPAD LANDSCAPE BENTO) ==================== */
+    /* ==================== ALWAYS-ON DISPLAY v28 (WALL-READABLE 3-ROW BENTO) ==================== */
     .aod-overlay {
       position: fixed; inset: 0; z-index: 200;
-      background: radial-gradient(circle at 20% 0%, #151b2c 0%, #0b0e14 55%, #07090d 100%);
+      background: radial-gradient(circle at 20% 0%, #151c2e 0%, #0a0d14 58%, #06080d 100%);
       color: #e5e7eb;
       display: flex; align-items: stretch; justify-content: center;
-      padding: calc(8px + var(--safe-top)) 10px calc(8px + var(--safe-bottom));
+      padding: calc(10px + var(--safe-top)) 12px calc(10px + var(--safe-bottom));
       user-select: none;
       overflow-y: auto;
       overflow-x: hidden;
@@ -605,8 +605,8 @@
     .aod-overlay.extra-dim { filter: brightness(0.62); }
 
     .aod-shell {
-      width: 100%; max-width: 1440px;
-      display: flex; flex-direction: column; gap: 8px;
+      width: 100%; max-width: 1480px;
+      display: flex; flex-direction: column; gap: 10px;
       min-width: 0;
       transition: transform 1.2s ease;
     }
@@ -625,20 +625,20 @@
       }
     }
 
-    /* TOP HERO BANNER: Clock (Left) + 2-Line Daily Quote (Center) + Weather & 2x2 Buttons (Right) */
+    /* ROW 1 — TOP HERO BANNER: Huge Clock (Left) + Scenic Quote (Center) + Weather & Wake/Dim (Right) */
     .aod-hero {
       position: relative;
       flex-shrink: 0;
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.12);
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.42);
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) auto;
+      grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
-      gap: 10px;
-      padding: 7px 12px;
+      gap: 14px;
+      padding: 9px 15px;
       min-width: 0;
     }
     @media (max-width: 779px) {
@@ -647,19 +647,19 @@
     .aod-hero-bg {
       position: absolute; inset: 0; z-index: 0;
       background-size: cover; background-position: center;
-      opacity: 0.46;
+      opacity: 0.48;
       transition: background-image 0.6s ease;
     }
     .aod-hero-scrim {
       position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(90deg, rgba(8,11,18,0.88) 0%, rgba(10,15,28,0.44) 48%, rgba(8,11,18,0.88) 100%);
+      background: linear-gradient(90deg, rgba(8,11,18,0.88) 0%, rgba(10,15,28,0.38) 48%, rgba(8,11,18,0.88) 100%);
     }
     .aod-hero > *:not(.aod-hero-bg):not(.aod-hero-scrim) { position: relative; z-index: 2; }
 
     .aod-clock-col {
-      display: flex; flex-direction: column; gap: 3px;
-      padding-right: 10px;
-      border-right: 1px solid rgba(255,255,255,0.12);
+      display: flex; flex-direction: column; gap: 4px;
+      padding-right: 14px;
+      border-right: 1px solid rgba(255,255,255,0.14);
       cursor: pointer;
       min-width: 0;
     }
@@ -667,32 +667,32 @@
       .aod-clock-col { border-right: none; padding-right: 0; align-items: center; }
     }
     .aod-clock-line {
-      display: flex; align-items: baseline; gap: 4px;
+      display: flex; align-items: baseline; gap: 5px;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
     .aod-hm {
-      font-size: clamp(36px, 4.4vw, 56px);
+      font-size: clamp(46px, 5.4vw, 68px);
       font-weight: 700; letter-spacing: -0.025em; line-height: 0.94; color: #f8fafc;
     }
-    .aod-sec { font-size: clamp(14px, 1.5vw, 20px); font-weight: 400; color: rgba(226,232,240,0.58); }
-    .aod-ampm { font-size: clamp(15px, 1.6vw, 21px); font-weight: 700; color: #cbd5e1; margin-left: 2px; }
+    .aod-sec { font-size: clamp(16px, 1.7vw, 22px); font-weight: 400; color: rgba(226,232,240,0.55); }
+    .aod-ampm { font-size: clamp(18px, 2vw, 25px); font-weight: 700; color: #cbd5e1; margin-left: 2px; }
     .aod-date-row {
-      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
-      font-size: 11px; font-weight: 600; color: #cbd5e1; line-height: 1.2;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      font-size: 13px; font-weight: 700; color: #e2e8f0; line-height: 1.2;
     }
 
     .aod-quote-col {
-      text-align: center; padding: 2px 6px; cursor: pointer; min-width: 0;
+      text-align: center; padding: 2px 10px; cursor: pointer; min-width: 0;
     }
     .aod-quote-text {
       font-family: Georgia, "Times New Roman", serif;
       font-style: italic;
-      font-size: clamp(12.5px, 1.4vw, 17px);
+      font-size: clamp(14.5px, 1.65vw, 20px);
       font-weight: 500;
       color: #f8fafc;
-      line-height: 1.28;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.65);
+      line-height: 1.3;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.7);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -708,25 +708,25 @@
       .aod-right-col { flex-wrap: wrap; justify-content: center; }
     }
     .aod-wx-glass {
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.68);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 14px;
-      padding: 6px 10px;
-      display: flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 15px;
+      padding: 7px 12px;
+      display: flex; align-items: center; gap: 10px;
       cursor: pointer; flex-shrink: 0;
     }
-    .aod-wx-temp { font-size: 21px; font-weight: 700; color: #f8fafc; line-height: 1.05; }
-    .aod-wx-sub { font-size: 10px; color: #cbd5e1; white-space: nowrap; }
+    .aod-wx-temp { font-size: 25px; font-weight: 700; color: #f8fafc; line-height: 1.05; }
+    .aod-wx-sub { font-size: 11px; font-weight: 600; color: #cbd5e1; white-space: nowrap; }
     .aod-wx-loc {
-      padding-left: 8px; border-left: 1px solid rgba(255,255,255,0.12);
-      font-size: 10.5px; font-weight: 700; color: #e2e8f0;
-      display: flex; flex-direction: column; gap: 2px;
+      padding-left: 10px; border-left: 1px solid rgba(255,255,255,0.14);
+      font-size: 12px; font-weight: 700; color: #f1f5f9;
+      display: flex; flex-direction: column; gap: 3px;
     }
     .aod-wx-metrics {
-      display: grid; grid-template-columns: repeat(2, auto); gap: 2px 7px;
-      font-size: 9.5px; font-weight: 600; color: #cbd5e1; white-space: nowrap;
+      display: grid; grid-template-columns: repeat(2, auto); gap: 2px 9px;
+      font-size: 11px; font-weight: 600; color: #cbd5e1; white-space: nowrap;
     }
     .aod-wx-metrics b { color: #f8fafc; font-weight: 700; }
 
@@ -843,53 +843,120 @@
       background: #fff; border: 2px solid #0f172a; box-shadow: 0 1px 5px rgba(0,0,0,0.45);
     }
 
+    /* Clean 2-button vertical stack (Wake + Dim/Bright only — Health & Finance removed!) */
     .aod-btn-stack {
-      display: grid;
-      grid-template-columns: repeat(2, auto);
-      gap: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
       flex-shrink: 0;
     }
     .aod-icon-btn {
-      height: 28px; padding: 0 8px; border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(30, 41, 59, 0.78); color: #e2e8f0;
-      font-size: 11px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      height: 30px; padding: 0 10px; border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(30, 41, 59, 0.82); color: #e2e8f0;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       white-space: nowrap;
     }
-    .aod-icon-btn:hover { background: rgba(51, 65, 85, 0.92); color: #fff; }
+    .aod-icon-btn:hover { background: rgba(51, 65, 85, 0.94); color: #fff; }
     .aod-icon-btn.wake { background: #2563eb; border-color: #3b82f6; color: #fff; }
 
     .aod-pill {
       display: inline-flex; align-items: center; gap: 4px;
-      font-size: 10px; font-weight: 700; color: #cbd5e1;
-      background: rgba(59,130,246,0.2); border: 1px solid rgba(96,165,250,0.3);
-      padding: 1.5px 6px; border-radius: 999px; white-space: nowrap;
+      font-size: 11px; font-weight: 700; color: #cbd5e1;
+      background: rgba(59,130,246,0.22); border: 1px solid rgba(96,165,250,0.34);
+      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
     }
     .aod-pill.prayer { color: #86efac; background: rgba(34,197,94,0.18); border-color: rgba(74,222,128,0.35); }
     .aod-pill.prep { color: #fde68a; background: rgba(234,179,8,0.18); border-color: rgba(250,204,21,0.35); }
     .aod-pill.timer { color: #93c5fd; background: rgba(37,99,235,0.28); border-color: rgba(96,165,250,0.5); font-variant-numeric: tabular-nums; }
 
-    /* MAIN 3-COLUMN PROPORTIONAL BENTO GRID — fits 1024px–1440px iPad landscape with ZERO overflow! */
-    .aod-bento {
+    /* ROW 2 — FULL-WIDTH 4-TACHOMETER ROW (LARGE WALL-READABLE GAUGES!) */
+    .aod-tacho-row {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      min-width: 0;
+    }
+    @media (max-width: 779px) {
+      .aod-tacho-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .aod-big-tacho {
+      background: linear-gradient(180deg, rgba(22, 29, 45, 0.96) 0%, rgba(15, 20, 32, 0.96) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 18px;
+      padding: 9px 12px 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      cursor: pointer; min-width: 0; overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .aod-big-tacho:hover {
+      border-color: rgba(96, 165, 250, 0.45);
+      background: linear-gradient(180deg, rgba(28, 37, 56, 0.98) 0%, rgba(18, 24, 38, 0.98) 100%);
+    }
+    .aod-bt-head {
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      margin-bottom: 1px;
+    }
+    .aod-bt-title {
+      font-size: 15px; font-weight: 800; color: #f1f5f9; letter-spacing: -0.01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .aod-bt-badge {
+      font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: rgba(255,255,255,0.08); color: #e2e8f0; white-space: nowrap; flex-shrink: 0;
+    }
+    .aod-bt-sync {
+      font-size: 10.5px; font-weight: 600; color: #94a3b8;
+      padding: 2px 6px; border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62%;
+    }
+    .aod-bt-sync.warn { color: #fcd34d; background: rgba(245,158,11,0.16); }
+    .aod-bt-svg-wrap {
+      width: 100%; display: flex; justify-content: center; align-items: center;
+      margin: -2px 0 -2px;
+    }
+    .aod-bt-svg {
+      width: 100%; max-width: 225px; max-height: 108px; height: auto; display: block; overflow: visible;
+    }
+    .aod-bt-pill {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      padding: 4px 10px;
+      text-align: center;
+      font-size: 12.5px; font-weight: 700; color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .aod-bt-pill b { color: #f8fafc; font-weight: 800; }
+
+    /* ROW 3 — BOTTOM 2-COLUMN SPLIT: LARGE CALENDAR (LEFT 64%) + TO-DO / UPCOMING / MARKET (RIGHT 36%) */
+    .aod-main-split {
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.38fr) minmax(0, 0.94fr);
-      gap: 8px;
+      grid-template-columns: minmax(0, 1.82fr) minmax(0, 1fr);
+      gap: 10px;
       align-items: stretch;
       min-width: 0;
       overflow: hidden;
     }
     @media (max-width: 779px) {
-      .aod-bento {
+      .aod-main-split {
         flex: none;
         grid-template-columns: minmax(0, 1fr);
         overflow: visible;
       }
     }
     .aod-col {
-      display: flex; flex-direction: column; gap: 8px;
+      display: flex; flex-direction: column; gap: 10px;
       min-width: 0; min-height: 0; height: 100%; overflow: hidden;
     }
     @media (max-width: 779px) {
@@ -897,58 +964,49 @@
     }
 
     .aod-card {
-      background: rgba(20, 24, 34, 0.92);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px;
-      padding: 9px 11px;
+      background: linear-gradient(180deg, rgba(20, 25, 38, 0.95) 0%, rgba(14, 18, 28, 0.95) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 18px;
+      padding: 11px 14px;
       min-width: 0; min-height: 0;
       overflow: hidden;
       display: flex; flex-direction: column;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.24);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.26);
     }
     .aod-card-grow { flex: 1; min-height: 0; }
     .aod-card-shrink { flex-shrink: 0; }
     .aod-scroll-body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; }
     .aod-scroll-body::-webkit-scrollbar { width: 3px; }
-    .aod-scroll-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 99px; }
+    .aod-scroll-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 99px; }
 
     .aod-card-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      margin-bottom: 6px; min-width: 0; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 8px; min-width: 0; flex-shrink: 0;
     }
     .aod-card-title {
-      font-size: 13.5px; font-weight: 700; color: #f1f5f9; letter-spacing: -0.015em;
-      display: flex; align-items: center; gap: 5px; white-space: nowrap;
+      font-size: 17px; font-weight: 800; color: #f8fafc; letter-spacing: -0.015em;
+      display: flex; align-items: center; gap: 7px; white-space: nowrap;
       overflow: hidden; text-overflow: ellipsis;
     }
+    .aod-cal-title-lg { font-size: clamp(19px, 2vw, 23px); }
+
     .aod-mini-btn {
-      height: 23px; padding: 0 7px; border-radius: 7px;
-      border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.06); color: #cbd5e1;
-      font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      height: 28px; padding: 0 10px; border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.08); color: #e2e8f0;
+      font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
-    .aod-mini-btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+    .aod-mini-btn:hover { background: rgba(255,255,255,0.16); color: #fff; }
     .aod-seg {
-      display: inline-flex; background: rgba(255,255,255,0.06);
-      border-radius: 7px; padding: 2px; gap: 1px; flex-shrink: 0;
+      display: inline-flex; background: rgba(255,255,255,0.07);
+      border-radius: 9px; padding: 2px; gap: 2px; flex-shrink: 0;
     }
     .aod-seg button {
       border: none; background: transparent; color: #94a3b8;
-      padding: 2px 7px; border-radius: 5px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+      padding: 3px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
       white-space: nowrap;
     }
     .aod-seg button.active { background: #2563eb; color: #fff; }
-
-    /* LEFT COL: Today Dinner & Events */
-    .aod-today-dinner {
-      background: rgba(37,99,235,0.14); border: 1px solid rgba(96,165,250,0.26);
-      border-radius: 11px; padding: 7px 9px; margin-bottom: 5px; cursor: pointer; flex-shrink: 0;
-    }
-    .aod-today-row {
-      display: flex; align-items: flex-start; gap: 6px; padding: 4px 0;
-      border-top: 1px solid rgba(255,255,255,0.06); font-size: 11.5px;
-    }
-    .aod-today-row:first-of-type { border-top: none; }
-    .aod-dot-sm { width: 7px; height: 7px; border-radius: 50%; margin-top: 3px; flex-shrink: 0; }
+    .aod-seg-sm button { padding: 2px 7px; font-size: 10.5px; }
 
     /* Standalone Expense Gauge fallback */
     .tacho-wrap { display: flex; flex-direction: column; align-items: center; }
@@ -957,153 +1015,130 @@
     .tacho-amt { font-size: 19px; font-weight: 800; color: #f8fafc; font-variant-numeric: tabular-nums; }
     .tacho-sub { font-size: 11px; color: #94a3b8; margin-top: 1px; }
 
-    /* RIGHT BOTTOM: Compact Market Watch */
+    /* RIGHT BOTTOM: Wall-Readable Market Watch */
     .mkt-live-badge {
-      font-size: 9.5px; font-weight: 800; color: #4ade80;
-      background: rgba(34,197,94,0.16); border: 1px solid rgba(74,222,128,0.3);
-      padding: 1.5px 6px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; color: #4ade80;
+      background: rgba(34,197,94,0.16); border: 1px solid rgba(74,222,128,0.34);
+      padding: 2px 8px; border-radius: 999px;
     }
     .mkt-row {
-      display: grid; grid-template-columns: minmax(0, 1fr) 46px auto;
-      align-items: center; gap: 6px;
-      padding: 3.5px 0; border-top: 1px solid rgba(255,255,255,0.05);
+      display: grid; grid-template-columns: minmax(0, 1fr) 58px auto;
+      align-items: center; gap: 8px;
+      padding: 4.5px 0; border-top: 1px solid rgba(255,255,255,0.06);
       font-variant-numeric: tabular-nums;
     }
     .mkt-row:first-child { border-top: none; padding-top: 1px; }
-    .mkt-sym { font-size: 11.5px; font-weight: 700; color: #f1f5f9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mkt-sym { font-size: 13.5px; font-weight: 700; color: #f1f5f9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mkt-right { text-align: right; line-height: 1.15; }
-    .mkt-price { font-size: 11.5px; font-weight: 700; color: #f8fafc; }
-    .mkt-chg { font-size: 9.5px; font-weight: 700; }
+    .mkt-price { font-size: 13.5px; font-weight: 800; color: #f8fafc; }
+    .mkt-chg { font-size: 11px; font-weight: 700; }
     .mkt-up { color: #4ade80; }
     .mkt-dn { color: #f87171; }
 
-    /* CENTER COL: Self-Sizing Monthly Calendar Grid (fills exact available height, zero overflow!) */
+    /* LEFT LARGE CALENDAR GRID (BIG READABLE NUMBERS & EVENT PILLS!) */
     .aod-dow-row {
-      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px;
-      margin-bottom: 4px; text-align: center; flex-shrink: 0;
-      font-size: 10.5px; font-weight: 700; color: #8b95a8;
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px;
+      margin-bottom: 6px; text-align: center; flex-shrink: 0;
+      font-size: 13px; font-weight: 700; color: #94a3b8;
     }
     .aod-cal-cells {
       flex: 1; min-height: 0;
       display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
       grid-auto-rows: minmax(0, 1fr);
-      gap: 4px;
+      gap: 6px;
       width: 100%; min-width: 0;
     }
     @media (max-width: 779px) {
-      .aod-cal-cells { grid-auto-rows: minmax(56px, auto); }
+      .aod-cal-cells { grid-auto-rows: minmax(66px, auto); }
     }
     .aod-day {
-      background: #1a1f2c;
-      border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 9px;
+      background: #171d2c;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
       min-height: 0;
       min-width: 0;
       overflow: hidden;
-      padding: 4px 4px;
-      display: flex; flex-direction: column; gap: 2px;
+      padding: 6px 6px;
+      display: flex; flex-direction: column; gap: 3px;
       cursor: pointer; transition: background 0.14s;
     }
-    .aod-day:hover { background: #232a3c; }
-    .aod-day.weekend { background: #1d2134; }
+    .aod-day:hover { background: #212a3f; }
+    .aod-day.weekend { background: #1a2034; }
     .aod-day.empty { background: rgba(255,255,255,0.015); border-color: transparent; cursor: default; pointer-events: none; }
     .aod-day.is-today {
       background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-      border-color: #60a5fa;
-      box-shadow: 0 4px 14px rgba(37,99,235,0.34);
+      border: 1.5px solid #93c5fd;
+      box-shadow: 0 6px 20px rgba(37,99,235,0.42);
     }
     .aod-day.selected:not(.is-today) {
       border: 1.5px solid #60a5fa;
       background: #23304c;
     }
-    .aod-day-top { display: flex; align-items: center; justify-content: space-between; gap: 2px; min-width: 0; }
-    .aod-day-num { font-size: 12px; font-weight: 700; color: #e2e8f0; line-height: 1; }
-    .aod-day.is-today .aod-day-num { color: #fff; font-weight: 800; }
+    .aod-day-top { display: flex; align-items: center; justify-content: space-between; gap: 3px; min-width: 0; }
+    .aod-day-num { font-size: 16px; font-weight: 800; color: #f1f5f9; line-height: 1; }
+    .aod-day.is-today .aod-day-num { color: #fff; font-size: 17px; }
     .aod-today-badge {
-      font-size: 8px; font-weight: 800; color: #dbeafe;
-      background: rgba(255,255,255,0.18); padding: 1px 3px; border-radius: 4px;
+      font-size: 10px; font-weight: 800; color: #eff6ff;
+      background: rgba(255,255,255,0.22); padding: 1.5px 6px; border-radius: 5px;
     }
-    .aod-day-dot { width: 4.5px; height: 4.5px; border-radius: 50%; flex-shrink: 0; }
+    .aod-day-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
     .aod-ev-chip {
-      font-size: 8.5px; font-weight: 700;
-      padding: 1px 3.5px; border-radius: 3.5px;
+      font-size: 11.5px; font-weight: 700;
+      padding: 2px 6px; border-radius: 5px;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       max-width: 100%; display: block; line-height: 1.25;
     }
-    .aod-ev-more { font-size: 8px; font-weight: 700; color: #94a3b8; }
+    .aod-ev-more { font-size: 10px; font-weight: 700; color: #94a3b8; }
 
-    /* CENTER BOTTOM: Ultra-Compact This Week's Menu Strip */
-    .aod-week-menu-grid {
-      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px;
-    }
-    @media (max-width: 779px) {
-      .aod-week-menu-grid { grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); }
-    }
-    .aod-wm-cell {
-      background: #1a1f2c; border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 9px; padding: 5px 5px; min-width: 0; cursor: pointer;
-      display: flex; flex-direction: column; gap: 2px;
-    }
-    .aod-wm-cell.is-today { border-color: #60a5fa; background: rgba(37,99,235,0.18); }
-    .aod-wm-day { font-size: 9px; font-weight: 800; color: #94a3b8; text-transform: uppercase; white-space: nowrap; }
-    .aod-wm-cell.is-today .aod-wm-day { color: #93c5fd; }
-    .aod-wm-dish {
-      font-size: 10.5px; font-weight: 700; color: #f1f5f9; line-height: 1.2;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .aod-wm-side {
-      font-size: 9px; color: #86efac; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-
-    /* RIGHT COL: Compact My To-Do List */
+    /* RIGHT COL: Wall-Readable To-Do List */
     .todo-row {
-      display: flex; align-items: center; gap: 6px;
-      padding: 5px 2px; border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 2px; border-top: 1px solid rgba(255,255,255,0.06);
       cursor: pointer; min-width: 0;
     }
     .todo-row:first-child { border-top: none; padding-top: 1px; }
     .todo-row.done .todo-title { text-decoration: line-through; color: #64748b; }
     .todo-chk {
-      width: 17px; height: 17px; border-radius: 50%; flex-shrink: 0;
-      border: 1.8px solid #475569; display: inline-flex; align-items: center; justify-content: center;
-      font-size: 10px; font-weight: 800; color: #fff;
+      width: 19px; height: 19px; border-radius: 50%; flex-shrink: 0;
+      border: 2px solid #475569; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; color: #fff;
     }
     .todo-row.done .todo-chk { background: #22c55e; border-color: #22c55e; }
     .todo-title {
-      flex: 1; min-width: 0; font-size: 12px; font-weight: 600; color: #f1f5f9;
+      flex: 1; min-width: 0; font-size: 13.5px; font-weight: 600; color: #f1f5f9;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .todo-prio {
-      font-size: 9px; font-weight: 800; padding: 1.5px 5px; border-radius: 5px; flex-shrink: 0;
+      font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px; flex-shrink: 0;
       border: 1px solid transparent;
     }
     .todo-prio.High { background: rgba(239,68,68,0.24); color: #fca5a5; border-color: rgba(239,68,68,0.42); }
     .todo-prio.Medium { background: rgba(245,158,11,0.24); color: #fcd34d; border-color: rgba(245,158,11,0.4); }
     .todo-prio.Low { background: rgba(148,163,184,0.2); color: #cbd5e1; border-color: rgba(148,163,184,0.32); }
-    .todo-due { font-size: 10px; color: #94a3b8; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+    .todo-due { font-size: 11.5px; color: #94a3b8; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
     .todo-del {
-      border: none; background: transparent; color: #64748b; font-size: 13px; cursor: pointer; padding: 1px 3px;
+      border: none; background: transparent; color: #64748b; font-size: 14px; cursor: pointer; padding: 1px 4px;
     }
     .todo-del:hover { color: #f87171; }
 
-    /* RIGHT COL: Compact Upcoming Events (Zero Time Clipping!) */
+    /* RIGHT COL: Wall-Readable Upcoming Events */
     .aod-up-row {
-      position: relative; display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      padding: 5.5px 7px 5.5px 10px; border-radius: 9px;
-      background: rgba(255,255,255,0.035); margin-bottom: 4px; overflow: hidden; cursor: pointer;
+      position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 9px 7px 12px; border-radius: 10px;
+      background: rgba(255,255,255,0.04); margin-bottom: 5px; overflow: hidden; cursor: pointer;
     }
     .aod-up-row:last-child { margin-bottom: 0; }
-    .aod-up-bar { position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 999px; }
-    .aod-up-date { font-size: 10.5px; font-weight: 700; color: #94a3b8; min-width: 52px; flex-shrink: 0; }
+    .aod-up-bar { position: absolute; left: 0; top: 5px; bottom: 5px; width: 3.5px; border-radius: 999px; }
+    .aod-up-date { font-size: 12px; font-weight: 700; color: #94a3b8; min-width: 56px; flex-shrink: 0; }
     .aod-up-title {
-      flex: 1; min-width: 0; font-size: 11.5px; font-weight: 600; color: #f1f5f9;
+      flex: 1; min-width: 0; font-size: 13.5px; font-weight: 700; color: #f1f5f9;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .aod-up-time { font-size: 10.5px; color: #cbd5e1; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+    .aod-up-time { font-size: 12px; color: #e2e8f0; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
 
     .aod-selected-banner {
-      background: rgba(37,99,235,0.18); border: 1px solid rgba(96,165,250,0.38);
-      border-radius: 10px; padding: 6px 9px; margin-bottom: 6px; flex-shrink: 0;
+      background: rgba(37,99,235,0.18); border: 1px solid rgba(96,165,250,0.4);
+      border-radius: 11px; padding: 7px 11px; margin-bottom: 7px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
 
@@ -2191,63 +2226,6 @@
       cursor: pointer;
       animation: alarmPulse 1.4s infinite alternate;
     }
-
-    /* AOD 2x2 Tachometer Grid (Compact Zero-Scroll iPad Sizing) */
-    .aod-tacho-2x2 {
-      flex: 1; min-height: 0;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-    }
-    .aod-mini-tacho {
-      background: rgba(255, 255, 255, 0.032);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 12px;
-      padding: 5px 5px 6px;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      cursor: pointer; min-width: 0; min-height: 0; overflow: hidden;
-      transition: background 0.14s, border-color 0.14s;
-    }
-    .aod-mini-tacho:hover {
-      background: rgba(255, 255, 255, 0.065);
-      border-color: rgba(96, 165, 250, 0.38);
-    }
-    .aod-mt-head {
-      width: 100%;
-      display: flex; align-items: center; justify-content: space-between; gap: 3px;
-    }
-    .aod-mt-lbl {
-      font-size: 10px; font-weight: 700; color: #cbd5e1;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .aod-mt-pct {
-      font-size: 9px; font-weight: 800; padding: 1px 4.5px; border-radius: 999px;
-      background: rgba(255,255,255,0.07); color: #e2e8f0; flex-shrink: 0;
-    }
-    .aod-mini-tacho .uh-tacho-svg {
-      width: 100%; max-width: 112px; height: auto; display: block;
-    }
-    .aod-mt-val {
-      font-size: 12.5px; font-weight: 800; color: #f8fafc;
-      font-variant-numeric: tabular-nums; line-height: 1.1;
-      margin-top: -3px; text-align: center; white-space: nowrap;
-    }
-    .aod-mt-sub {
-      font-size: 9px; font-weight: 600; color: #94a3b8;
-      text-align: center; margin-top: 1px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
-    }
-    .aod-hlth-sync-line {
-      margin-top: 6px;
-      padding-top: 5px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      font-size: 10px; font-weight: 600; color: #94a3b8;
-      cursor: pointer; flex-shrink: 0;
-    }
-    .aod-hlth-sync-line:hover { color: #cbd5e1; }
-    .aod-hlth-sync-line .stale-warn { color: #fcd34d; }
 
     /* Shopping List Store Filter Pills & Per-Item Store Tag */
     .store-filter-bar {
@@ -4372,7 +4350,7 @@ function renderSparklineSVG(points, isUp) {
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   }).join(' ');
   const stroke = isUp ? '#4ade80' : '#f87171';
-  return `<svg width="46" height="16" viewBox="0 0 52 20"><polyline fill="none" stroke="${stroke}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" points="${coords}"/></svg>`;
+  return `<svg width="56" height="20" viewBox="0 0 52 20"><polyline fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${coords}"/></svg>`;
 }
 
 function renderExpenseTachometerSVG(exp) {
@@ -4565,6 +4543,109 @@ async function deleteTodoItem(todoId, ev) {
   }
 }
 
+/**
+ * Large Wall-Readable Semicircular Tachometer for Always-On Display (inspired by mockup):
+ * - Thick 16px gradient arc + +20% default headroom + yellow Target tick + optional white Pace tick
+ * - Subtle tapered needle behind a HUGE crisp white value centered inside the arch!
+ */
+function aodHeroTachometerSVG(opts) {
+  const {
+    value, min = 0, max = 100,
+    targetMark = null, targetMarkLabel = '',
+    paceFrac = null,
+    statusHex = '#22c55e',
+    mode = 'cumulative', // 'cumulative' | 'spend'
+    centerPrimary = '—',
+    centerSecondary = '',
+    isOverTarget = false
+  } = opts;
+
+  const cx = 110, cy = 96, r = 80;
+  const arcLen = Math.PI * r; // 251.33
+  const hasVal = value !== null && value !== undefined && !isNaN(value);
+  const span = Math.max(0.0001, max - min);
+  const frac = hasVal ? Math.max(0, Math.min(1, (value - min) / span)) : 0;
+  const filledLen = frac * arcLen;
+  const deg = -90 + frac * 180;
+  const gradId = 'aodht_' + mode + '_' + Math.floor(Math.random() * 1000000);
+  const hasTargetTick = targetMark !== null && targetMark > min && targetMark < max;
+  const tf = hasTargetTick ? ((targetMark - min) / span) : 0.833;
+  const tfPct = Math.max(25, Math.min(92, Math.round(tf * 100)));
+
+  let gradStops = '';
+  if (mode === 'spend') {
+    const midPct = Math.max(20, Math.round(tfPct * 0.68));
+    gradStops = `<stop offset="0%" stop-color="#22c55e"/><stop offset="${midPct}%" stop-color="#f59e0b"/><stop offset="${tfPct}%" stop-color="#ef4444"/><stop offset="100%" stop-color="#dc2626"/>`;
+  } else {
+    const midPct = Math.max(22, Math.round(tfPct * 0.55));
+    gradStops = `<stop offset="0%" stop-color="#ef4444"/><stop offset="${midPct}%" stop-color="#f59e0b"/><stop offset="${tfPct}%" stop-color="#22c55e"/><stop offset="100%" stop-color="#10b981"/>`;
+  }
+
+  let targetLen = 0, overLen = 0;
+  if (isOverTarget && hasTargetTick) {
+    targetLen = tf * arcLen;
+    overLen = Math.max(0, filledLen - targetLen);
+  }
+  const overColor = mode === 'spend' ? '#dc2626' : '#10b981';
+
+  // White elapsed-day pace tick (cumulative Steps & AZM only)
+  let paceTickSvg = '';
+  if (paceFrac !== null && paceFrac > 0.02 && paceFrac < 0.99 && !isOverTarget) {
+    const rad = Math.PI - paceFrac * Math.PI;
+    const x1 = cx + (r - 10) * Math.cos(rad), y1 = cy - (r - 10) * Math.sin(rad);
+    const x2 = cx + (r + 10) * Math.cos(rad), y2 = cy - (r + 10) * Math.sin(rad);
+    paceTickSvg = `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round" opacity="0.88"/>`;
+  }
+
+  // Always-visible yellow Target tick on arc
+  let targetTickSvg = '';
+  if (hasTargetTick) {
+    const rad = Math.PI - tf * Math.PI;
+    const x1 = cx + (r - 11) * Math.cos(rad), y1 = cy - (r - 11) * Math.sin(rad);
+    const x2 = cx + (r + 11) * Math.cos(rad), y2 = cy - (r + 11) * Math.sin(rad);
+    const lx = Math.min(214, Math.max(24, cx + (r + 16) * Math.cos(rad)));
+    const ly = Math.max(12, cy - (r + 14) * Math.sin(rad));
+    targetTickSvg = `
+      <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
+      ${targetMarkLabel ? `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="#fde047" font-size="9.5" font-weight="800" text-anchor="${tf >= 0.72 ? 'end' : 'middle'}">${esc(targetMarkLabel)}</text>` : ''}
+    `;
+  }
+
+  // Subtle rim-focused glowing pointer needle (sits behind center text so numbers stay 100% readable!)
+  const needleSvg = hasVal ? `
+    <g transform="rotate(${deg.toFixed(1)} ${cx} ${cy})" opacity="0.92">
+      <line x1="${cx}" y1="${cy - 22}" x2="${cx}" y2="${cy - (r + 6)}" stroke="${statusHex}" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="${cx}" cy="${cy - r}" r="4.8" fill="#ffffff" stroke="${statusHex}" stroke-width="2.4"/>
+    </g>
+  ` : '';
+
+  const pFontSize = String(centerPrimary).length >= 7 ? 24 : 28;
+
+  return `
+    <svg class="aod-bt-svg" viewBox="0 0 220 108">
+      <defs><linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="0%">${gradStops}</linearGradient></defs>
+      <!-- Dark Track -->
+      <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="rgba(255,255,255,0.11)" stroke-width="15" stroke-linecap="round"/>
+      <!-- Active Gradient Progress Arc -->
+      ${hasVal && filledLen > 0 ? `
+        <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="url(#${gradId})" stroke-width="15" stroke-linecap="round"
+              stroke-dasharray="${(isOverTarget && targetLen > 0 ? targetLen : filledLen).toFixed(1)} ${arcLen.toFixed(1)}"/>
+      ` : ''}
+      ${isOverTarget && overLen > 0 ? `
+        <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="${overColor}" stroke-width="15.5" stroke-linecap="butt"
+              stroke-dasharray="${overLen.toFixed(1)} ${arcLen.toFixed(1)}" stroke-dashoffset="${(-targetLen).toFixed(1)}"/>
+      ` : ''}
+      ${paceTickSvg}
+      ${targetTickSvg}
+      ${needleSvg}
+      <!-- Huge Wall-Readable Value Inside the Arch -->
+      <text x="${cx}" y="${centerSecondary ? 82 : 90}" fill="#f8fafc" font-size="${pFontSize}" font-weight="800" text-anchor="middle"
+            style="font-variant-numeric:tabular-nums;paint-order:stroke;stroke:rgba(12,17,28,0.9);stroke-width:5px;stroke-linejoin:round">${esc(centerPrimary)}</text>
+      ${centerSecondary ? `<text x="${cx}" y="101" fill="#94a3b8" font-size="13" font-weight="700" text-anchor="middle" style="font-variant-numeric:tabular-nums">${esc(centerSecondary)}</text>` : ''}
+    </svg>
+  `;
+}
+
 function renderNightDimOverlay() {
   const root = document.getElementById('nightDimRoot');
   if (!root) return;
@@ -4572,7 +4653,7 @@ function renderNightDimOverlay() {
 
   const now = new Date();
   const parts = format12HourParts(now);
-  const dateShort = now.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+  const dateShort = now.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
   const todayDate = todayMidnight();
   const todayYmd = formatYMD(todayDate);
   const todayIdx = getTodayIndex();
@@ -4595,66 +4676,50 @@ function renderNightDimOverlay() {
     }
   }
 
-  // Next Prayer pill + Tomorrow prep
   const np = prayerCfg.showOnAod ? getNextPrayerInfo() : null;
-  const tomorrowDate = addDays(todayDate, 1);
-  const tomorrowOv = getDayOverride(tomorrowDate);
-  const tomorrowInfo = getSlotDisplay(getSlot((todayIdx + 1) % 42));
-  const prepText = (!tomorrowOv && tomorrowInfo && tomorrowInfo.hasPrep)
-    ? `⏰ Prep: ${tomorrowInfo.dish.name}` : '';
   const timerTxt = getAodTimerBannerText();
 
-  // LEFT COL 1: Today's Dinner + Today's Non-Holiday Appointments
-  const todayOv = getDayOverride(todayYmd);
-  const todayInfo = getSlotDisplay(getSlot(todayIdx));
-  const todayExtras = getExtraMealsForDate(todayYmd, !todayOv);
-  const todayAppts = getCalendarEventsForDate(todayYmd);
-  const todayDinnerTitle = todayOv
-    ? `${todayOv.icon || '🍽️'} ${todayOv.label}`
-    : (todayInfo ? `${todayInfo.dish.icon || '🍽️'} ${todayInfo.title}${todayInfo.subtitle ? ' · ' + todayInfo.subtitle : ''}` : '—');
-  const todaySideLine = (!todayOv && todayInfo && todayInfo.side)
-    ? `${todayInfo.side.icon} ${todayInfo.sideType === 'L2' ? 'Day 2: ' : ''}${todayInfo.side.name}` : '';
-
-  const todayCardHtml = `
-    <div class="aod-card aod-card-shrink" style="max-height:36%">
-      <div class="aod-card-head">
-        <div class="aod-card-title">📅 Today</div>
-        <span class="aod-mini-btn" onclick="wakeFromNightDim()">Open ›</span>
-      </div>
-      <div class="aod-today-dinner" onclick="wakeFromNightDim()">
-        <div style="font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:#93c5fd">Tonight's Menu</div>
-        <div style="font-size:12.5px;font-weight:700;color:#fff;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(todayDinnerTitle)}</div>
-        ${todayExtras.length ? `<div style="font-size:10.5px;color:#fde68a;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">+ ${esc(todayExtras.map(x => getDish(x.dish_id)?.name || x.dish_id).join(' · '))}</div>` : ''}
-        ${todaySideLine ? `<div style="font-size:10.5px;color:#86efac;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(todaySideLine)}</div>` : ''}
-      </div>
-      <div class="aod-scroll-body">
-        ${todayAppts.length ? todayAppts.slice(0, 4).map(ev => `
-          <div class="aod-today-row">
-            <span class="aod-dot-sm" style="background:${esc(ev.color || '#60a5fa')}"></span>
-            <div style="min-width:0;flex:1">
-              <div style="font-size:10px;color:#94a3b8;font-weight:600">${esc(formatEventTimeRange(ev))}</div>
-              <div style="font-weight:700;color:#f1f5f9;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(ev.title)}</div>
-            </div>
-          </div>
-        `).join('') : `<div style="font-size:11px;color:#64748b;padding:2px 0">No appointments today.</div>`}
-      </div>
-    </div>
-  `;
-
-  // LEFT COL 2: Unified 2x2 Tachometers Card (Cumulative Steps, Avg Sleep, Cumulative AZM, Monthly Spend)
+  // =========================================================================
+  // ROW 2: 4 LARGE WALL-READABLE TACHOMETERS ACROSS FULL WIDTH
+  //   (Wk/Mo Steps | Avg Sleep | Wk/Mo AZM | Spend — NO small icons!)
+  // =========================================================================
   const hA = computeHealthAnalytics();
   const isMo = ui.aodHealthMode === 'month';
   let aodStepsTile = '', aodSleepTile = '', aodAzmTile = '';
-  let healthScopeLabel = isMo ? 'Month' : 'Mon–Sun';
+
+  // Compute subtle light-grey Health Sync Status for Wk AZM card corner
+  const sl = (uh.data && uh.data.syncLog) || null;
+  let syncYmd = (sl && sl.lastSuccessDateYmd) ? String(sl.lastSuccessDateYmd).slice(0, 10) : '';
+  let syncClock = (sl && sl.lastSuccessClock) ? String(sl.lastSuccessClock).trim() : '';
+  let syncDateTime = (sl && sl.lastSuccessTime) ? String(sl.lastSuccessTime).trim() : (uh.data && uh.data.lastSynced ? String(uh.data.lastSynced).trim() : '');
+  if ((!syncYmd || !syncClock) && sl && sl.lastSuccessIso) {
+    const dt = new Date(sl.lastSuccessIso);
+    if (!isNaN(dt.getTime())) {
+      if (!syncYmd) syncYmd = formatYMD(dt);
+      if (!syncClock) { const p = format12HourParts(dt); syncClock = `${p.hm} ${p.ampm}`; }
+      if (!syncDateTime) syncDateTime = `${formatPrettyDate(dt, false)}, ${syncClock}`;
+    }
+  }
+  if (!syncYmd && sl && sl.lastSuccessFull && /^\d{4}-\d{2}-\d{2}/.test(sl.lastSuccessFull)) {
+    syncYmd = sl.lastSuccessFull.slice(0, 10);
+  }
+  const latestDataDate = hA ? ((hA.liveLatestRow && hA.liveLatestRow.date) || (hA.newestRow && hA.newestRow.date) || '') : '';
+  const isSyncedToday = Boolean(syncYmd && syncYmd === todayYmd);
+  const hasTodayData = Boolean(latestDataDate && latestDataDate === todayYmd);
+  const hasSyncFail = Boolean(sl && sl.hasLatestFailure);
+  let healthSyncShort = '↻ Refresh';
+  if (syncDateTime || syncClock) {
+    if (isSyncedToday && hasTodayData) healthSyncShort = `↻ ${syncClock || syncDateTime}`;
+    else healthSyncShort = `↻ ${syncDateTime || syncClock}`;
+  }
 
   if (hA) {
     let stpTot = 0, stpGoal = hA.T.stepsDaily * 7, stpElapsedGoal = hA.T.stepsDaily, stpAvg = null, stpIsCur = true;
     let slpAvg = null;
-    let azmTot = 0, azmGoal = hA.effectiveAzmWeekly, azmElapsedGoal = hA.effectiveAzmWeekly, azmIsCur = true, azmDaysNote = '';
+    let azmTot = 0, azmGoal = hA.effectiveAzmWeekly, azmElapsedGoal = hA.effectiveAzmWeekly, azmIsCur = true;
 
     if (isMo) {
-      const cm = hA.monthsList[0]; // current calendar month
-      healthScopeLabel = cm ? cm.shortLabel : 'Month';
+      const cm = hA.monthsList[0];
       stpTot = cm ? (cm.totalSteps || 0) : 0;
       stpGoal = cm ? cm.periodStepsGoal : (hA.T.stepsDaily * 30);
       stpElapsedGoal = cm ? cm.elapsedStepTarget : stpGoal;
@@ -4667,14 +4732,10 @@ function renderNightDimOverlay() {
       azmGoal = cm ? cm.periodAzmGoal : Math.round(hA.effectiveAzmWeekly * (30 / 7));
       azmElapsedGoal = cm ? cm.elapsedAzmTarget : azmGoal;
       azmIsCur = cm ? cm.isCurrent : true;
-      azmDaysNote = cm ? `${cm.shortLabel} total` : 'Month total';
     } else {
-      // Full Monday–Sunday 7-day coverage (falls back to last week only if current week has zero rows yet)
       let wk = hA.recent4Weeks[0];
-      healthScopeLabel = 'Mon–Sun';
       if (wk && wk.avgSteps === null && wk.avgSleep === null && wk.azmSum === null && hA.recent4Weeks[1]) {
         wk = hA.recent4Weeks[1];
-        healthScopeLabel = 'Last Wk';
       }
       stpTot = wk ? (wk.totalSteps || 0) : 0;
       stpGoal = hA.T.stepsDaily * 7;
@@ -4688,98 +4749,108 @@ function renderNightDimOverlay() {
       azmGoal = hA.effectiveAzmWeekly;
       azmElapsedGoal = wk ? wk.elapsedAzmTarget : azmGoal;
       azmIsCur = wk ? wk.isCurrent : true;
-      azmDaysNote = hA.azmAdaptiveUsed ? `28d+${hA.T.azmGrowthPct ?? 8}%` : `Mon–Sun sum`;
     }
 
-    // 1) Cumulative Steps Tachometer (Full Weekly/Monthly Total + Pace Marker + +20% Headroom + Always-Visible Target!)
+    // 1) Wk/Mo Steps (Cumulative Total + Pace Marker + +20% Headroom + Wk|Mo Switcher)
     const stpOver = stpTot > stpGoal;
     const stpMax = uhCalcTachoMax(stpTot, stpGoal, 1000);
     const stpSt = stpAvg !== null ? uhStatusRatio(stpAvg, hA.T.stepsDaily) : uhStatusObj('neutral', 'starting');
     const stpPaceFrac = stpIsCur ? Math.min(0.98, stpElapsedGoal / Math.max(1, stpMax)) : null;
-    const stpPct = Math.round((stpTot / Math.max(1, stpGoal)) * 100);
+    const stpLeft = Math.max(0, stpGoal - stpTot);
     aodStepsTile = `
-      <div class="aod-mini-tacho" onclick="wakeFromNightDim();uh.subTab='movement';switchTab('health')" title="Cumulative ${isMo ? 'Month' : 'Mon–Sun'} Steps vs target">
-        <div class="aod-mt-head">
-          <span class="aod-mt-lbl">${isMo ? 'Mo' : 'Wk'} Steps</span>
-          <span class="aod-mt-pct" style="color:${stpSt.hex}">${stpPct}%</span>
+      <div class="aod-big-tacho" onclick="wakeFromNightDim();uh.subTab='movement';switchTab('health')" title="Tap to open Movement">
+        <div class="aod-bt-head">
+          <span class="aod-bt-title">${isMo ? 'Mo' : 'Wk'} Steps</span>
+          <div class="aod-seg aod-seg-sm">
+            <button class="${!isMo ? 'active' : ''}" onclick="event.stopPropagation();ui.aodHealthMode='week';renderNightDimOverlay()">Wk</button>
+            <button class="${isMo ? 'active' : ''}" onclick="event.stopPropagation();ui.aodHealthMode='month';renderNightDimOverlay()">Mo</button>
+          </div>
         </div>
-        ${uhTachometerSVG({
-          value: stpTot, min: 0, max: stpMax,
-          isOverTarget: stpOver,
-          targetMark: stpGoal,
-          targetMarkLabel: uhFmtCompactK(stpGoal),
-          paceFrac: stpPaceFrac,
-          statusHex: stpSt.hex, mode: 'cumulative',
-          leftLabel: '0', rightLabel: uhFmtCompactK(stpMax)
-        })}
-        <div class="aod-mt-val">${uhFmtInt(stpTot)}</div>
-        <div class="aod-mt-sub">${esc(healthScopeLabel)} · / ${uhFmtCompactK(stpGoal)}</div>
+        <div class="aod-bt-svg-wrap">
+          ${aodHeroTachometerSVG({
+            value: stpTot, min: 0, max: stpMax,
+            isOverTarget: stpOver,
+            targetMark: stpGoal,
+            targetMarkLabel: uhFmtCompactK(stpGoal),
+            paceFrac: stpPaceFrac,
+            statusHex: stpSt.hex, mode: 'cumulative',
+            centerPrimary: uhFmtInt(stpTot),
+            centerSecondary: `/ ${uhFmtInt(stpGoal)}`
+          })}
+        </div>
+        <div class="aod-bt-pill">${stpLeft > 0 ? `<b>${uhFmtInt(stpLeft)}</b> left` : `<b>Goal beat!</b> (${Math.round((stpTot / Math.max(1, stpGoal)) * 100)}%)`}</div>
       </div>
     `;
 
-    // 2) Avg Sleep Tachometer (Daily Average + +20% Headroom e.g. 8h -> 9.6h + Always-Visible Target!)
+    // 2) Avg Sleep (Daily Avg + +20% Headroom e.g. 8h -> 9.6h + Always-Visible Target)
     const slpTgt = hA.T.sleepGoal;
     const slpOver = slpAvg !== null && slpAvg > slpTgt;
     const slpMax = uhCalcTachoMax(slpAvg, slpTgt, 0.5);
     const slpSt = uhStatusSleep(slpAvg, hA.T);
     const slpPct = slpAvg !== null ? Math.round((slpAvg / Math.max(1, slpTgt)) * 100) : null;
+    const slpDiff = slpAvg !== null ? (slpAvg - slpTgt) : null;
     aodSleepTile = `
-      <div class="aod-mini-tacho" onclick="wakeFromNightDim();uh.subTab='sleep';switchTab('health')" title="Average nightly sleep vs goal">
-        <div class="aod-mt-head">
-          <span class="aod-mt-lbl">Avg Sleep</span>
-          <span class="aod-mt-pct" style="color:${slpSt.hex}">${slpPct !== null ? slpPct + '%' : '—'}</span>
+      <div class="aod-big-tacho" onclick="wakeFromNightDim();uh.subTab='sleep';switchTab('health')" title="Tap to open Sleep">
+        <div class="aod-bt-head">
+          <span class="aod-bt-title">Avg Sleep</span>
+          <span class="aod-bt-badge" style="color:${slpSt.hex}">${slpPct !== null ? slpPct + '%' : '—'}</span>
         </div>
-        ${uhTachometerSVG({
-          value: slpAvg, min: 0, max: slpMax,
-          isOverTarget: slpOver,
-          targetMark: slpTgt,
-          targetMarkLabel: `${uhFmtCleanDec(slpTgt)}h`,
-          statusHex: slpSt.hex, mode: 'cumulative',
-          leftLabel: '0h', rightLabel: `${uhFmtCleanDec(slpMax)}h`
-        })}
-        <div class="aod-mt-val">${slpAvg !== null ? uhFmt1(slpAvg) + ' h' : '—'}</div>
-        <div class="aod-mt-sub">${esc(healthScopeLabel)} · / ${uhFmtCleanDec(slpTgt)}h</div>
+        <div class="aod-bt-svg-wrap">
+          ${aodHeroTachometerSVG({
+            value: slpAvg, min: 0, max: slpMax,
+            isOverTarget: slpOver,
+            targetMark: slpTgt,
+            targetMarkLabel: `${uhFmtCleanDec(slpTgt)}h`,
+            statusHex: slpSt.hex, mode: 'cumulative',
+            centerPrimary: slpAvg !== null ? `${uhFmt1(slpAvg)} h` : '—',
+            centerSecondary: `/ ${uhFmtCleanDec(slpTgt)} h`
+          })}
+        </div>
+        <div class="aod-bt-pill">${slpDiff !== null ? `<b>${slpDiff >= 0 ? '+' : ''}${slpDiff.toFixed(1)} h</b> vs tgt` : `Target ${uhFmtCleanDec(slpTgt)} h`}</div>
       </div>
     `;
 
-    // 3) Cumulative AZM Tachometer (Mon–Sun or Month Total + Pace Marker + +20% Headroom + Always-Visible Target!)
+    // 3) Wk/Mo AZM (Cumulative Total + Pace Marker + +20% Headroom + Subtle Health Sync Time in Corner!)
     const azmOver = azmTot > azmGoal;
     const azmMax = uhCalcTachoMax(azmTot, azmGoal, 10);
     const azmSt = uhStatusRatio(azmTot, azmElapsedGoal);
     const azmPaceFrac = azmIsCur ? Math.min(0.98, azmElapsedGoal / Math.max(1, azmMax)) : null;
-    const azmPct = Math.round((azmTot / Math.max(1, azmGoal)) * 100);
+    const azmLeft = Math.max(0, azmGoal - azmTot);
     aodAzmTile = `
-      <div class="aod-mini-tacho" onclick="wakeFromNightDim();uh.subTab='movement';switchTab('health')" title="Cumulative ${isMo ? 'Month' : 'Mon–Sun'} Active Zone Minutes vs adaptive 28-day target">
-        <div class="aod-mt-head">
-          <span class="aod-mt-lbl">${isMo ? 'Mo' : 'Wk'} AZM</span>
-          <span class="aod-mt-pct" style="color:${azmSt.hex}">${azmPct}%</span>
+      <div class="aod-big-tacho" onclick="wakeFromNightDim();uh.subTab='movement';switchTab('health')" title="Cumulative ${isMo ? 'Month' : 'Mon–Sun'} Active Zone Minutes">
+        <div class="aod-bt-head">
+          <span class="aod-bt-title">${isMo ? 'Mo' : 'Wk'} AZM</span>
+          <span class="aod-bt-sync ${hasSyncFail ? 'warn' : ''}" onclick="event.stopPropagation();fetchGoogleHealth(true)" title="Latest Google Health sheet sync — tap to refresh">${hasSyncFail ? '⚠️ ' : ''}${esc(healthSyncShort)}</span>
         </div>
-        ${uhTachometerSVG({
-          value: azmTot, min: 0, max: azmMax,
-          isOverTarget: azmOver,
-          targetMark: azmGoal,
-          targetMarkLabel: `${azmGoal}`,
-          paceFrac: azmPaceFrac,
-          statusHex: azmSt.hex, mode: 'cumulative',
-          leftLabel: '0', rightLabel: `${Math.round(azmMax)}`
-        })}
-        <div class="aod-mt-val">${Math.round(azmTot)} <span style="font-size:10.5px;color:#94a3b8;font-weight:600">/ ${azmGoal}</span></div>
-        <div class="aod-mt-sub">${esc(azmDaysNote)}</div>
+        <div class="aod-bt-svg-wrap">
+          ${aodHeroTachometerSVG({
+            value: azmTot, min: 0, max: azmMax,
+            isOverTarget: azmOver,
+            targetMark: azmGoal,
+            targetMarkLabel: `${azmGoal}`,
+            paceFrac: azmPaceFrac,
+            statusHex: azmSt.hex, mode: 'cumulative',
+            centerPrimary: `${Math.round(azmTot)}`,
+            centerSecondary: `/ ${azmGoal}`
+          })}
+        </div>
+        <div class="aod-bt-pill">${azmLeft > 0 ? `<b>${Math.round(azmLeft)}</b> left` : `<b>Goal beat!</b> (${Math.round((azmTot / Math.max(1, azmGoal)) * 100)}%)`}</div>
       </div>
     `;
   } else {
-    const emptyTile = (lbl) => `
-      <div class="aod-mini-tacho" onclick="wakeFromNightDim();switchTab('health')">
-        <div class="aod-mt-head"><span class="aod-mt-lbl">${lbl}</span><span class="aod-mt-pct">—</span></div>
-        <div style="font-size:11px;color:#64748b;padding:24px 0">Tap to load</div>
+    const emptyBigTile = (lbl) => `
+      <div class="aod-big-tacho" onclick="event.stopPropagation();fetchGoogleHealth(true)">
+        <div class="aod-bt-head"><span class="aod-bt-title">${lbl}</span><span class="aod-bt-badge">—</span></div>
+        <div style="font-size:13px;color:#64748b;padding:30px 0">Tap to load Health</div>
+        <div class="aod-bt-pill">Waiting for Google Health</div>
       </div>
     `;
-    aodStepsTile = emptyTile(isMo ? 'Mo Steps' : 'Wk Steps');
-    aodSleepTile = emptyTile('Avg Sleep');
-    aodAzmTile = emptyTile(isMo ? 'Mo AZM' : 'Wk AZM');
+    aodStepsTile = emptyBigTile(isMo ? 'Mo Steps' : 'Wk Steps');
+    aodSleepTile = emptyBigTile('Avg Sleep');
+    aodAzmTile = emptyBigTile(isMo ? 'Mo AZM' : 'Wk AZM');
   }
 
-  // 4) Monthly Spend Tachometer (+20% Headroom + Always-Visible Budget Target Tick, No Icon!)
+  // 4) Spend (Monthly Spend + +20% Headroom + Always-Visible Budget Target, NO Day Pace Marker!)
   let aodSpendTile = '';
   if (expenseData && typeof expenseData.spent === 'number') {
     const bud = Math.max(1, Number(expenseData.budget) || 4500);
@@ -4790,133 +4861,39 @@ function renderNightDimOverlay() {
     const spHex = spOver ? '#ef4444' : (spPct < 75 ? '#22c55e' : (spPct < 95 ? '#f59e0b' : '#ef4444'));
     const fmtK = v => '$' + Math.round(v).toLocaleString();
     aodSpendTile = `
-      <div class="aod-mini-tacho" onclick="event.stopPropagation();fetchMonthlyExpenses(true)" title="Tap to refresh Monthly Spend from Expense Tracker">
-        <div class="aod-mt-head">
-          <span class="aod-mt-lbl">Spend</span>
-          <span class="aod-mt-pct" style="color:${spHex}">${spPct}%</span>
+      <div class="aod-big-tacho" onclick="event.stopPropagation();fetchMonthlyExpenses(true)" title="Tap to refresh Monthly Spend from Expense Tracker">
+        <div class="aod-bt-head">
+          <span class="aod-bt-title">Spend</span>
+          <span class="aod-bt-badge" style="color:${spHex}">${spPct}%</span>
         </div>
-        ${uhTachometerSVG({
-          value: sp, min: 0, max: spMax,
-          isOverTarget: spOver,
-          targetMark: bud,
-          targetMarkLabel: `${fmtK(bud)}`,
-          paceFrac: null,
-          statusHex: spHex, mode: 'spend',
-          leftLabel: '$0', rightLabel: fmtK(spMax)
-        })}
-        <div class="aod-mt-val">${fmtK(sp)}</div>
-        <div class="aod-mt-sub">Month · / ${fmtK(bud)}</div>
+        <div class="aod-bt-svg-wrap">
+          ${aodHeroTachometerSVG({
+            value: sp, min: 0, max: spMax,
+            isOverTarget: spOver,
+            targetMark: bud,
+            targetMarkLabel: fmtK(bud),
+            paceFrac: null,
+            statusHex: spHex, mode: 'spend',
+            centerPrimary: fmtK(sp),
+            centerSecondary: ''
+          })}
+        </div>
+        <div class="aod-bt-pill">${spOver ? `<b style="color:#f87171">${fmtK(sp - bud)} over</b> ${fmtK(bud)}` : `/ <b>${fmtK(bud)}</b>`}</div>
       </div>
     `;
   } else {
     aodSpendTile = `
-      <div class="aod-mini-tacho" onclick="event.stopPropagation();fetchMonthlyExpenses(true)">
-        <div class="aod-mt-head"><span class="aod-mt-lbl">Spend</span><span class="aod-mt-pct">↻</span></div>
-        <div style="font-size:11px;color:#64748b;padding:24px 0">Tap to load</div>
+      <div class="aod-big-tacho" onclick="event.stopPropagation();fetchMonthlyExpenses(true)">
+        <div class="aod-bt-head"><span class="aod-bt-title">Spend</span><span class="aod-bt-badge">↻</span></div>
+        <div style="font-size:13px;color:#64748b;padding:30px 0">Tap to load Spend</div>
+        <div class="aod-bt-pill">Expense Tracker</div>
       </div>
     `;
   }
 
-  const miniHealthCardHtml = `
-    <div class="aod-card aod-card-grow" style="padding:9px 10px 9px">
-      <div class="aod-card-head" style="margin-bottom:6px">
-        <div class="aod-card-title">📊 Goals &amp; Spend</div>
-        <div class="aod-seg">
-          <button class="${!isMo ? 'active' : ''}" onclick="event.stopPropagation();ui.aodHealthMode='week';renderNightDimOverlay()">Mon–Sun</button>
-          <button class="${isMo ? 'active' : ''}" onclick="event.stopPropagation();ui.aodHealthMode='month';renderNightDimOverlay()">Month</button>
-        </div>
-      </div>
-      <div class="aod-tacho-2x2">
-        ${aodStepsTile}
-        ${aodSleepTile}
-        ${aodAzmTile}
-        ${aodSpendTile}
-      </div>
-      ${(() => {
-        const sl = (uh.data && uh.data.syncLog) || null;
-        let syncYmd = (sl && sl.lastSuccessDateYmd) ? String(sl.lastSuccessDateYmd).slice(0, 10) : '';
-        let syncClock = (sl && sl.lastSuccessClock) ? String(sl.lastSuccessClock).trim() : '';
-        let syncDateTime = (sl && sl.lastSuccessTime) ? String(sl.lastSuccessTime).trim() : (uh.data && uh.data.lastSynced ? String(uh.data.lastSynced).trim() : '');
-
-        if ((!syncYmd || !syncClock) && sl && sl.lastSuccessIso) {
-          const dt = new Date(sl.lastSuccessIso);
-          if (!isNaN(dt.getTime())) {
-            if (!syncYmd) syncYmd = formatYMD(dt);
-            if (!syncClock) {
-              const p = format12HourParts(dt);
-              syncClock = `${p.hm} ${p.ampm}`;
-            }
-            if (!syncDateTime) {
-              syncDateTime = `${formatPrettyDate(dt, false)}, ${syncClock}`;
-            }
-          }
-        }
-        if (!syncYmd && sl && sl.lastSuccessFull && /^\d{4}-\d{2}-\d{2}/.test(sl.lastSuccessFull)) {
-          syncYmd = sl.lastSuccessFull.slice(0, 10);
-        }
-
-        const latestDataDate = hA ? ((hA.liveLatestRow && hA.liveLatestRow.date) || (hA.newestRow && hA.newestRow.date) || '') : '';
-        const isSyncedToday = Boolean(syncYmd && syncYmd === todayYmd);
-        const hasTodayData = Boolean(latestDataDate && latestDataDate === todayYmd);
-        const hasSyncFail = Boolean(sl && sl.hasLatestFailure);
-
-        let syncLabel = 'Health not synced yet';
-        let needsDate = false;
-        if (syncDateTime || syncClock) {
-          if (isSyncedToday && hasTodayData) {
-            // Refreshed today AND showing today's data -> show clean time only!
-            syncLabel = `Health synced ${syncClock || syncDateTime}`;
-          } else if (!isSyncedToday) {
-            // Did not refresh today -> show date + time!
-            syncLabel = `Health synced ${syncDateTime || syncClock}`;
-            needsDate = true;
-          } else {
-            // Synced today (e.g. just past midnight) but sheet does not have today's data yet -> show date + time + latest data date
-            const dataShort = latestDataDate ? formatPrettyDate(parseLocalDate(latestDataDate), false) : '';
-            syncLabel = `Health synced ${syncDateTime || syncClock}${dataShort ? ' · Data ' + dataShort : ''}`;
-            needsDate = true;
-          }
-        }
-
-        return `
-          <div class="aod-hlth-sync-line" onclick="event.stopPropagation();fetchGoogleHealth(true)" title="Latest Google Health sheet sync — tap to refresh">
-            <span class="${hasSyncFail ? 'stale-warn' : ''}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${hasSyncFail ? '⚠️ ' : '↻ '}${esc(syncLabel)}${hasSyncFail ? ' (last run failed)' : ''}</span>
-            <span style="opacity:0.75;flex-shrink:0">${needsDate ? 'Prev day' : 'Today'}</span>
-          </div>
-        `;
-      })()}
-    </div>
-  `;
-  const expenseCardHtml = ''; // Merged cleanly into the 2x2 Tachometers Card above!
-
-  // RIGHT COL 3 (LOWER RIGHT): Compact Market Watch
-  const quotes = (marketData && marketData.quotes) || [];
-  const marketCardHtml = `
-    <div class="aod-card aod-card-shrink" style="max-height:38%" onclick="event.stopPropagation();fetchMarketQuotes(true)" title="Tap to refresh live stock quotes">
-      <div class="aod-card-head" style="margin-bottom:4px;cursor:pointer">
-        <div class="aod-card-title">📈 Market Watch</div>
-        <span class="mkt-live-badge">● Live</span>
-      </div>
-      <div class="aod-scroll-body" style="cursor:pointer">
-        ${quotes.length ? quotes.map(q => {
-          const up = q.changePct >= 0;
-          const pStr = q.price >= 1000 ? q.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : q.price.toFixed(2);
-          return `
-            <div class="mkt-row">
-              <div class="mkt-sym">${esc(q.label)}</div>
-              <div>${renderSparklineSVG(q.sparkline, up)}</div>
-              <div class="mkt-right">
-                <div class="mkt-price">${pStr}</div>
-                <div class="mkt-chg ${up ? 'mkt-up' : 'mkt-dn'}">${up ? '▲ +' : '▼ '}${q.changePct.toFixed(2)}%</div>
-              </div>
-            </div>
-          `;
-        }).join('') : `<div style="font-size:11.5px;color:#94a3b8;padding:4px 0">Tap to load S&amp;P 500, Nasdaq, AAPL, MSFT, GOOG.</div>`}
-      </div>
-    </div>
-  `;
-
-  // CENTER COL: Monthly Calendar Grid OR Week Calendar Grid (strict minmax(0,1fr) — ZERO OVERFLOW!)
+  // =========================================================================
+  // ROW 3 LEFT: LARGE WALL-READABLE CALENDAR (MONTH / WEEK)
+  // =========================================================================
   const yr = nightState.calYear;
   const mo = nightState.calMonth;
   const firstOfMonth = new Date(yr, mo, 1);
@@ -4933,22 +4910,17 @@ function renderNightDimOverlay() {
       const ymd = formatYMD(dObj);
       const isToday = ymd === todayYmd;
       const dayEvs = getCalendarEventsForDate(ymd);
-      const sInfo = getSlotDisplay(getSlot(getSlotIndexForDate(dObj)));
-      const ov = getDayOverride(ymd);
       wkHtml += `
-        <div class="aod-day ${d>=5?'weekend':''} ${isToday?'is-today':''}" style="min-height:0;padding:6px 5px" onclick="aodSelectDate('${ymd}', event)">
+        <div class="aod-day ${d>=5?'weekend':''} ${isToday?'is-today':''}" style="padding:8px 7px" onclick="aodSelectDate('${ymd}', event)">
           <div class="aod-day-top">
             <span class="aod-day-num">${DAY_NAMES[d]} ${dObj.getDate()}</span>
             ${isToday ? '<span class="aod-today-badge">Today</span>' : ''}
           </div>
-          <div style="font-size:11px;font-weight:700;color:${isToday?'#e0f2fe':'#93c5fd'};margin:4px 0 2px;line-height:1.25">
-            ${ov ? esc((ov.icon||'🍽️') + ' ' + ov.label) : (sInfo ? esc((sInfo.dish.icon||'🍽️') + ' ' + sInfo.title) : '')}
-          </div>
-          ${dayEvs.map(ev => {
+          ${dayEvs.length ? dayEvs.map(ev => {
             const bg = ev.color || '#3b82f6';
             const fg = getContrastTextColor(bg);
-            return `<div class="aod-ev-chip" style="background:${esc(bg)};color:${fg};margin-top:2px" title="${esc(ev.title)}">${esc(ev.title)}</div>`;
-          }).join('')}
+            return `<div class="aod-ev-chip" style="background:${esc(bg)};color:${fg};margin-top:3px" title="${esc(ev.title)}">${esc(ev.title)}</div>`;
+          }).join('') : `<div style="font-size:11px;color:rgba(148,163,184,0.55);margin-top:6px">Clear</div>`}
         </div>
       `;
     }
@@ -4993,54 +4965,30 @@ function renderNightDimOverlay() {
     `;
   }
 
-  // Selected date preview banner inside center panel
+  // Selected date preview banner (clean appointments summary when a date is tapped)
   let selectedPreviewHtml = '';
   if (nightState.selectedYmd) {
     const selDate = parseLocalDate(nightState.selectedYmd);
-    const selOv = getDayOverride(nightState.selectedYmd);
-    const selInfo = getSlotDisplay(getSlot(getSlotIndexForDate(selDate)));
-    const selExtras = getExtraMealsForDate(nightState.selectedYmd, !selOv);
     const selAppts = getCalendarEventsForDate(nightState.selectedYmd);
-    const selTitle = selOv
-      ? `${selOv.icon || '🍽️'} ${selOv.label}`
-      : (selInfo ? `${selInfo.dish.icon || '🍽️'} ${selInfo.title}${selInfo.subtitle ? ' (' + selInfo.subtitle + ')' : ''}` : '—');
     selectedPreviewHtml = `
       <div class="aod-selected-banner">
         <div style="min-width:0;flex:1">
-          <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;color:#93c5fd">${esc(formatPrettyDate(selDate, true))}</div>
-          <div style="font-size:13.5px;font-weight:700;color:#fff;margin-top:2px">${esc(selTitle)}${selExtras.length ? ` · +${esc(selExtras.map(x => getDish(x.dish_id)?.name || '').join(', '))}` : ''}</div>
-          ${selAppts.length ? `<div style="margin-top:4px">${selAppts.slice(0,3).map(ev => `<div style="font-size:11.5px;color:#e2e8f0">📅 ${esc(ev.title)} (${esc(formatEventTimeRange(ev))})</div>`).join('')}</div>` : ''}
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#93c5fd">${esc(formatPrettyDate(selDate, true))}</div>
+          ${selAppts.length
+            ? selAppts.slice(0, 3).map(ev => `<div style="font-size:13px;color:#f8fafc;font-weight:700;margin-top:2px">📅 ${esc(ev.title)} <span style="color:#bfdbfe;font-weight:600">(${esc(formatEventTimeRange(ev))})</span></div>`).join('')
+            : `<div style="font-size:12.5px;color:#cbd5e1;margin-top:2px">No appointments scheduled on this date.</div>`}
         </div>
         <button class="aod-mini-btn" onclick="aodSelectDate('${nightState.selectedYmd}', event)">×</button>
       </div>
     `;
   }
 
-  // CENTER BOTTOM: This Week's Simple 7-Day Kitchen Menu Strip
-  const mon0 = getMondayOfWeek(0);
-  let weekStripHtml = '';
-  for (let d = 0; d < 7; d++) {
-    const dObj = addDays(mon0, d);
-    const ymd = formatYMD(dObj);
-    const isToday = ymd === todayYmd;
-    const ov = getDayOverride(ymd);
-    const sInfo = getSlotDisplay(getSlot(getSlotIndexForDate(dObj)));
-    const xM = getExtraMealsForDate(ymd, !ov);
-    const label = ov ? `${ov.icon || '🍽️'} ${ov.label}` : (sInfo ? `${sInfo.dish.icon || '🍽️'} ${sInfo.title}` : '—');
-    const sideStr = (!ov && sInfo && sInfo.side) ? `${sInfo.side.icon} ${sInfo.side.name}` : (xM.length ? `+${xM.length} extra` : '');
-    weekStripHtml += `
-      <div class="aod-wm-cell ${isToday ? 'is-today' : ''}" onclick="wakeFromNightDim()">
-        <div class="aod-wm-day">${DAY_NAMES[d]} ${dObj.getDate()}</div>
-        <div class="aod-wm-dish">${esc(label)}</div>
-        ${sideStr ? `<div class="aod-wm-side">${esc(sideStr)}</div>` : ''}
-      </div>
-    `;
-  }
-
-  // RIGHT COL 1: My To-Do List (Compact with internal scroll if >4 tasks)
+  // =========================================================================
+  // ROW 3 RIGHT: TO-DO LIST + UPCOMING EVENTS + MARKET WATCH (LARGE FONTS)
+  // =========================================================================
   const todos = (state.todos || []).slice().sort((a, b) => Number(a.done) - Number(b.done));
   const todoCardHtml = `
-    <div class="aod-card" style="flex:0 1 auto;max-height:33%">
+    <div class="aod-card" style="flex:0 1 auto;max-height:30%">
       <div class="aod-card-head">
         <div class="aod-card-title">✅ To-Do List</div>
         <button class="aod-mini-btn" style="background:rgba(37,99,235,0.28);border-color:rgba(96,165,250,0.45);color:#dbeafe" onclick="openAddTodoModal(event)">+ Add</button>
@@ -5054,12 +5002,11 @@ function renderNightDimOverlay() {
             <span class="todo-due">${esc(t.due_label || '')}</span>
             <button class="todo-del" onclick="deleteTodoItem('${esc(t.todo_id)}', event)" title="Delete task">×</button>
           </div>
-        `).join('') : `<div style="font-size:11.5px;color:#94a3b8;padding:4px 2px">No tasks yet. Tap <strong>+ Add</strong> to pin reminders.</div>`}
+        `).join('') : `<div style="font-size:13px;color:#94a3b8;padding:3px 2px">No tasks yet. Tap <strong>+ Add</strong> to pin reminders.</div>`}
       </div>
     </div>
   `;
 
-  // RIGHT COL 2: Upcoming Weekly Events (Non-holiday, compact short dates so times NEVER clip!)
   const yesterdayYmd = formatYMD(addDays(todayDate, -1));
   const wkOff = ui.aodApptWeek === 'next' ? 1 : 0;
   const wkMon = getMondayOfWeek(wkOff);
@@ -5075,7 +5022,7 @@ function renderNightDimOverlay() {
     <div class="aod-card aod-card-grow">
       <div class="aod-card-head">
         <div class="aod-card-title">📆 Upcoming</div>
-        <div style="display:flex;align-items:center;gap:4px;flex-shrink:0">
+        <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
           <div class="aod-seg">
             <button class="${ui.aodApptWeek === 'this' ? 'active' : ''}" onclick="event.stopPropagation();ui.aodApptWeek='this';renderNightDimOverlay()">This</button>
             <button class="${ui.aodApptWeek === 'next' ? 'active' : ''}" onclick="event.stopPropagation();ui.aodApptWeek='next';renderNightDimOverlay()">Next</button>
@@ -5099,7 +5046,33 @@ function renderNightDimOverlay() {
               <span class="aod-up-time">${esc(tStr)}</span>
             </div>
           `;
-        }).join('') : `<div style="font-size:11.5px;color:#94a3b8;padding:6px 2px">No upcoming events ${ui.aodApptWeek === 'next' ? 'next week' : 'this week'}.</div>`}
+        }).join('') : `<div style="font-size:13px;color:#94a3b8;padding:6px 2px">No upcoming events ${ui.aodApptWeek === 'next' ? 'next week' : 'this week'}.</div>`}
+      </div>
+    </div>
+  `;
+
+  const quotes = (marketData && marketData.quotes) || [];
+  const marketCardHtml = `
+    <div class="aod-card aod-card-shrink" style="max-height:44%" onclick="event.stopPropagation();fetchMarketQuotes(true)" title="Tap to refresh live stock quotes">
+      <div class="aod-card-head" style="margin-bottom:5px;cursor:pointer">
+        <div class="aod-card-title">📈 Market Watch</div>
+        <span class="mkt-live-badge">● Live</span>
+      </div>
+      <div class="aod-scroll-body" style="cursor:pointer">
+        ${quotes.length ? quotes.map(q => {
+          const up = q.changePct >= 0;
+          const pStr = q.price >= 1000 ? q.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : q.price.toFixed(2);
+          return `
+            <div class="mkt-row">
+              <div class="mkt-sym">${esc(q.label)}</div>
+              <div>${renderSparklineSVG(q.sparkline, up)}</div>
+              <div class="mkt-right">
+                <div class="mkt-price">${pStr}</div>
+                <div class="mkt-chg ${up ? 'mkt-up' : 'mkt-dn'}">${up ? '▲ +' : '▼ '}${q.changePct.toFixed(2)}%</div>
+              </div>
+            </div>
+          `;
+        }).join('') : `<div style="font-size:12.5px;color:#94a3b8;padding:4px 0">Tap to load S&amp;P 500, Nasdaq, AAPL, MSFT, GOOG.</div>`}
       </div>
     </div>
   `;
@@ -5113,12 +5086,12 @@ function renderNightDimOverlay() {
     <div id="aodOverlay" class="aod-overlay ${extraDimOn ? 'extra-dim' : ''}">
       <div id="aodShell" class="aod-shell" style="${shiftStyle}">
 
-        <!-- TOP HERO: CLOCK + SCENIC DAILY QUOTE + WEATHER -->
+        <!-- ROW 1: HERO BANNER (CLOCK + DAILY QUOTE + WEATHER + WAKE/DIM ONLY) -->
         <div class="aod-hero" style="background:${scene.fallback}">
           <div class="aod-hero-bg" style="background-image:url('${scene.url}')"></div>
           <div class="aod-hero-scrim"></div>
 
-          <div class="aod-clock-col" onclick="wakeFromNightDim()" title="Tap to wake full Kitchen Menu">
+          <div class="aod-clock-col" onclick="wakeFromNightDim()" title="Tap to wake full Home Dashboard">
             <div class="aod-clock-line">
               <span id="aodHm" class="aod-hm">${parts.hm}</span>
               <span id="aodSec" class="aod-sec">${parts.ss}</span>
@@ -5128,7 +5101,6 @@ function renderNightDimOverlay() {
               <span>${esc(dateShort)}</span>
               <span class="aod-pill">W${currentWeek} · Day ${dayInWeek}</span>
               ${np ? `<span id="aodPrayerPill" class="aod-pill prayer">🕌 ${np.prayer.label} ${formatPrayer12h(np.timeDate)} (${formatShortCountdown(np.diffSec)})</span>` : ''}
-              ${prepText ? `<span class="aod-pill prep">${esc(prepText)}</span>` : ''}
               ${timerTxt ? `<span id="aodTimerPill" class="aod-pill timer">${esc(timerTxt)}</span>` : ''}
               ${!audioArmed ? `<span id="aodAudioPill" class="aod-pill audio-unarmed" onclick="event.stopPropagation();unlockAudio();toast('🔊 Audio armed for alarms & Azaan!');renderNightDimOverlay()" title="Tap once so iPad Safari can play Azaan & appointment alarms">🔇 Tap to arm audio</span>` : ''}
             </div>
@@ -5140,7 +5112,7 @@ function renderNightDimOverlay() {
 
           <div class="aod-right-col">
             <div class="aod-wx-glass" onclick="event.stopPropagation();openWeatherModal()" title="Tap to open Apple-Style Weather Forecast">
-              <span style="font-size:24px;line-height:1">${wxIcon}</span>
+              <span style="font-size:28px;line-height:1">${wxIcon}</span>
               <div>
                 <div class="aod-wx-temp">${esc(wxTemp)}</div>
                 <div class="aod-wx-sub">${esc(wxDesc)}${wxHL ? ' · ' + esc(wxHL) : ''}</div>
@@ -5158,24 +5130,25 @@ function renderNightDimOverlay() {
             <div class="aod-btn-stack">
               <button class="aod-icon-btn wake" onclick="wakeFromNightDim()">☀️ Wake</button>
               <button class="aod-icon-btn" onclick="toggleAodExtraDim(event)">${extraDimOn ? '🔆 Bright' : '◐ Dim'}</button>
-              <button class="aod-icon-btn" style="background:rgba(16,185,129,0.22);border-color:rgba(52,211,153,0.42);color:#a7f3d0" onclick="event.stopPropagation();wakeFromNightDim();switchTab('health')">💚 Health</button>
-              <button class="aod-icon-btn" style="background:rgba(59,130,246,0.22);border-color:rgba(96,165,250,0.42);color:#bfdbfe" onclick="event.stopPropagation();wakeFromNightDim();switchTab('finance')">💳 Finance</button>
             </div>
           </div>
         </div>
 
-        <!-- BALANCED 3-COLUMN ZERO-SCROLL IPAD BENTO GRID -->
-        <div class="aod-bento">
-          <div class="aod-col">
-            ${todayCardHtml}
-            ${miniHealthCardHtml}
-          </div>
+        <!-- ROW 2: 4 BIG FULL-WIDTH TACHOMETERS -->
+        <div class="aod-tacho-row">
+          ${aodStepsTile}
+          ${aodSleepTile}
+          ${aodAzmTile}
+          ${aodSpendTile}
+        </div>
 
+        <!-- ROW 3: LARGE CALENDAR (LEFT) + TO-DO / UPCOMING / MARKET WATCH (RIGHT) -->
+        <div class="aod-main-split">
           <div class="aod-col">
             <div class="aod-card aod-card-grow">
               <div class="aod-card-head">
-                <div class="aod-card-title">📅 ${esc(monthTitle)}</div>
-                <div style="display:flex;align-items:center;gap:4px;flex-shrink:0">
+                <div class="aod-card-title aod-cal-title-lg">📅 ${esc(monthTitle)}</div>
+                <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
                   <button class="aod-mini-btn" onclick="aodChangeMonth(-1, event)">‹</button>
                   <button class="aod-mini-btn" onclick="aodChangeMonth(0, event)">Today</button>
                   <button class="aod-mini-btn" onclick="aodChangeMonth(1, event)">›</button>
@@ -5187,14 +5160,6 @@ function renderNightDimOverlay() {
               </div>
               ${selectedPreviewHtml}
               ${calMainHtml}
-            </div>
-
-            <div class="aod-card aod-card-shrink" style="padding:8px 10px">
-              <div class="aod-card-head" style="margin-bottom:5px">
-                <div class="aod-card-title">🍛 This Week's Menu</div>
-                <span class="aod-mini-btn" onclick="wakeFromNightDim()">Menu ›</span>
-              </div>
-              <div class="aod-week-menu-grid">${weekStripHtml}</div>
             </div>
           </div>
 
@@ -10765,7 +10730,7 @@ function renderMoreTab() {
         <div class="mobile-hub-tile" onclick="enterNightDim(true)"><span class="ico">🌙</span><span>Wall Display</span></div>
       </div>
 
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px"><h1 class="page-title" style="margin:0">Settings &amp; Cook Log</h1><span class="badge">v27</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px"><h1 class="page-title" style="margin:0">Settings &amp; Cook Log</h1><span class="badge">v28</span></div>
 
       <div class="card" style="margin-bottom:14px">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
