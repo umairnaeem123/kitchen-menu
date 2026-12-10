@@ -612,7 +612,7 @@
     }
 
     /* Lock to exact single-screen viewport on iPad Landscape & Desktop (ZERO outer scroll!) */
-    @media (min-width: 780px) and (min-height: 580px) {
+    @media (min-width: 780px) and (min-height: 500px) {
       .aod-overlay {
         height: 100vh;
         height: 100dvh;
@@ -1487,18 +1487,7 @@
 
 
 
-    .aod-seg {
-      display: inline-flex; background: rgba(255,255,255,0.07);
-      border-radius: 8px; padding: 2px; gap: 2px;
-    }
-    .aod-seg button {
-      border: none; background: transparent; color: #9ca3af;
-      padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;
-    }
-    .aod-seg button.active { background: #2563eb; color: #fff; }
-    .aod-pill.prayer {
-      color: #86efac; background: rgba(34,197,94,0.16); border-color: rgba(74,222,128,0.32);
-    }
+
 
     /* ==================== PRAYER & 5-TIME CUSTOMIZABLE AZAAN PAGE ==================== */
     .prayer-hero {
@@ -4900,28 +4889,30 @@ function renderNightDimOverlay() {
   `;
   const expenseCardHtml = ''; // Merged cleanly into the 2x2 Tachometers Card above!
 
-  // LEFT COL 3: Market Watch
+  // RIGHT COL 3 (LOWER RIGHT): Compact Market Watch
   const quotes = (marketData && marketData.quotes) || [];
   const marketCardHtml = `
-    <div class="aod-card aod-card-shrink" onclick="event.stopPropagation();fetchMarketQuotes(true)" style="cursor:pointer" title="Tap to refresh live stock quotes">
-      <div class="aod-card-head" style="margin-bottom:4px">
+    <div class="aod-card aod-card-shrink" style="max-height:38%" onclick="event.stopPropagation();fetchMarketQuotes(true)" title="Tap to refresh live stock quotes">
+      <div class="aod-card-head" style="margin-bottom:4px;cursor:pointer">
         <div class="aod-card-title">📈 Market Watch</div>
         <span class="mkt-live-badge">● Live</span>
       </div>
-      ${quotes.length ? quotes.map(q => {
-        const up = q.changePct >= 0;
-        const pStr = q.price >= 1000 ? q.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : q.price.toFixed(2);
-        return `
-          <div class="mkt-row">
-            <div class="mkt-sym">${esc(q.label)}</div>
-            <div>${renderSparklineSVG(q.sparkline, up)}</div>
-            <div class="mkt-right">
-              <div class="mkt-price">${pStr}</div>
-              <div class="mkt-chg ${up ? 'mkt-up' : 'mkt-dn'}">${up ? '▲ +' : '▼ '}${q.changePct.toFixed(2)}%</div>
+      <div class="aod-scroll-body" style="cursor:pointer">
+        ${quotes.length ? quotes.map(q => {
+          const up = q.changePct >= 0;
+          const pStr = q.price >= 1000 ? q.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : q.price.toFixed(2);
+          return `
+            <div class="mkt-row">
+              <div class="mkt-sym">${esc(q.label)}</div>
+              <div>${renderSparklineSVG(q.sparkline, up)}</div>
+              <div class="mkt-right">
+                <div class="mkt-price">${pStr}</div>
+                <div class="mkt-chg ${up ? 'mkt-up' : 'mkt-dn'}">${up ? '▲ +' : '▼ '}${q.changePct.toFixed(2)}%</div>
+              </div>
             </div>
-          </div>
-        `;
-      }).join('') : `<div style="font-size:12px;color:#94a3b8;padding:6px 0">Tap to load S&amp;P 500, Nasdaq, AAPL, MSFT, GOOG (deploy Code.gs v23 for GoogleFinance + Stooq live quotes).</div>`}
+          `;
+        }).join('') : `<div style="font-size:11.5px;color:#94a3b8;padding:4px 0">Tap to load S&amp;P 500, Nasdaq, AAPL, MSFT, GOOG.</div>`}
+      </div>
     </div>
   `;
 
@@ -10774,7 +10765,7 @@ function renderMoreTab() {
         <div class="mobile-hub-tile" onclick="enterNightDim(true)"><span class="ico">🌙</span><span>Wall Display</span></div>
       </div>
 
-      <h1 class="page-title" style="margin-bottom:14px">Settings &amp; Cook Log</h1>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px"><h1 class="page-title" style="margin:0">Settings &amp; Cook Log</h1><span class="badge">v27</span></div>
 
       <div class="card" style="margin-bottom:14px">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
