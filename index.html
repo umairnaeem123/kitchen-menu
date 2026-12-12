@@ -2406,31 +2406,128 @@ let wakeLockSentinel = null;
 /* ==================== AUDIO BELL & WAKE LOCK ==================== */
 
 let audioArmed = false;
-function unlockAudio() {
+let sharedAzaanEl = null;
+// Tiny valid 1-sample silent WAV data URI used to unlock iPadOS HTML5 media session cleanly
+const SILENT_WAV_URI = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
+function setPlaybackAudioSession() {
   try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (AC) {
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+      navigator.audioSession.type = 'playback';
     }
-    audioArmed = true;
   } catch (e) {}
 }
-// Automatically arm audio on the very first user tap anywhere on the page!
-window.addEventListener('pointerdown', () => {
-  if (!audioArmed) {
-    unlockAudio();
-    const ap = document.getElementById('aodAudioPill');
-    if (ap) ap.remove();
+setPlaybackAudioSession();
+
+function ensureSharedAudioEl() {
+  if (!sharedAzaanEl) {
+    sharedAzaanEl = new Audio();
+    sharedAzaanEl.setAttribute('playsinline', '');
+    sharedAzaanEl.preload = 'auto';
+  }
+  return sharedAzaanEl;
+}
+
+function syncAudioArmedUI() {
+  const running = Boolean(audioCtx && audioCtx.state === 'running');
+  if (running !== audioArmed) {
+    audioArmed = running;
+    if (audioArmed) {
+      const ap = document.getElementById('aodAudioPill');
+      if (ap) ap.remove();
+    }
     if (ui.tab === 'prayer') render();
   }
-}, { passive: true });
+}
+
+function unlockAudio(primeHtmlAudio = false) {
+  try {
+    setPlaybackAudioSession();
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) {
+      if (!audioCtx || audioCtx.state === 'closed') {
+        audioCtx = new AC();
+        audioCtx.onstatechange = () => syncAudioArmedUI();
+      }
+      // iPadOS Safari puts backgrounded/switched-app contexts into 'interrupted' (not just 'suspended')!
+      if (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') {
+        const p = audioCtx.resume();
+        if (p && typeof p.then === 'function') {
+          p.then(() => syncAudioArmedUI()).catch(() => {});
+        }
+      }
+      // Play a 1-sample silent buffer synchronously inside the user gesture — classic iOS WebKit unlocker
+      try {
+        const buf = audioCtx.createBuffer(1, 1, 22050);
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.connect(audioCtx.destination);
+        src.start(0);
+      } catch (ignore) {}
+      if (audioCtx.state === 'running') audioArmed = true;
+    }
+    // Prime the reusable <audio> element during a tap so later IndexedDB/scheduled Azaan MP3s aren't blocked by iOS!
+    if (primeHtmlAudio && !activeAzaanLabel) {
+      const el = ensureSharedAudioEl();
+      if (!el._iosUnlocked) {
+        el.muted = true;
+        el.src = SILENT_WAV_URI;
+        const playP = el.play();
+        if (playP && typeof playP.then === 'function') {
+          playP.then(() => {
+            el.pause();
+            el.currentTime = 0;
+            el.muted = false;
+            el._iosUnlocked = true;
+          }).catch(() => { el.muted = false; });
+        }
+      }
+    }
+  } catch (e) {}
+}
+
+function runWithAudioCtx(fn) {
+  unlockAudio(false);
+  if (!audioCtx) return;
+  if (audioCtx.state === 'running') {
+    fn(audioCtx);
+    return;
+  }
+  // Wait for iPadOS resume() Promise to resolve before scheduling oscillator timestamps!
+  try {
+    const p = audioCtx.resume();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        syncAudioArmedUI();
+        if (audioCtx && audioCtx.state === 'running') fn(audioCtx);
+      }).catch(() => {});
+    }
+  } catch (e) {}
+}
+
+// iPadOS Safari trusts 'click' and 'touchend' (not just 'pointerdown') as valid audio gestures!
+['click', 'touchend', 'keydown'].forEach(evName => {
+  window.addEventListener(evName, () => {
+    const needsUnlock = !audioArmed || !audioCtx || audioCtx.state !== 'running' || !(sharedAzaanEl && sharedAzaanEl._iosUnlocked);
+    if (needsUnlock) {
+      unlockAudio(true);
+      syncAudioArmedUI();
+    }
+  }, { passive: true });
+});
+
+// Re-check audio state when returning from another app on iPad
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) {
+    setPlaybackAudioSession();
+    syncAudioArmedUI();
+  }
+});
 
 function playBellChime() {
+  runWithAudioCtx((ctx) => {
   try {
-    unlockAudio();
-    if (!audioCtx) return;
-    const now = audioCtx.currentTime;
+    const now = ctx.currentTime;
     // Rich 2-bar kitchen bell melody (A5-C#6-E6-A6 then E6-A6) with harmonic overtone to carry across the kitchen
     const pattern = [
       { f: 880.00, t: 0.00, d: 0.48 },
@@ -2466,6 +2563,7 @@ function playBellChime() {
       osc2.stop(now + n.t + n.d * 0.7);
     });
   } catch (e) {}
+  });
 }
 
 function anyTimerRinging() {
@@ -2561,10 +2659,9 @@ function getEffectiveAlarmsForEvent(ev) {
 }
 
 function playLoudAppointmentAlarmBurst() {
+  runWithAudioCtx((ctx) => {
   try {
-    unlockAudio();
-    if (!audioCtx) return;
-    const now = audioCtx.currentTime;
+    const now = ctx.currentTime;
     // Loud, crisp, unmistakable 2-part appointment alert (sawtooth/triangle blend + octave overtone)
     const tones = [
       { f: 987.77, t: 0.00, d: 0.22 }, // B5
@@ -2595,6 +2692,7 @@ function playLoudAppointmentAlarmBurst() {
       osc.stop(now + n.t + n.d + 0.03);
     });
   } catch (e) {}
+  });
 }
 
 function startApptAlarmLoop(maxCycles = 45) {
@@ -3626,39 +3724,40 @@ function stopAzaanPlayback() {
 }
 
 function playSynthesizedAdhanTone(style = 'builtin_adhan') {
-  unlockAudio();
-  if (!audioCtx) return;
-  const now = audioCtx.currentTime;
-  const vol = Math.max(0.1, Math.min(1, Number(prayerCfg.volume) || 0.85)) * 0.35;
-  // Gentle, reverent Hijaz-inspired melodic call phrase (or soft temple chime)
-  const seq = style === 'builtin_chime'
-    ? [
-        { f: 523.25, t: 0.0, d: 0.8 }, { f: 659.25, t: 0.45, d: 0.8 }, { f: 783.99, t: 0.9, d: 1.2 },
-        { f: 659.25, t: 2.2, d: 0.8 }, { f: 783.99, t: 2.65, d: 1.4 }
-      ]
-    : [
-        { f: 440.00, t: 0.0, d: 0.7 }, { f: 466.16, t: 0.75, d: 0.6 }, { f: 554.37, t: 1.4, d: 1.1 },
-        { f: 587.33, t: 2.6, d: 1.3 }, { f: 554.37, t: 4.0, d: 0.8 }, { f: 466.16, t: 4.85, d: 0.8 },
-        { f: 440.00, t: 5.7, d: 1.6 }
-      ];
-  seq.forEach(n => {
-    const osc = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(n.f, now + n.t);
-    g.gain.setValueAtTime(0.001, now + n.t);
-    g.gain.exponentialRampToValueAtTime(vol, now + n.t + 0.08);
-    g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
-    osc.connect(g); g.connect(audioCtx.destination);
-    osc.start(now + n.t); osc.stop(now + n.t + n.d + 0.05);
+  runWithAudioCtx((ctx) => {
+    try {
+      const now = ctx.currentTime;
+      const vol = Math.max(0.15, Math.min(1, Number(prayerCfg.volume) || 0.85)) * 0.42;
+      const seq = style === 'builtin_chime'
+        ? [
+            { f: 523.25, t: 0.0, d: 0.8 }, { f: 659.25, t: 0.45, d: 0.8 }, { f: 783.99, t: 0.9, d: 1.2 },
+            { f: 659.25, t: 2.2, d: 0.8 }, { f: 783.99, t: 2.65, d: 1.4 }
+          ]
+        : [
+            { f: 440.00, t: 0.0, d: 0.7 }, { f: 466.16, t: 0.75, d: 0.6 }, { f: 554.37, t: 1.4, d: 1.1 },
+            { f: 587.33, t: 2.6, d: 1.3 }, { f: 554.37, t: 4.0, d: 0.8 }, { f: 466.16, t: 4.85, d: 0.8 },
+            { f: 440.00, t: 5.7, d: 1.6 }
+          ];
+      seq.forEach(n => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(n.f, now + n.t);
+        g.gain.setValueAtTime(0.001, now + n.t);
+        g.gain.exponentialRampToValueAtTime(vol, now + n.t + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(now + n.t); osc.stop(now + n.t + n.d + 0.05);
+      });
+      const totalMs = style === 'builtin_chime' ? 4300 : 7600;
+      activeAzaanSynthTimer = setTimeout(() => { activeAzaanLabel = ''; renderAzaanBanner(); }, totalMs);
+    } catch (e) {}
   });
-  const totalMs = style === 'builtin_chime' ? 4300 : 7600;
-  activeAzaanSynthTimer = setTimeout(() => { activeAzaanLabel = ''; renderAzaanBanner(); }, totalMs);
 }
 
 async function playAzaanSound(soundId, bannerTitle) {
   stopAzaanPlayback();
-  unlockAudio();
+  unlockAudio(true);
   activeAzaanLabel = bannerTitle;
   renderAzaanBanner();
 
@@ -3674,11 +3773,15 @@ async function playAzaanSound(soundId, bannerTitle) {
   }
 
   try {
-    const audio = new Audio();
+    // Reuse pre-unlocked <audio> element so iPadOS Safari allows play() even after async IndexedDB fetch or timer!
+    const audio = ensureSharedAudioEl();
+    audio.muted = false;
     audio.volume = Math.max(0.1, Math.min(1, Number(prayerCfg.volume) || 0.85));
+    if (audio._blobUrl) { try { URL.revokeObjectURL(audio._blobUrl); } catch (ignore) {} audio._blobUrl = null; }
+
     if (meta.type === 'idb') {
       const blob = await getAzaanBlobFromDB(meta.id);
-      if (!blob) throw new Error('Audio file missing from this browser — re-upload MP3');
+      if (!blob) throw new Error('Audio file missing on this device — re-upload MP3');
       const blobUrl = URL.createObjectURL(blob);
       audio._blobUrl = blobUrl;
       audio.src = blobUrl;
@@ -3696,7 +3799,7 @@ async function playAzaanSound(soundId, bannerTitle) {
     activeAzaanAudio = audio;
     await audio.play();
   } catch (err) {
-    toast('Audio blocked or file missing: ' + (err.message || 'tap anywhere to arm audio'));
+    toast('iPad audio note: ' + (err.message || 'check Silent Mode in Control Center'));
     stopAzaanPlayback();
     activeAzaanLabel = bannerTitle;
     renderAzaanBanner();
@@ -10730,7 +10833,7 @@ function renderMoreTab() {
         <div class="mobile-hub-tile" onclick="enterNightDim(true)"><span class="ico">🌙</span><span>Wall Display</span></div>
       </div>
 
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px"><h1 class="page-title" style="margin:0">Settings &amp; Cook Log</h1><span class="badge">v28</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px"><h1 class="page-title" style="margin:0">Settings &amp; Cook Log</h1><span class="badge">v29</span></div>
 
       <div class="card" style="margin-bottom:14px">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
