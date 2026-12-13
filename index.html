@@ -884,25 +884,39 @@
     }
     .aod-big-tacho {
       background: linear-gradient(180deg, rgba(22, 29, 45, 0.96) 0%, rgba(15, 20, 32, 0.96) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.14);
+      border: 1.5px solid rgba(148, 163, 184, 0.18);
       border-radius: 18px;
-      padding: 9px 12px 10px;
+      padding: 9px 11px 10px;
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
       cursor: pointer; min-width: 0; overflow: hidden;
       box-shadow: 0 6px 20px rgba(0,0,0,0.28);
-      transition: border-color 0.14s, background 0.14s;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.14s;
+    }
+    .aod-big-tacho.st-green {
+      border-color: rgba(52, 211, 153, 0.68);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.14), 0 6px 22px rgba(16, 185, 129, 0.16);
+    }
+    .aod-big-tacho.st-amber {
+      border-color: rgba(245, 158, 11, 0.68);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.14), 0 6px 22px rgba(245, 158, 11, 0.14);
+    }
+    .aod-big-tacho.st-red {
+      border-color: rgba(248, 113, 113, 0.72);
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.14), 0 6px 22px rgba(239, 68, 68, 0.16);
     }
     .aod-big-tacho:hover {
-      border-color: rgba(96, 165, 250, 0.45);
       background: linear-gradient(180deg, rgba(28, 37, 56, 0.98) 0%, rgba(18, 24, 38, 0.98) 100%);
     }
     .aod-bt-head {
       width: 100%;
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 5px;
       margin-bottom: 1px;
     }
+    .aod-bt-right {
+      display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; min-width: 0;
+    }
     .aod-bt-title {
-      font-size: 15px; font-weight: 800; color: #f1f5f9; letter-spacing: -0.01em;
+      font-size: 14.5px; font-weight: 800; color: #f1f5f9; letter-spacing: -0.01em;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .aod-bt-badge {
@@ -910,10 +924,15 @@
       background: rgba(255,255,255,0.08); color: #e2e8f0; white-space: nowrap; flex-shrink: 0;
     }
     .aod-bt-sync {
-      font-size: 10.5px; font-weight: 600; color: #94a3b8;
-      padding: 2px 6px; border-radius: 999px;
+      font-size: 10px; font-weight: 600; color: #94a3b8;
+      padding: 2px 5.5px; border-radius: 999px;
       background: rgba(255,255,255,0.05);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62%;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 96px;
+    }
+    @media (max-width: 520px) {
+      .aod-bt-title { font-size: 13px; }
+      .aod-bt-badge { font-size: 10px; padding: 1.5px 5.5px; }
+      .aod-bt-sync { font-size: 9.5px; max-width: 66px; padding: 1.5px 4.5px; }
     }
     .aod-bt-sync.warn { color: #fcd34d; background: rgba(245,158,11,0.16); }
     .aod-bt-svg-wrap {
@@ -4854,28 +4873,48 @@ function renderNightDimOverlay() {
       azmIsCur = wk ? wk.isCurrent : true;
     }
 
-    // 1) Wk/Mo Steps (Cumulative Total + Pace Marker + +20% Headroom + Wk|Mo Switcher)
-    const stpOver = stpTot > stpGoal;
-    const stpMax = uhCalcTachoMax(stpTot, stpGoal, 1000);
-    const stpSt = stpAvg !== null ? uhStatusRatio(stpAvg, hA.T.stepsDaily) : uhStatusObj('neutral', 'starting');
-    const stpPaceFrac = stpIsCur ? Math.min(0.98, stpElapsedGoal / Math.max(1, stpMax)) : null;
+    // Achievement border & status evaluators for Always-On Display:
+    //   Sleep (explicit rule): < 7.0 h = red | 7.0–7.5 h = amber | > 7.5 h = green
+    //   Steps (pace %):        >= 90% = green | 75%–89% = amber  | < 75% = red
+    //   AZM   (pace %):        >= 90% = green | 70%–89% = amber  | < 70% = red
+    const aodSleepStatus = (hrs) => {
+      if (hrs === null || hrs === undefined || isNaN(hrs)) return uhStatusObj('neutral', 'no data');
+      if (hrs > 7.5) return uhStatusObj('green', 'on target');
+      if (hrs >= 7.0) return uhStatusObj('amber', 'close');
+      return uhStatusObj('red', 'low');
+    };
+    const aodPctStatus = (pct, greenAt, amberAt) => {
+      if (pct === null || pct === undefined || isNaN(pct)) return uhStatusObj('neutral', 'no data');
+      if (pct >= greenAt) return uhStatusObj('green', 'on pace');
+      if (pct >= amberAt) return uhStatusObj('amber', 'close');
+      return uhStatusObj('red', 'behind');
+    };
+
+    // 1) Steps — Pace-Aligned Percentage Needle (0% -> 100% -> 120%+), Real Cumulative Total in Center, Wk|Mo + % Badge!
+    const stpPacePct = stpElapsedGoal > 0 ? Math.round((stpTot / stpElapsedGoal) * 100) : null;
+    const stpOver = stpPacePct !== null && stpPacePct > 100;
+    const stpMaxPct = uhCalcTachoMax(stpPacePct || 0, 100, 10);
+    const stpSt = aodPctStatus(stpPacePct, 90, 75);
     const stpLeft = Math.max(0, stpGoal - stpTot);
     aodStepsTile = `
-      <div class="aod-big-tacho" onclick="wakeFromNightDim();uh.subTab='movement';switchTab('health')" title="Tap to open Movement">
+      <div class="aod-big-tacho st-${stpSt.level}" onclick="wakeFromNightDim();uh.subTab='movement';switchTab('health')" title="Steps pace vs ${isMo ? 'month' : 'Mon–Sun'} target (${uhFmtInt(stpTot)} of ${uhFmtInt(stpElapsedGoal)} expected so far)">
         <div class="aod-bt-head">
-          <span class="aod-bt-title">${isMo ? 'Mo' : 'Wk'} Steps</span>
-          <div class="aod-seg aod-seg-sm">
-            <button class="${!isMo ? 'active' : ''}" onclick="event.stopPropagation();ui.aodHealthMode='week';renderNightDimOverlay()">Wk</button>
-            <button class="${isMo ? 'active' : ''}" onclick="event.stopPropagation();ui.aodHealthMode='month';renderNightDimOverlay()">Mo</button>
+          <span class="aod-bt-title">Steps</span>
+          <div class="aod-bt-right">
+            <div class="aod-seg aod-seg-sm">
+              <button class="${!isMo ? 'active' : ''}" onclick="event.stopPropagation();ui.aodHealthMode='week';renderNightDimOverlay()">Wk</button>
+              <button class="${isMo ? 'active' : ''}" onclick="event.stopPropagation();ui.aodHealthMode='month';renderNightDimOverlay()">Mo</button>
+            </div>
+            <span class="aod-bt-badge" style="color:${stpSt.hex}">${stpPacePct !== null ? stpPacePct + '%' : '—'}</span>
           </div>
         </div>
         <div class="aod-bt-svg-wrap">
           ${aodHeroTachometerSVG({
-            value: stpTot, min: 0, max: stpMax,
+            value: stpPacePct, min: 0, max: stpMaxPct,
             isOverTarget: stpOver,
-            targetMark: stpGoal,
-            targetMarkLabel: uhFmtCompactK(stpGoal),
-            paceFrac: stpPaceFrac,
+            targetMark: 100,
+            targetMarkLabel: '100%',
+            paceFrac: null,
             statusHex: stpSt.hex, mode: 'cumulative',
             centerPrimary: uhFmtInt(stpTot),
             centerSecondary: `/ ${uhFmtInt(stpGoal)}`
@@ -4885,15 +4924,15 @@ function renderNightDimOverlay() {
       </div>
     `;
 
-    // 2) Avg Sleep (Daily Avg + +20% Headroom e.g. 8h -> 9.6h + Always-Visible Target)
+    // 2) Avg Sleep — Aligned 0% -> 100% (Target) -> 120%+ Scale, Border: <7h Red | 7–7.5h Amber | >7.5h Green!
     const slpTgt = hA.T.sleepGoal;
+    const slpPct = slpAvg !== null ? Math.round((slpAvg / Math.max(1, slpTgt)) * 100) : null;
     const slpOver = slpAvg !== null && slpAvg > slpTgt;
     const slpMax = uhCalcTachoMax(slpAvg, slpTgt, 0.5);
-    const slpSt = uhStatusSleep(slpAvg, hA.T);
-    const slpPct = slpAvg !== null ? Math.round((slpAvg / Math.max(1, slpTgt)) * 100) : null;
+    const slpSt = aodSleepStatus(slpAvg);
     const slpDiff = slpAvg !== null ? (slpAvg - slpTgt) : null;
     aodSleepTile = `
-      <div class="aod-big-tacho" onclick="wakeFromNightDim();uh.subTab='sleep';switchTab('health')" title="Tap to open Sleep">
+      <div class="aod-big-tacho st-${slpSt.level}" onclick="wakeFromNightDim();uh.subTab='sleep';switchTab('health')" title="Average nightly sleep (${isMo ? 'current month' : 'Mon–Sun'}) vs ${uhFmtCleanDec(slpTgt)}h goal">
         <div class="aod-bt-head">
           <span class="aod-bt-title">Avg Sleep</span>
           <span class="aod-bt-badge" style="color:${slpSt.hex}">${slpPct !== null ? slpPct + '%' : '—'}</span>
@@ -4904,6 +4943,7 @@ function renderNightDimOverlay() {
             isOverTarget: slpOver,
             targetMark: slpTgt,
             targetMarkLabel: `${uhFmtCleanDec(slpTgt)}h`,
+            paceFrac: null,
             statusHex: slpSt.hex, mode: 'cumulative',
             centerPrimary: slpAvg !== null ? `${uhFmt1(slpAvg)} h` : '—',
             centerSecondary: `/ ${uhFmtCleanDec(slpTgt)} h`
@@ -4913,25 +4953,28 @@ function renderNightDimOverlay() {
       </div>
     `;
 
-    // 3) Wk/Mo AZM (Cumulative Total + Pace Marker + +20% Headroom + Subtle Health Sync Time in Corner!)
-    const azmOver = azmTot > azmGoal;
-    const azmMax = uhCalcTachoMax(azmTot, azmGoal, 10);
-    const azmSt = uhStatusRatio(azmTot, azmElapsedGoal);
-    const azmPaceFrac = azmIsCur ? Math.min(0.98, azmElapsedGoal / Math.max(1, azmMax)) : null;
+    // 3) AZM — Pace-Aligned Percentage Needle (0% -> 100% -> 120%+), Real Cumulative Total, Sync Time + % Badge!
+    const azmPacePct = azmElapsedGoal > 0 ? Math.round((azmTot / azmElapsedGoal) * 100) : null;
+    const azmOver = azmPacePct !== null && azmPacePct > 100;
+    const azmMaxPct = uhCalcTachoMax(azmPacePct || 0, 100, 10);
+    const azmSt = aodPctStatus(azmPacePct, 90, 70);
     const azmLeft = Math.max(0, azmGoal - azmTot);
     aodAzmTile = `
-      <div class="aod-big-tacho" onclick="wakeFromNightDim();uh.subTab='movement';switchTab('health')" title="Cumulative ${isMo ? 'Month' : 'Mon–Sun'} Active Zone Minutes">
+      <div class="aod-big-tacho st-${azmSt.level}" onclick="wakeFromNightDim();uh.subTab='movement';switchTab('health')" title="AZM pace vs ${isMo ? 'month' : 'Mon–Sun'} target (${Math.round(azmTot)} of ${Math.round(azmElapsedGoal)} expected so far)">
         <div class="aod-bt-head">
           <span class="aod-bt-title">${isMo ? 'Mo' : 'Wk'} AZM</span>
-          <span class="aod-bt-sync ${hasSyncFail ? 'warn' : ''}" onclick="event.stopPropagation();fetchGoogleHealth(true)" title="Latest Google Health sheet sync — tap to refresh">${hasSyncFail ? '⚠️ ' : ''}${esc(healthSyncShort)}</span>
+          <div class="aod-bt-right">
+            <span class="aod-bt-sync ${hasSyncFail ? 'warn' : ''}" onclick="event.stopPropagation();fetchGoogleHealth(true)" title="Latest Google Health sheet sync — tap to refresh">${hasSyncFail ? '⚠️ ' : ''}${esc(healthSyncShort)}</span>
+            <span class="aod-bt-badge" style="color:${azmSt.hex}">${azmPacePct !== null ? azmPacePct + '%' : '—'}</span>
+          </div>
         </div>
         <div class="aod-bt-svg-wrap">
           ${aodHeroTachometerSVG({
-            value: azmTot, min: 0, max: azmMax,
+            value: azmPacePct, min: 0, max: azmMaxPct,
             isOverTarget: azmOver,
-            targetMark: azmGoal,
-            targetMarkLabel: `${azmGoal}`,
-            paceFrac: azmPaceFrac,
+            targetMark: 100,
+            targetMarkLabel: '100%',
+            paceFrac: null,
             statusHex: azmSt.hex, mode: 'cumulative',
             centerPrimary: `${Math.round(azmTot)}`,
             centerSecondary: `/ ${azmGoal}`
@@ -4948,12 +4991,12 @@ function renderNightDimOverlay() {
         <div class="aod-bt-pill">Waiting for Google Health</div>
       </div>
     `;
-    aodStepsTile = emptyBigTile(isMo ? 'Mo Steps' : 'Wk Steps');
+    aodStepsTile = emptyBigTile('Steps');
     aodSleepTile = emptyBigTile('Avg Sleep');
     aodAzmTile = emptyBigTile(isMo ? 'Mo AZM' : 'Wk AZM');
   }
 
-  // 4) Spend (Monthly Spend + +20% Headroom + Always-Visible Budget Target, NO Day Pace Marker!)
+  // 4) Spend — Monthly Budget % (<= 80% Green | 81–100% Amber | > 100% Red) + Matching Achievement Border!
   let aodSpendTile = '';
   if (expenseData && typeof expenseData.spent === 'number') {
     const bud = Math.max(1, Number(expenseData.budget) || 4500);
@@ -4961,10 +5004,11 @@ function renderNightDimOverlay() {
     const spPct = Math.round((sp / bud) * 100);
     const spOver = sp > bud;
     const spMax = uhCalcTachoMax(sp, bud, 100);
-    const spHex = spOver ? '#ef4444' : (spPct < 75 ? '#22c55e' : (spPct < 95 ? '#f59e0b' : '#ef4444'));
+    const spLevel = spOver ? 'red' : (spPct <= 80 ? 'green' : 'amber');
+    const spHex = spLevel === 'green' ? '#34d399' : (spLevel === 'amber' ? '#f59e0b' : '#f87171');
     const fmtK = v => '$' + Math.round(v).toLocaleString();
     aodSpendTile = `
-      <div class="aod-big-tacho" onclick="event.stopPropagation();fetchMonthlyExpenses(true)" title="Tap to refresh Monthly Spend from Expense Tracker">
+      <div class="aod-big-tacho st-${spLevel}" onclick="event.stopPropagation();fetchMonthlyExpenses(true)" title="Tap to refresh Monthly Spend from Expense Tracker">
         <div class="aod-bt-head">
           <span class="aod-bt-title">Spend</span>
           <span class="aod-bt-badge" style="color:${spHex}">${spPct}%</span>
@@ -10833,7 +10877,7 @@ function renderMoreTab() {
         <div class="mobile-hub-tile" onclick="enterNightDim(true)"><span class="ico">🌙</span><span>Wall Display</span></div>
       </div>
 
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px"><h1 class="page-title" style="margin:0">Settings &amp; Cook Log</h1><span class="badge">v29</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px"><h1 class="page-title" style="margin:0">Settings &amp; Cook Log</h1><span class="badge">v30</span></div>
 
       <div class="card" style="margin-bottom:14px">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
