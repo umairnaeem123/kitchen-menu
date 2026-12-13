@@ -625,110 +625,129 @@
       }
     }
 
-    /* ROW 1 — TOP HERO BANNER: Huge Clock (Left) + Scenic Quote (Center) + Weather & Wake/Dim (Right) */
+    /* ROW 1 — TOP HERO BANNER v31: Giant Wide Clock | Big Temp + UV/Wind/AQI | Date + Prayer + Wake/Dim */
     .aod-hero {
       position: relative;
       flex-shrink: 0;
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.42);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: linear-gradient(135deg, #0c1324 0%, #162238 50%, #0c1324 100%);
+      box-shadow: 0 8px 26px rgba(0,0,0,0.45);
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr) minmax(0, 0.95fr) auto;
       align-items: center;
-      gap: 14px;
-      padding: 9px 15px;
+      gap: 0;
+      padding: 10px 16px;
       min-width: 0;
     }
-    @media (max-width: 779px) {
-      .aod-hero { grid-template-columns: 1fr; text-align: center; padding: 10px 12px; }
+    @media (max-width: 900px) {
+      .aod-hero {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        text-align: center;
+        padding: 12px 14px;
+      }
     }
     .aod-hero-bg {
       position: absolute; inset: 0; z-index: 0;
       background-size: cover; background-position: center;
-      opacity: 0.48;
+      opacity: 0.24;
       transition: background-image 0.6s ease;
     }
     .aod-hero-scrim {
       position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(90deg, rgba(8,11,18,0.88) 0%, rgba(10,15,28,0.38) 48%, rgba(8,11,18,0.88) 100%);
+      background: linear-gradient(90deg, rgba(8,12,22,0.88) 0%, rgba(12,19,34,0.62) 50%, rgba(8,12,22,0.88) 100%);
     }
     .aod-hero > *:not(.aod-hero-bg):not(.aod-hero-scrim) { position: relative; z-index: 2; }
 
     .aod-clock-col {
-      display: flex; flex-direction: column; gap: 4px;
-      padding-right: 14px;
+      display: flex; flex-direction: column; justify-content: center;
+      padding-right: 18px;
       border-right: 1px solid rgba(255,255,255,0.14);
       cursor: pointer;
       min-width: 0;
     }
-    @media (max-width: 779px) {
+    @media (max-width: 900px) {
       .aod-clock-col { border-right: none; padding-right: 0; align-items: center; }
     }
     .aod-clock-line {
-      display: flex; align-items: baseline; gap: 5px;
+      display: flex; align-items: baseline; gap: 6px;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
     .aod-hm {
-      font-size: clamp(46px, 5.4vw, 68px);
-      font-weight: 700; letter-spacing: -0.025em; line-height: 0.94; color: #f8fafc;
+      font-size: clamp(54px, 6.4vw, 82px);
+      font-weight: 800; letter-spacing: -0.025em; line-height: 0.94; color: #f8fafc;
     }
-    .aod-sec { font-size: clamp(16px, 1.7vw, 22px); font-weight: 400; color: rgba(226,232,240,0.55); }
-    .aod-ampm { font-size: clamp(18px, 2vw, 25px); font-weight: 700; color: #cbd5e1; margin-left: 2px; }
-    .aod-date-row {
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-      font-size: 13px; font-weight: 700; color: #e2e8f0; line-height: 1.2;
-    }
+    .aod-sec { font-size: clamp(16px, 1.7vw, 22px); font-weight: 500; color: rgba(226,232,240,0.48); }
+    .aod-ampm { font-size: clamp(20px, 2.2vw, 28px); font-weight: 700; color: #cbd5e1; margin-left: 2px; }
 
-    .aod-quote-col {
-      text-align: center; padding: 2px 10px; cursor: pointer; min-width: 0;
-    }
-    .aod-quote-text {
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-size: clamp(14.5px, 1.65vw, 20px);
-      font-weight: 500;
-      color: #f8fafc;
-      line-height: 1.3;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.7);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .aod-quote-meta { display: none; }
-
-    .aod-right-col {
-      display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; justify-content: flex-end;
+    /* Center Big Weather Column */
+    .aod-wx-hero {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      padding: 0 18px;
+      border-right: 1px solid rgba(255,255,255,0.14);
+      cursor: pointer;
       min-width: 0;
     }
-    @media (max-width: 779px) {
-      .aod-right-col { flex-wrap: wrap; justify-content: center; }
+    @media (max-width: 900px) {
+      .aod-wx-hero { border-right: none; padding: 2px 0; flex-wrap: wrap; gap: 10px; }
     }
-    .aod-wx-glass {
-      background: rgba(15, 23, 42, 0.68);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 15px;
-      padding: 7px 12px;
+    .aod-wx-hero-icon {
+      font-size: clamp(38px, 4.4vw, 52px); line-height: 1; flex-shrink: 0;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.35));
+    }
+    .aod-wx-hero-temp {
+      font-size: clamp(44px, 5.2vw, 66px); font-weight: 700; color: #f8fafc;
+      line-height: 0.96; letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .aod-wx-hero-meta {
+      display: flex; flex-direction: column; gap: 3px; min-width: 0; text-align: left;
+    }
+    .aod-wx-hero-cond {
+      font-size: clamp(15px, 1.55vw, 19px); font-weight: 700; color: #f1f5f9;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15;
+    }
+    .aod-wx-hero-feels {
+      font-size: clamp(12px, 1.15vw, 14px); font-weight: 600; color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .aod-wx-hero-stats {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 11.5px; font-weight: 700; color: #94a3b8; margin-top: 1px;
+    }
+    .aod-wx-hero-stats b { color: #f8fafc; font-weight: 800; }
+
+    /* Right Date + Next Prayer Column */
+    .aod-date-col {
+      display: flex; flex-direction: column; justify-content: center; gap: 6px;
+      padding: 0 14px 0 18px;
+      min-width: 0;
+    }
+    @media (max-width: 900px) {
+      .aod-date-col { padding: 0; align-items: center; }
+    }
+    .aod-date-top {
       display: flex; align-items: center; gap: 10px;
-      cursor: pointer; flex-shrink: 0;
     }
-    .aod-wx-temp { font-size: 25px; font-weight: 700; color: #f8fafc; line-height: 1.05; }
-    .aod-wx-sub { font-size: 11px; font-weight: 600; color: #cbd5e1; white-space: nowrap; }
-    .aod-wx-loc {
-      padding-left: 10px; border-left: 1px solid rgba(255,255,255,0.14);
-      font-size: 12px; font-weight: 700; color: #f1f5f9;
-      display: flex; flex-direction: column; gap: 3px;
+    .aod-date-cal-ico {
+      width: 30px; height: 30px; flex-shrink: 0; color: #60a5fa;
     }
-    .aod-wx-metrics {
-      display: grid; grid-template-columns: repeat(2, auto); gap: 2px 9px;
-      font-size: 11px; font-weight: 600; color: #cbd5e1; white-space: nowrap;
+    .aod-date-main {
+      font-size: clamp(17px, 1.75vw, 22px); font-weight: 800; color: #f8fafc; line-height: 1.1;
+      white-space: nowrap;
     }
-    .aod-wx-metrics b { color: #f8fafc; font-weight: 700; }
+    .aod-date-yr {
+      font-size: 12.5px; font-weight: 600; color: #94a3b8; line-height: 1.15;
+    }
+    .aod-date-pills {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    }
+    @media (max-width: 900px) {
+      .aod-date-pills { justify-content: center; }
+    }
 
     /* ==================== APPLE WEATHER-STYLE FULL GLASS VIEW ==================== */
     .awx-sheet {
@@ -883,29 +902,29 @@
       .aod-tacho-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .aod-big-tacho {
-      background: linear-gradient(180deg, rgba(22, 29, 45, 0.96) 0%, rgba(15, 20, 32, 0.96) 100%);
-      border: 1.5px solid rgba(148, 163, 184, 0.18);
+      background: linear-gradient(180deg, rgba(20, 26, 42, 0.96) 0%, rgba(13, 17, 28, 0.97) 100%);
+      border: 2px solid rgba(148, 163, 184, 0.22);
       border-radius: 18px;
-      padding: 9px 11px 10px;
+      padding: 9px 12px 10px;
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
       cursor: pointer; min-width: 0; overflow: hidden;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.34);
       transition: border-color 0.2s, box-shadow 0.2s, background 0.14s;
     }
     .aod-big-tacho.st-green {
-      border-color: rgba(52, 211, 153, 0.68);
-      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.14), 0 6px 22px rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.95);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.28), 0 0 22px rgba(16, 185, 129, 0.36), inset 0 0 16px rgba(52, 211, 153, 0.14);
     }
     .aod-big-tacho.st-amber {
-      border-color: rgba(245, 158, 11, 0.68);
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.14), 0 6px 22px rgba(245, 158, 11, 0.14);
+      border-color: rgba(251, 191, 36, 0.95);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.28), 0 0 22px rgba(245, 158, 11, 0.36), inset 0 0 16px rgba(251, 191, 36, 0.14);
     }
     .aod-big-tacho.st-red {
-      border-color: rgba(248, 113, 113, 0.72);
-      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.14), 0 6px 22px rgba(239, 68, 68, 0.16);
+      border-color: rgba(248, 113, 113, 0.96);
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.3), 0 0 22px rgba(239, 68, 68, 0.4), inset 0 0 16px rgba(248, 113, 113, 0.15);
     }
     .aod-big-tacho:hover {
-      background: linear-gradient(180deg, rgba(28, 37, 56, 0.98) 0%, rgba(18, 24, 38, 0.98) 100%);
+      background: linear-gradient(180deg, rgba(26, 34, 54, 0.98) 0%, rgba(16, 22, 36, 0.98) 100%);
     }
     .aod-bt-head {
       width: 100%;
@@ -916,8 +935,13 @@
       display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; min-width: 0;
     }
     .aod-bt-title {
-      font-size: 14.5px; font-weight: 800; color: #f1f5f9; letter-spacing: -0.01em;
+      font-size: 15px; font-weight: 800; color: #f8fafc; letter-spacing: -0.01em;
+      display: inline-flex; align-items: center; gap: 6px;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .aod-bt-ico {
+      width: 18px; height: 18px; flex-shrink: 0; color: #ffffff;
+      display: inline-block;
     }
     .aod-bt-badge {
       font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
@@ -1135,6 +1159,7 @@
     .todo-prio.Medium { background: rgba(245,158,11,0.24); color: #fcd34d; border-color: rgba(245,158,11,0.4); }
     .todo-prio.Low { background: rgba(148,163,184,0.2); color: #cbd5e1; border-color: rgba(148,163,184,0.32); }
     .todo-due { font-size: 11.5px; color: #94a3b8; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+    .todo-due.unassigned { font-size: 10.5px; color: #64748b; font-style: italic; background: rgba(148,163,184,0.1); padding: 1.5px 6px; border-radius: 5px; }
     .todo-del {
       border: none; background: transparent; color: #64748b; font-size: 14px; cursor: pointer; padding: 1px 4px;
     }
@@ -1784,11 +1809,24 @@
 
     .uh-card {
       background: var(--uh-card);
-      border: 1px solid var(--uh-border);
+      border: 1.5px solid var(--uh-border);
       border-radius: 16px;
       padding: 12px 14px;
       min-width: 0;
       overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .uh-card.st-green {
+      border-color: rgba(52, 211, 153, 0.85);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.2), 0 0 16px rgba(16, 185, 129, 0.24), inset 0 0 12px rgba(52, 211, 153, 0.09);
+    }
+    .uh-card.st-amber {
+      border-color: rgba(251, 191, 36, 0.85);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.2), 0 0 16px rgba(245, 158, 11, 0.24), inset 0 0 12px rgba(251, 191, 36, 0.09);
+    }
+    .uh-card.st-red {
+      border-color: rgba(248, 113, 113, 0.88);
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.22), 0 0 16px rgba(239, 68, 68, 0.28), inset 0 0 12px rgba(248, 113, 113, 0.1);
     }
     .uh-card-head {
       display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
@@ -1847,18 +1885,22 @@
     .uh-kpi-sub { font-size: 11.5px; color: #94a3b8; line-height: 1.3; }
     .uh-driver { font-size: 12px; color: #cbd5e1; line-height: 1.32; }
 
-    /* Compact 4-Week Mon-Sun Mini Strip inside KPI cards */
+    /* 6-Period Sliding Mini Comparison Strip inside KPI cards (Weeks or Months!) */
     .uh-4wk-strip {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px;
       margin-top: 7px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.06);
     }
-    .uh-4wk-pill {
-      background: rgba(255,255,255,0.03); border-radius: 7px; padding: 3px 4px;
-      text-align: center; cursor: pointer; border: 1px solid transparent;
+    @media (max-width: 560px) {
+      .uh-4wk-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-    .uh-4wk-pill.sel { background: rgba(91,141,239,0.16); border-color: rgba(91,141,239,0.45); }
-    .uh-4wk-lbl { font-size: 9.5px; color: #7e889b; font-weight: 700; display: block; }
-    .uh-4wk-val { font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; display: block; margin-top: 1px; }
+    .uh-4wk-pill {
+      background: rgba(255,255,255,0.03); border-radius: 7px; padding: 3px 2px;
+      text-align: center; cursor: pointer; border: 1px solid transparent; min-width: 0;
+    }
+    .uh-4wk-pill:hover { background: rgba(255,255,255,0.07); }
+    .uh-4wk-pill.sel { background: rgba(91,141,239,0.22); border-color: rgba(96,165,250,0.65); }
+    .uh-4wk-lbl { font-size: 8.8px; color: #7e889b; font-weight: 700; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .uh-4wk-val { font-size: 10.8px; font-weight: 800; font-variant-numeric: tabular-nums; display: block; margin-top: 1px; white-space: nowrap; }
 
     /* Compact Latest Snapshot Banner on Sleep/Movement/Recovery */
     .uh-latest-bar {
@@ -2002,15 +2044,27 @@
     }
     .uh-tacho-card {
       background: var(--uh-card);
-      border: 1px solid var(--uh-border);
+      border: 2px solid var(--uh-border);
       border-radius: 16px;
       padding: 10px 12px 11px;
       cursor: pointer;
       display: flex; flex-direction: column; align-items: center;
       min-width: 0; overflow: hidden;
-      transition: border-color 0.15s, transform 0.12s;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.12s;
     }
-    .uh-tacho-card:hover { border-color: rgba(91, 141, 239, 0.45); transform: translateY(-1px); }
+    .uh-tacho-card.st-green {
+      border-color: rgba(52, 211, 153, 0.9);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.24), 0 0 18px rgba(16, 185, 129, 0.3), inset 0 0 14px rgba(52, 211, 153, 0.12);
+    }
+    .uh-tacho-card.st-amber {
+      border-color: rgba(251, 191, 36, 0.9);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.24), 0 0 18px rgba(245, 158, 11, 0.3), inset 0 0 14px rgba(251, 191, 36, 0.12);
+    }
+    .uh-tacho-card.st-red {
+      border-color: rgba(248, 113, 113, 0.92);
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.26), 0 0 18px rgba(239, 68, 68, 0.34), inset 0 0 14px rgba(248, 113, 113, 0.13);
+    }
+    .uh-tacho-card:hover { transform: translateY(-1px); }
     .uh-tacho-head {
       width: 100%;
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
@@ -4585,6 +4639,7 @@ function openAddTodoModal(ev) {
       <div class="field" style="flex:1">
         <label>When / Due</label>
         <select id="tdDuePreset" onchange="document.getElementById('tdDueCustom').classList.toggle('hidden', this.value!=='custom')">
+          <option value="Unassigned">Unassigned (No date)</option>
           <option value="Today">Today</option>
           <option value="Tomorrow">Tomorrow</option>
           <option value="This Week" selected>This Week</option>
@@ -4665,17 +4720,62 @@ async function deleteTodoItem(todoId, ev) {
   }
 }
 
+/* Crisp White Header SVG Icons for Always-On Display & Health Summary Tachometers */
+const AOD_WHITE_ICONS = {
+  steps: `<svg class="aod-bt-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M4 17.5c0 .83.67 1.5 1.5 1.5h13.8c1.1 0 1.9-.98 1.66-2.05-.26-1.15-1.14-2.06-2.32-2.34l-3.44-.82-2.85-3.42c-.35-.42-.94-.54-1.43-.3l-.78.39c-.4.2-.88.14-1.22-.16l-.8-.7a1 1 0 0 0-1.56.31L4.2 16.5c-.13.31-.2.65-.2 1zm2.2-1.5 2.02-4.23.62.54c.67.59 1.63.71 2.43.31l.52-.26 2.13 2.55c.22.26.52.45.85.53l3.15.75c.35.08.62.35.7.7H6.2z"/></svg>`,
+  sleep: `<svg class="aod-bt-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12.3 3.1a1 1 0 0 0-1.16 1.24 7 7 0 0 0 8.52 8.52 1 1 0 0 0 1.24-1.16A9 9 0 1 1 12.3 3.1z"/></svg>`,
+  azm: `<svg class="aod-bt-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2.2c.2 2.4-1.2 4.1-2.5 5.4-1.2 1.2-2.2 2.5-2.2 4.3 0 1.6.9 3 2.2 3.7-.7-.9-.8-2.2-.2-3.3.5-.9 1.4-1.6 2-2.5.4 1.3 1.4 2.2 1.8 3.4.3 1 .1 2.1-.6 2.9 2.3-.7 4-2.9 4-5.6 0-3.4-2.2-6.2-4.5-8.3zM12 22c-4.1 0-7.2-3-7.2-7 0-2.9 1.6-5.2 3.6-7.2-.2 1.4.2 2.7 1 3.7-.5.8-.7 1.7-.7 2.6 0 2.5 1.8 4.4 4.1 4.8-.3.1-.5.1-.8.1z"/></svg>`,
+  spend: `<svg class="aod-bt-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20 7h-1V6a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h15a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM5 5h11a1 1 0 0 1 1 1v1H5a1 1 0 0 1 0-2zm15 12h-4a2 2 0 0 1 0-4h4v4zm-4-2a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6z"/></svg>`,
+  exercise: `<svg class="aod-bt-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg>`,
+  score: `<svg class="aod-bt-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>`,
+  hrv: `<svg class="aod-bt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 12 6 12 9 4 14 20 17 12 22 12"/></svg>`,
+  rhr: `<svg class="aod-bt-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`
+};
+
+/* Small Vector Target Icons placed right at the 100% Target mark along each arch */
+function aodTargetIconSVG(kind, x, y) {
+  const s = 18;
+  const tx = (x - s / 2).toFixed(1);
+  const ty = (y - s / 2).toFixed(1);
+  if (kind === 'steps') {
+    return `<g transform="translate(${tx},${ty})"><svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="#fbbf24"><path d="M3 17.2c0 .99.81 1.8 1.8 1.8h14.4c1.21 0 2.1-1.12 1.82-2.3-.31-1.32-1.35-2.34-2.7-2.66l-3.4-.8-2.9-3.48c-.44-.53-1.18-.68-1.78-.38l-.68.34c-.33.16-.72.11-.99-.13l-.77-.68a1.2 1.2 0 0 0-1.88.39L3.25 16c-.16.37-.25.78-.25 1.2z"/></svg></g>`;
+  }
+  if (kind === 'sleep') {
+    return `<g transform="translate(${tx},${ty})"><svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="#e2e8f0"><path d="M3 7a1 1 0 0 1 2 0v5h14v-2a3 3 0 0 0-3-3h-5v4H7V8a2 2 0 1 0-2 0v4H3V7zm0 7h18v4h-2v-2H5v2H3v-4z"/></svg></g>`;
+  }
+  if (kind === 'azm') {
+    return `<g transform="translate(${tx},${ty})"><svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="#fbbf24"><circle cx="13.5" cy="4.5" r="2.1"/><path d="M10.8 8.3l-2.9 1.6c-.5.3-.7.9-.4 1.4.3.5.9.7 1.4.4l2.1-1.1 1.1 2.2-2.9 3.2-2.7-.6c-.6-.1-1.2.3-1.3.9-.1.6.3 1.2.9 1.3l3.6.8c.4.1.8-.1 1-.4l2.2-2.4 1.7 1.4-.9 3.6c-.1.6.2 1.2.8 1.3.6.1 1.2-.2 1.3-.8l1.1-4.5c.1-.4 0-.9-.4-1.1l-2.3-1.9.7-2.4 1.5 1.3c.4.4 1 .4 1.4 0 .4-.4.4-1 0-1.4l-2.6-2.3c-.6-.5-1.5-.6-2.3-.2z"/></svg></g>`;
+  }
+  if (kind === 'exercise') {
+    return `<g transform="translate(${tx},${ty})"><svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="#38bdf8"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg></g>`;
+  }
+  if (kind === 'score') {
+    return `<g transform="translate(${tx},${ty})"><svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg></g>`;
+  }
+  if (kind === 'hrv') {
+    return `<g transform="translate(${tx},${ty})"><svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 12 6 12 9 4 14 20 17 12 22 12"/></svg></g>`;
+  }
+  if (kind === 'rhr') {
+    return `<g transform="translate(${tx},${ty})"><svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="#f87171"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></g>`;
+  }
+  // Spend: Crisp Golden Dollar Sign ($) Emblem!
+  return `<g transform="translate(${tx},${ty})"><svg width="${s}" height="${s}" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.8"/>
+    <text x="12" y="16.5" fill="#fde047" font-size="14" font-weight="900" text-anchor="middle" font-family="system-ui,sans-serif">$</text>
+  </svg></g>`;
+}
+
 /**
- * Large Wall-Readable Semicircular Tachometer for Always-On Display (inspired by mockup):
- * - Thick 16px gradient arc + +20% default headroom + yellow Target tick + optional white Pace tick
- * - Subtle tapered needle behind a HUGE crisp white value centered inside the arch!
+ * Large Wall-Readable Needle-Free Semicircular Tachometer (v31):
+ * - Bold 16px smooth gradient progress arc + +20% default headroom + dynamic stretch
+ * - Clean target icon placed at the 100% target point along the arc (NO needle!)
+ * - Huge centered value + subtitle cleanly inside the arch
  */
 function aodHeroTachometerSVG(opts) {
   const {
     value, min = 0, max = 100,
-    targetMark = null, targetMarkLabel = '',
-    paceFrac = null,
-    statusHex = '#22c55e',
+    targetMark = null,
+    targetIcon = '',
     mode = 'cumulative', // 'cumulative' | 'spend'
     centerPrimary = '—',
     centerSecondary = '',
@@ -4688,14 +4788,13 @@ function aodHeroTachometerSVG(opts) {
   const span = Math.max(0.0001, max - min);
   const frac = hasVal ? Math.max(0, Math.min(1, (value - min) / span)) : 0;
   const filledLen = frac * arcLen;
-  const deg = -90 + frac * 180;
   const gradId = 'aodht_' + mode + '_' + Math.floor(Math.random() * 1000000);
   const hasTargetTick = targetMark !== null && targetMark > min && targetMark < max;
   const tf = hasTargetTick ? ((targetMark - min) / span) : 0.833;
   const tfPct = Math.max(25, Math.min(92, Math.round(tf * 100)));
 
   let gradStops = '';
-  if (mode === 'spend') {
+  if (mode === 'spend' || mode === 'rhr') {
     const midPct = Math.max(20, Math.round(tfPct * 0.68));
     gradStops = `<stop offset="0%" stop-color="#22c55e"/><stop offset="${midPct}%" stop-color="#f59e0b"/><stop offset="${tfPct}%" stop-color="#ef4444"/><stop offset="100%" stop-color="#dc2626"/>`;
   } else {
@@ -4708,62 +4807,44 @@ function aodHeroTachometerSVG(opts) {
     targetLen = tf * arcLen;
     overLen = Math.max(0, filledLen - targetLen);
   }
-  const overColor = mode === 'spend' ? '#dc2626' : '#10b981';
+  const overColor = (mode === 'spend' || mode === 'rhr') ? '#dc2626' : '#10b981';
 
-  // White elapsed-day pace tick (cumulative Steps & AZM only)
-  let paceTickSvg = '';
-  if (paceFrac !== null && paceFrac > 0.02 && paceFrac < 0.99 && !isOverTarget) {
-    const rad = Math.PI - paceFrac * Math.PI;
-    const x1 = cx + (r - 10) * Math.cos(rad), y1 = cy - (r - 10) * Math.sin(rad);
-    const x2 = cx + (r + 10) * Math.cos(rad), y2 = cy - (r + 10) * Math.sin(rad);
-    paceTickSvg = `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round" opacity="0.88"/>`;
-  }
-
-  // Always-visible yellow Target tick on arc
-  let targetTickSvg = '';
+  // Target marker + themed vector Target Icon positioned right at the 100% angle on the arch!
+  let targetMarkerSvg = '';
   if (hasTargetTick) {
     const rad = Math.PI - tf * Math.PI;
-    const x1 = cx + (r - 11) * Math.cos(rad), y1 = cy - (r - 11) * Math.sin(rad);
-    const x2 = cx + (r + 11) * Math.cos(rad), y2 = cy - (r + 11) * Math.sin(rad);
-    const lx = Math.min(214, Math.max(24, cx + (r + 16) * Math.cos(rad)));
-    const ly = Math.max(12, cy - (r + 14) * Math.sin(rad));
-    targetTickSvg = `
-      <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
-      ${targetMarkLabel ? `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="#fde047" font-size="9.5" font-weight="800" text-anchor="${tf >= 0.72 ? 'end' : 'middle'}">${esc(targetMarkLabel)}</text>` : ''}
+    const x1 = cx + (r - 9) * Math.cos(rad), y1 = cy - (r - 9) * Math.sin(rad);
+    const x2 = cx + (r + 9) * Math.cos(rad), y2 = cy - (r + 9) * Math.sin(rad);
+    // Place the crisp target icon just inside/on the arc track at the 100% threshold
+    const ix = cx + (r - 21) * Math.cos(rad);
+    const iy = cy - (r - 21) * Math.sin(rad);
+    targetMarkerSvg = `
+      <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#fde047" stroke-width="2.4" stroke-linecap="round" opacity="0.88"/>
+      ${targetIcon ? aodTargetIconSVG(targetIcon, ix, iy) : ''}
     `;
   }
 
-  // Subtle rim-focused glowing pointer needle (sits behind center text so numbers stay 100% readable!)
-  const needleSvg = hasVal ? `
-    <g transform="rotate(${deg.toFixed(1)} ${cx} ${cy})" opacity="0.92">
-      <line x1="${cx}" y1="${cy - 22}" x2="${cx}" y2="${cy - (r + 6)}" stroke="${statusHex}" stroke-width="3.6" stroke-linecap="round"/>
-      <circle cx="${cx}" cy="${cy - r}" r="4.8" fill="#ffffff" stroke="${statusHex}" stroke-width="2.4"/>
-    </g>
-  ` : '';
-
-  const pFontSize = String(centerPrimary).length >= 7 ? 24 : 28;
+  const pFontSize = String(centerPrimary).length >= 7 ? 25 : 29;
 
   return `
     <svg class="aod-bt-svg" viewBox="0 0 220 108">
       <defs><linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="0%">${gradStops}</linearGradient></defs>
-      <!-- Dark Track -->
-      <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="rgba(255,255,255,0.11)" stroke-width="15" stroke-linecap="round"/>
-      <!-- Active Gradient Progress Arc -->
+      <!-- Sleek Dark Track -->
+      <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="16" stroke-linecap="round"/>
+      <!-- Bold Needle-Free Gradient Progress Arc -->
       ${hasVal && filledLen > 0 ? `
-        <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="url(#${gradId})" stroke-width="15" stroke-linecap="round"
+        <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="url(#${gradId})" stroke-width="16" stroke-linecap="round"
               stroke-dasharray="${(isOverTarget && targetLen > 0 ? targetLen : filledLen).toFixed(1)} ${arcLen.toFixed(1)}"/>
       ` : ''}
       ${isOverTarget && overLen > 0 ? `
-        <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="${overColor}" stroke-width="15.5" stroke-linecap="butt"
+        <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="${overColor}" stroke-width="16.5" stroke-linecap="round"
               stroke-dasharray="${overLen.toFixed(1)} ${arcLen.toFixed(1)}" stroke-dashoffset="${(-targetLen).toFixed(1)}"/>
       ` : ''}
-      ${paceTickSvg}
-      ${targetTickSvg}
-      ${needleSvg}
+      ${targetMarkerSvg}
       <!-- Huge Wall-Readable Value Inside the Arch -->
-      <text x="${cx}" y="${centerSecondary ? 82 : 90}" fill="#f8fafc" font-size="${pFontSize}" font-weight="800" text-anchor="middle"
-            style="font-variant-numeric:tabular-nums;paint-order:stroke;stroke:rgba(12,17,28,0.9);stroke-width:5px;stroke-linejoin:round">${esc(centerPrimary)}</text>
-      ${centerSecondary ? `<text x="${cx}" y="101" fill="#94a3b8" font-size="13" font-weight="700" text-anchor="middle" style="font-variant-numeric:tabular-nums">${esc(centerSecondary)}</text>` : ''}
+      <text x="${cx}" y="${centerSecondary ? 81 : 89}" fill="#f8fafc" font-size="${pFontSize}" font-weight="800" text-anchor="middle"
+            style="font-variant-numeric:tabular-nums">${esc(centerPrimary)}</text>
+      ${centerSecondary ? `<text x="${cx}" y="101" fill="#94a3b8" font-size="13.5" font-weight="700" text-anchor="middle" style="font-variant-numeric:tabular-nums">${esc(centerSecondary)}</text>` : ''}
     </svg>
   `;
 }
@@ -4806,10 +4887,13 @@ function renderNightDimOverlay() {
   //   (Wk/Mo Steps | Avg Sleep | Wk/Mo AZM | Spend — NO small icons!)
   // =========================================================================
   const hA = computeHealthAnalytics();
-  const isMo = ui.aodHealthMode === 'month';
+  const aodMode = ui.aodHealthMode === 'today' ? 'today' : (ui.aodHealthMode === 'month' ? 'month' : 'week');
+  const isTodayMode = aodMode === 'today';
+  const isMo = aodMode === 'month';
+  const aodModeTag = isTodayMode ? 'Today' : (isMo ? 'Mo' : 'Wk');
   let aodStepsTile = '', aodSleepTile = '', aodAzmTile = '';
 
-  // Compute subtle light-grey Health Sync Status for Wk AZM card corner
+  // Compute subtle light-grey Health Sync Status for AZM card corner
   const sl = (uh.data && uh.data.syncLog) || null;
   let syncYmd = (sl && sl.lastSuccessDateYmd) ? String(sl.lastSuccessDateYmd).slice(0, 10) : '';
   let syncClock = (sl && sl.lastSuccessClock) ? String(sl.lastSuccessClock).trim() : '';
@@ -4836,51 +4920,35 @@ function renderNightDimOverlay() {
   }
 
   if (hA) {
-    let stpTot = 0, stpGoal = hA.T.stepsDaily * 7, stpElapsedGoal = hA.T.stepsDaily, stpAvg = null, stpIsCur = true;
-    let slpAvg = null;
-    let azmTot = 0, azmGoal = hA.effectiveAzmWeekly, azmElapsedGoal = hA.effectiveAzmWeekly, azmIsCur = true;
+    let stpAvg = null, slpAvg = null, azmAvg = null;
+    const stpDailyTgt = Math.max(1, hA.T.stepsDaily);
+    const slpTgt = hA.T.sleepGoal;
+    const azmDailyTgtExact = hA.effectiveAzmWeekly / 7;
+    const azmDailyTgtDisp = Math.max(1, Math.round(azmDailyTgtExact));
 
-    if (isMo) {
+    if (isTodayMode) {
+      stpAvg = hA.liveLatestSteps;
+      slpAvg = hA.sleepVal(hA.newestSleepRow);
+      azmAvg = hA.liveLatestAzm;
+    } else if (isMo) {
       const cm = hA.monthsList[0];
-      stpTot = cm ? (cm.totalSteps || 0) : 0;
-      stpGoal = cm ? cm.periodStepsGoal : (hA.T.stepsDaily * 30);
-      stpElapsedGoal = cm ? cm.elapsedStepTarget : stpGoal;
       stpAvg = cm ? cm.avgSteps : null;
-      stpIsCur = cm ? cm.isCurrent : true;
-
       slpAvg = cm ? cm.avgSleep : null;
-
-      azmTot = cm ? (cm.azmSum || 0) : 0;
-      azmGoal = cm ? cm.periodAzmGoal : Math.round(hA.effectiveAzmWeekly * (30 / 7));
-      azmElapsedGoal = cm ? cm.elapsedAzmTarget : azmGoal;
-      azmIsCur = cm ? cm.isCurrent : true;
+      azmAvg = cm ? cm.avgAzm : null;
     } else {
       let wk = hA.recent4Weeks[0];
-      if (wk && wk.avgSteps === null && wk.avgSleep === null && wk.azmSum === null && hA.recent4Weeks[1]) {
+      if (wk && wk.avgSteps === null && wk.avgSleep === null && wk.avgAzm === null && hA.recent4Weeks[1]) {
         wk = hA.recent4Weeks[1];
       }
-      stpTot = wk ? (wk.totalSteps || 0) : 0;
-      stpGoal = hA.T.stepsDaily * 7;
-      stpElapsedGoal = wk ? wk.elapsedStepTarget : stpGoal;
       stpAvg = wk ? wk.avgSteps : null;
-      stpIsCur = wk ? wk.isCurrent : true;
-
       slpAvg = wk ? wk.avgSleep : null;
-
-      azmTot = wk ? (wk.azmSum || 0) : 0;
-      azmGoal = hA.effectiveAzmWeekly;
-      azmElapsedGoal = wk ? wk.elapsedAzmTarget : azmGoal;
-      azmIsCur = wk ? wk.isCurrent : true;
+      azmAvg = wk ? wk.avgAzm : null;
     }
 
-    // Achievement border & status evaluators for Always-On Display:
-    //   Sleep (explicit rule): < 7.0 h = red | 7.0–7.5 h = amber | > 7.5 h = green
-    //   Steps (pace %):        >= 90% = green | 75%–89% = amber  | < 75% = red
-    //   AZM   (pace %):        >= 90% = green | 70%–89% = amber  | < 70% = red
     const aodSleepStatus = (hrs) => {
       if (hrs === null || hrs === undefined || isNaN(hrs)) return uhStatusObj('neutral', 'no data');
-      if (hrs > 7.5) return uhStatusObj('green', 'on target');
-      if (hrs >= 7.0) return uhStatusObj('amber', 'close');
+      if (hrs > slpTgt - 0.5) return uhStatusObj('green', 'on target');
+      if (hrs >= slpTgt - 1.0) return uhStatusObj('amber', 'close');
       return uhStatusObj('red', 'low');
     };
     const aodPctStatus = (pct, greenAt, amberAt) => {
@@ -4890,113 +4958,107 @@ function renderNightDimOverlay() {
       return uhStatusObj('red', 'behind');
     };
 
-    // 1) Steps — Pace-Aligned Percentage Needle (0% -> 100% -> 120%+), Real Cumulative Total in Center, Wk|Mo + % Badge!
-    const stpPacePct = stpElapsedGoal > 0 ? Math.round((stpTot / stpElapsedGoal) * 100) : null;
-    const stpOver = stpPacePct !== null && stpPacePct > 100;
-    const stpMaxPct = uhCalcTachoMax(stpPacePct || 0, 100, 10);
-    const stpSt = aodPctStatus(stpPacePct, 90, 75);
-    const stpLeft = Math.max(0, stpGoal - stpTot);
+    // 1) Steps — Today / Wk Avg / Mo Avg vs Daily Target + 3-Option Toggle (Today | Wk | Mo)!
+    const stpVal = stpAvg !== null ? Math.round(stpAvg) : null;
+    const stpPct = stpVal !== null ? Math.round((stpVal / stpDailyTgt) * 100) : null;
+    const stpOver = stpVal !== null && stpVal > stpDailyTgt;
+    const stpMaxVal = uhCalcTachoMax(stpVal || 0, stpDailyTgt, 500);
+    const stpSt = aodPctStatus(stpPct, 90, 75);
     aodStepsTile = `
-      <div class="aod-big-tacho st-${stpSt.level}" onclick="wakeFromNightDim();uh.subTab='movement';switchTab('health')" title="Steps pace vs ${isMo ? 'month' : 'Mon–Sun'} target (${uhFmtInt(stpTot)} of ${uhFmtInt(stpElapsedGoal)} expected so far)">
+      <div class="aod-big-tacho st-${stpSt.level}" onclick="wakeFromNightDim();uh.subTab='today';switchTab('health')" title="${aodModeTag} daily average steps vs ${uhFmtInt(stpDailyTgt)} daily target">
         <div class="aod-bt-head">
-          <span class="aod-bt-title">Steps</span>
+          <span class="aod-bt-title">${AOD_WHITE_ICONS.steps}<span>Steps</span></span>
           <div class="aod-bt-right">
             <div class="aod-seg aod-seg-sm">
-              <button class="${!isMo ? 'active' : ''}" onclick="event.stopPropagation();ui.aodHealthMode='week';renderNightDimOverlay()">Wk</button>
+              <button class="${isTodayMode ? 'active' : ''}" onclick="event.stopPropagation();ui.aodHealthMode='today';renderNightDimOverlay()">Today</button>
+              <button class="${aodMode === 'week' ? 'active' : ''}" onclick="event.stopPropagation();ui.aodHealthMode='week';renderNightDimOverlay()">Wk</button>
               <button class="${isMo ? 'active' : ''}" onclick="event.stopPropagation();ui.aodHealthMode='month';renderNightDimOverlay()">Mo</button>
             </div>
-            <span class="aod-bt-badge" style="color:${stpSt.hex}">${stpPacePct !== null ? stpPacePct + '%' : '—'}</span>
           </div>
         </div>
         <div class="aod-bt-svg-wrap">
           ${aodHeroTachometerSVG({
-            value: stpPacePct, min: 0, max: stpMaxPct,
+            value: stpVal, min: 0, max: stpMaxVal,
             isOverTarget: stpOver,
-            targetMark: 100,
-            targetMarkLabel: '100%',
-            paceFrac: null,
-            statusHex: stpSt.hex, mode: 'cumulative',
-            centerPrimary: uhFmtInt(stpTot),
-            centerSecondary: `/ ${uhFmtInt(stpGoal)}`
+            targetMark: stpDailyTgt,
+            targetIcon: 'steps',
+            mode: 'cumulative',
+            centerPrimary: stpVal !== null ? uhFmtInt(stpVal) : '—',
+            centerSecondary: `/ ${uhFmtInt(stpDailyTgt)}`
           })}
         </div>
-        <div class="aod-bt-pill">${stpLeft > 0 ? `<b>${uhFmtInt(stpLeft)}</b> left` : `<b>Goal beat!</b> (${Math.round((stpTot / Math.max(1, stpGoal)) * 100)}%)`}</div>
+        <div class="aod-bt-pill">${stpPct !== null ? `<b style="color:${stpSt.hex}">${stpPct}%</b> Complete` : 'Waiting for steps'}</div>
       </div>
     `;
 
-    // 2) Avg Sleep — Aligned 0% -> 100% (Target) -> 120%+ Scale, Border: <7h Red | 7–7.5h Amber | >7.5h Green!
-    const slpTgt = hA.T.sleepGoal;
+    // 2) Sleep — Today / Wk Avg / Mo Avg vs Nightly Target!
     const slpPct = slpAvg !== null ? Math.round((slpAvg / Math.max(1, slpTgt)) * 100) : null;
     const slpOver = slpAvg !== null && slpAvg > slpTgt;
     const slpMax = uhCalcTachoMax(slpAvg, slpTgt, 0.5);
     const slpSt = aodSleepStatus(slpAvg);
-    const slpDiff = slpAvg !== null ? (slpAvg - slpTgt) : null;
     aodSleepTile = `
-      <div class="aod-big-tacho st-${slpSt.level}" onclick="wakeFromNightDim();uh.subTab='sleep';switchTab('health')" title="Average nightly sleep (${isMo ? 'current month' : 'Mon–Sun'}) vs ${uhFmtCleanDec(slpTgt)}h goal">
+      <div class="aod-big-tacho st-${slpSt.level}" onclick="wakeFromNightDim();uh.subTab='sleep';switchTab('health')" title="${aodModeTag} sleep vs ${uhFmtCleanDec(slpTgt)}h goal">
         <div class="aod-bt-head">
-          <span class="aod-bt-title">Avg Sleep</span>
-          <span class="aod-bt-badge" style="color:${slpSt.hex}">${slpPct !== null ? slpPct + '%' : '—'}</span>
+          <span class="aod-bt-title">${AOD_WHITE_ICONS.sleep}<span>${isTodayMode ? 'Sleep' : 'Avg Sleep'}</span></span>
+          <span class="aod-bt-badge" style="color:${slpSt.hex}">${aodModeTag}</span>
         </div>
         <div class="aod-bt-svg-wrap">
           ${aodHeroTachometerSVG({
             value: slpAvg, min: 0, max: slpMax,
             isOverTarget: slpOver,
             targetMark: slpTgt,
-            targetMarkLabel: `${uhFmtCleanDec(slpTgt)}h`,
-            paceFrac: null,
-            statusHex: slpSt.hex, mode: 'cumulative',
+            targetIcon: 'sleep',
+            mode: 'cumulative',
             centerPrimary: slpAvg !== null ? `${uhFmt1(slpAvg)} h` : '—',
             centerSecondary: `/ ${uhFmtCleanDec(slpTgt)} h`
           })}
         </div>
-        <div class="aod-bt-pill">${slpDiff !== null ? `<b>${slpDiff >= 0 ? '+' : ''}${slpDiff.toFixed(1)} h</b> vs tgt` : `Target ${uhFmtCleanDec(slpTgt)} h`}</div>
+        <div class="aod-bt-pill">${slpPct !== null ? `<b style="color:${slpSt.hex}">${slpPct}%</b> Complete` : `Target ${uhFmtCleanDec(slpTgt)} h`}</div>
       </div>
     `;
 
-    // 3) AZM — Pace-Aligned Percentage Needle (0% -> 100% -> 120%+), Real Cumulative Total, Sync Time + % Badge!
-    const azmPacePct = azmElapsedGoal > 0 ? Math.round((azmTot / azmElapsedGoal) * 100) : null;
-    const azmOver = azmPacePct !== null && azmPacePct > 100;
-    const azmMaxPct = uhCalcTachoMax(azmPacePct || 0, 100, 10);
-    const azmSt = aodPctStatus(azmPacePct, 90, 70);
-    const azmLeft = Math.max(0, azmGoal - azmTot);
+    // 3) AZM — Daily Average / Expected Daily Target AZM (Matching Steps!) + Clickable Sync Time!
+    const azmVal = azmAvg !== null ? Math.round(azmAvg) : null;
+    const azmPct = azmAvg !== null ? Math.round((azmAvg / Math.max(0.1, azmDailyTgtExact)) * 100) : null;
+    const azmOver = azmAvg !== null && azmAvg > azmDailyTgtExact;
+    const azmMaxVal = uhCalcTachoMax(azmAvg || 0, azmDailyTgtExact, 5);
+    const azmSt = aodPctStatus(azmPct, 90, 70);
     aodAzmTile = `
-      <div class="aod-big-tacho st-${azmSt.level}" onclick="wakeFromNightDim();uh.subTab='movement';switchTab('health')" title="AZM pace vs ${isMo ? 'month' : 'Mon–Sun'} target (${Math.round(azmTot)} of ${Math.round(azmElapsedGoal)} expected so far)">
+      <div class="aod-big-tacho st-${azmSt.level}" onclick="wakeFromNightDim();uh.subTab='movement';switchTab('health')" title="${aodModeTag} daily average AZM vs ${azmDailyTgtDisp}/day adaptive target (${hA.effectiveAzmWeekly}/wk)">
         <div class="aod-bt-head">
-          <span class="aod-bt-title">${isMo ? 'Mo' : 'Wk'} AZM</span>
+          <span class="aod-bt-title">${AOD_WHITE_ICONS.azm}<span>${isTodayMode ? 'AZM' : 'Avg AZM'}</span></span>
           <div class="aod-bt-right">
             <span class="aod-bt-sync ${hasSyncFail ? 'warn' : ''}" onclick="event.stopPropagation();fetchGoogleHealth(true)" title="Latest Google Health sheet sync — tap to refresh">${hasSyncFail ? '⚠️ ' : ''}${esc(healthSyncShort)}</span>
-            <span class="aod-bt-badge" style="color:${azmSt.hex}">${azmPacePct !== null ? azmPacePct + '%' : '—'}</span>
           </div>
         </div>
         <div class="aod-bt-svg-wrap">
           ${aodHeroTachometerSVG({
-            value: azmPacePct, min: 0, max: azmMaxPct,
+            value: azmAvg, min: 0, max: azmMaxVal,
             isOverTarget: azmOver,
-            targetMark: 100,
-            targetMarkLabel: '100%',
-            paceFrac: null,
-            statusHex: azmSt.hex, mode: 'cumulative',
-            centerPrimary: `${Math.round(azmTot)}`,
-            centerSecondary: `/ ${azmGoal}`
+            targetMark: azmDailyTgtExact,
+            targetIcon: 'azm',
+            mode: 'cumulative',
+            centerPrimary: azmVal !== null ? `${azmVal}` : '—',
+            centerSecondary: `/ ${azmDailyTgtDisp}`
           })}
         </div>
-        <div class="aod-bt-pill">${azmLeft > 0 ? `<b>${Math.round(azmLeft)}</b> left` : `<b>Goal beat!</b> (${Math.round((azmTot / Math.max(1, azmGoal)) * 100)}%)`}</div>
+        <div class="aod-bt-pill">${azmPct !== null ? `<b style="color:${azmSt.hex}">${azmPct}%</b> Complete` : `Target ${azmDailyTgtDisp}/day`}</div>
       </div>
     `;
   } else {
-    const emptyBigTile = (lbl) => `
+    const emptyBigTile = (ico, lbl) => `
       <div class="aod-big-tacho" onclick="event.stopPropagation();fetchGoogleHealth(true)">
-        <div class="aod-bt-head"><span class="aod-bt-title">${lbl}</span><span class="aod-bt-badge">—</span></div>
+        <div class="aod-bt-head"><span class="aod-bt-title">${ico}<span>${lbl}</span></span><span class="aod-bt-badge">—</span></div>
         <div style="font-size:13px;color:#64748b;padding:30px 0">Tap to load Health</div>
         <div class="aod-bt-pill">Waiting for Google Health</div>
       </div>
     `;
-    aodStepsTile = emptyBigTile('Steps');
-    aodSleepTile = emptyBigTile('Avg Sleep');
-    aodAzmTile = emptyBigTile(isMo ? 'Mo AZM' : 'Wk AZM');
+    aodStepsTile = emptyBigTile(AOD_WHITE_ICONS.steps, 'Steps');
+    aodSleepTile = emptyBigTile(AOD_WHITE_ICONS.sleep, 'Avg Sleep');
+    aodAzmTile = emptyBigTile(AOD_WHITE_ICONS.azm, 'Avg AZM');
   }
 
-  // 4) Spend — Monthly Budget % (<= 80% Green | 81–100% Amber | > 100% Red) + Matching Achievement Border!
+  // 4) Spend — Monthly Budget ("$2,873 / $4,500") + Golden Dollar Sign ($) Target Icon + "XX% Complete"!
   let aodSpendTile = '';
   if (expenseData && typeof expenseData.spent === 'number') {
     const bud = Math.max(1, Number(expenseData.budget) || 4500);
@@ -5010,28 +5072,27 @@ function renderNightDimOverlay() {
     aodSpendTile = `
       <div class="aod-big-tacho st-${spLevel}" onclick="event.stopPropagation();fetchMonthlyExpenses(true)" title="Tap to refresh Monthly Spend from Expense Tracker">
         <div class="aod-bt-head">
-          <span class="aod-bt-title">Spend</span>
-          <span class="aod-bt-badge" style="color:${spHex}">${spPct}%</span>
+          <span class="aod-bt-title">${AOD_WHITE_ICONS.spend}<span>Spend</span></span>
+          <span class="aod-bt-badge" style="color:${spHex}">Mo</span>
         </div>
         <div class="aod-bt-svg-wrap">
           ${aodHeroTachometerSVG({
             value: sp, min: 0, max: spMax,
             isOverTarget: spOver,
             targetMark: bud,
-            targetMarkLabel: fmtK(bud),
-            paceFrac: null,
-            statusHex: spHex, mode: 'spend',
+            targetIcon: 'spend',
+            mode: 'spend',
             centerPrimary: fmtK(sp),
-            centerSecondary: ''
+            centerSecondary: `/ ${fmtK(bud)}`
           })}
         </div>
-        <div class="aod-bt-pill">${spOver ? `<b style="color:#f87171">${fmtK(sp - bud)} over</b> ${fmtK(bud)}` : `/ <b>${fmtK(bud)}</b>`}</div>
+        <div class="aod-bt-pill"><b style="color:${spHex}">${spPct}%</b> Complete</div>
       </div>
     `;
   } else {
     aodSpendTile = `
       <div class="aod-big-tacho" onclick="event.stopPropagation();fetchMonthlyExpenses(true)">
-        <div class="aod-bt-head"><span class="aod-bt-title">Spend</span><span class="aod-bt-badge">↻</span></div>
+        <div class="aod-bt-head"><span class="aod-bt-title">${AOD_WHITE_ICONS.spend}<span>Spend</span></span><span class="aod-bt-badge">↻</span></div>
         <div style="font-size:13px;color:#64748b;padding:30px 0">Tap to load Spend</div>
         <div class="aod-bt-pill">Expense Tracker</div>
       </div>
@@ -5146,7 +5207,7 @@ function renderNightDimOverlay() {
             <span class="todo-chk">${t.done ? '✓' : ''}</span>
             <span class="todo-title" title="${esc(t.title)}">${esc(t.title)}</span>
             ${!t.done && t.priority ? `<span class="todo-prio ${esc(t.priority)}">${esc(t.priority)}</span>` : ''}
-            <span class="todo-due">${esc(t.due_label || '')}</span>
+            <span class="todo-due ${!t.due_label || t.due_label === 'Unassigned' ? 'unassigned' : ''}">${esc(t.due_label || 'Unassigned')}</span>
             <button class="todo-del" onclick="deleteTodoItem('${esc(t.todo_id)}', event)" title="Delete task">×</button>
           </div>
         `).join('') : `<div style="font-size:13px;color:#94a3b8;padding:3px 2px">No tasks yet. Tap <strong>+ Add</strong> to pin reminders.</div>`}
@@ -5233,7 +5294,7 @@ function renderNightDimOverlay() {
     <div id="aodOverlay" class="aod-overlay ${extraDimOn ? 'extra-dim' : ''}">
       <div id="aodShell" class="aod-shell" style="${shiftStyle}">
 
-        <!-- ROW 1: HERO BANNER (CLOCK + DAILY QUOTE + WEATHER + WAKE/DIM ONLY) -->
+        <!-- ROW 1: HERO BANNER v31 (WIDER GIANT CLOCK | BIG TEMP + UV/WIND/AQI | DATE + PRAYER + WAKE/DIM) -->
         <div class="aod-hero" style="background:${scene.fallback}">
           <div class="aod-hero-bg" style="background-image:url('${scene.url}')"></div>
           <div class="aod-hero-scrim"></div>
@@ -5244,40 +5305,40 @@ function renderNightDimOverlay() {
               <span id="aodSec" class="aod-sec">${parts.ss}</span>
               <span id="aodAmPm" class="aod-ampm">${parts.ampm}</span>
             </div>
-            <div class="aod-date-row">
-              <span>${esc(dateShort)}</span>
-              <span class="aod-pill">W${currentWeek} · Day ${dayInWeek}</span>
+          </div>
+
+          <div class="aod-wx-hero" onclick="event.stopPropagation();openWeatherModal()" title="Tap to open Apple-Style Weather Forecast">
+            <span class="aod-wx-hero-icon">${wxIcon}</span>
+            <span class="aod-wx-hero-temp">${esc(wxTemp)}</span>
+            <div class="aod-wx-hero-meta">
+              <div class="aod-wx-hero-cond">${esc(wxDesc)}</div>
+              <div class="aod-wx-hero-feels">${wxData && typeof wxData.feelsLike === 'number' ? `Feels like ${Math.round(wxData.feelsLike)}${wxData.unit === 'F' ? '°F' : '°C'}` : esc(wxCfg.city)}${wxHL ? ' · ' + esc(wxHL) : ''}</div>
+              <div class="aod-wx-hero-stats">
+                <span>UV <b>${wxData && typeof wxData.uvMax === 'number' ? wxData.uvMax.toFixed(0) : '—'}</b></span>
+                <span>💨 <b>${wxData && typeof wxData.wind === 'number' ? Math.round(wxData.wind) : '—'}</b> ${wxData && wxData.unit === 'F' ? 'mph' : 'km/h'}</span>
+                <span>AQI <b style="color:${wxData && typeof wxData.aqi === 'number' ? aqiMeta(wxData.aqi).color : '#e2e8f0'}">${wxData && typeof wxData.aqi === 'number' ? Math.round(wxData.aqi) : '—'}</b></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="aod-date-col">
+            <div class="aod-date-top">
+              <svg class="aod-date-cal-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-9 4H7v2h3v-2zm4 0h-3v2h3v-2zm4 0h-3v2h3v-2zm-8 4H7v2h3v-2zm4 0h-3v2h3v-2z"/></svg>
+              <div>
+                <div class="aod-date-main">${esc(now.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}</div>
+                <div class="aod-date-yr">${now.getFullYear()} · ${esc(wxCfg.city)}</div>
+              </div>
+            </div>
+            <div class="aod-date-pills">
               ${np ? `<span id="aodPrayerPill" class="aod-pill prayer">🕌 ${np.prayer.label} ${formatPrayer12h(np.timeDate)} (${formatShortCountdown(np.diffSec)})</span>` : ''}
               ${timerTxt ? `<span id="aodTimerPill" class="aod-pill timer">${esc(timerTxt)}</span>` : ''}
-              ${!audioArmed ? `<span id="aodAudioPill" class="aod-pill audio-unarmed" onclick="event.stopPropagation();unlockAudio();toast('🔊 Audio armed for alarms & Azaan!');renderNightDimOverlay()" title="Tap once so iPad Safari can play Azaan & appointment alarms">🔇 Tap to arm audio</span>` : ''}
+              ${!audioArmed ? `<span id="aodAudioPill" class="aod-pill audio-unarmed" onclick="event.stopPropagation();unlockAudio(true);toast('🔊 Audio armed for alarms & Azaan!');renderNightDimOverlay()" title="Tap once so iPad Safari can play Azaan & appointment alarms">🔇 Tap to arm audio</span>` : ''}
             </div>
           </div>
 
-          <div class="aod-quote-col" onclick="shuffleDailyQuote(event)" title="Tap for next quote">
-            <div class="aod-quote-text">“${esc(quote.text)}”</div>
-          </div>
-
-          <div class="aod-right-col">
-            <div class="aod-wx-glass" onclick="event.stopPropagation();openWeatherModal()" title="Tap to open Apple-Style Weather Forecast">
-              <span style="font-size:28px;line-height:1">${wxIcon}</span>
-              <div>
-                <div class="aod-wx-temp">${esc(wxTemp)}</div>
-                <div class="aod-wx-sub">${esc(wxDesc)}${wxHL ? ' · ' + esc(wxHL) : ''}</div>
-              </div>
-              <div class="aod-wx-loc">
-                <span>📍 ${esc(wxCfg.city)}</span>
-                <div class="aod-wx-metrics">
-                  <span>UV <b>${wxData && typeof wxData.uvMax === 'number' ? wxData.uvMax.toFixed(0) : '—'}</b></span>
-                  <span>AQI <b style="color:${wxData && typeof wxData.aqi === 'number' ? aqiMeta(wxData.aqi).color : '#e2e8f0'}">${wxData && typeof wxData.aqi === 'number' ? Math.round(wxData.aqi) : '—'}</b></span>
-                  <span>💨 <b>${wxData && typeof wxData.wind === 'number' ? Math.round(wxData.wind) : '—'}</b> ${wxData && wxData.unit === 'F' ? 'mph' : 'km/h'}</span>
-                  <span><b>${wxData && typeof wxData.pressure === 'number' ? Math.round(wxData.pressure) : '—'}</b> hPa</span>
-                </div>
-              </div>
-            </div>
-            <div class="aod-btn-stack">
-              <button class="aod-icon-btn wake" onclick="wakeFromNightDim()">☀️ Wake</button>
-              <button class="aod-icon-btn" onclick="toggleAodExtraDim(event)">${extraDimOn ? '🔆 Bright' : '◐ Dim'}</button>
-            </div>
+          <div class="aod-btn-stack">
+            <button class="aod-icon-btn wake" onclick="wakeFromNightDim()">☀️ Wake</button>
+            <button class="aod-icon-btn" onclick="toggleAodExtraDim(event)">${extraDimOn ? '🔆 Bright' : '◐ Dim'}</button>
           </div>
         </div>
 
@@ -6281,9 +6342,9 @@ function loadUhTargets() {
 }
 
 let uh = {
-  subTab: 'today',    // 'today' | 'sleep' | 'movement' | 'recovery' | 'targets'
-  periodMode: 'week', // 'week' (Mon-Sun) | 'month' (Calendar Month)
-  selectedWeekOffset: 0, // 0 = This Week (Mon-Sun), 1 = Last Week, 2 = 2 Wks Ago, 3 = 3 Wks Ago
+  subTab: 'today',    // 'today' (Summary) | 'sleep' | 'movement' | 'recovery' | 'targets'
+  periodMode: 'week', // 'today' | 'month' | 'week' | 'trend'
+  selectedWeekOffset: 0, // 0 = This Week (Mon-Sun), 1 = Last Week, 2 = 2 Wks Ago, ...
   selectedMonthKey: '',  // 'YYYY-MM' (empty defaults to current calendar month)
   trendRange: (() => { try { return localStorage.getItem(LS_HEALTH_RANGE) || '26w'; } catch (e) { return '26w'; } })(),
   includeNaps: true,
@@ -6304,20 +6365,22 @@ function saveUhTargets() {
 }
 
 function setUhWeekOffset(off) {
-  uh.selectedWeekOffset = Math.max(0, Math.min(3, Number(off) || 0));
+  uh.selectedWeekOffset = Math.max(0, Math.min(104, Number(off) || 0));
+  uh.periodMode = 'week';
   uh.tips = {};
   render();
 }
 
-function setUhTrendRange(rangeVal) {
+function setUhTrendRange(rangeVal, switchToTrend = false) {
   uh.trendRange = String(rangeVal || '26w');
+  if (switchToTrend) uh.periodMode = 'trend';
   uh.tips = {};
   try { localStorage.setItem(LS_HEALTH_RANGE, uh.trendRange); } catch (e) {}
   render();
 }
 
 function setUhPeriodMode(mode) {
-  uh.periodMode = mode === 'month' ? 'month' : 'week';
+  uh.periodMode = ['today', 'month', 'week', 'trend'].includes(mode) ? mode : 'week';
   uh.tips = {};
   render();
 }
@@ -6493,10 +6556,22 @@ const UH_HEX = { green: '#34d399', amber: '#f59e0b', red: '#f87171', neutral: '#
 function uhStatusObj(level, word) { return { level, hex: UH_HEX[level] || UH_HEX.neutral, word }; }
 
 function uhStatusSleep(hrs, T = uh.targets) {
-  if (hrs === null || hrs === undefined) return uhStatusObj('neutral', 'no data');
-  if (hrs >= T.sleepGoal - 0.25) return uhStatusObj('green', 'on target');
+  if (hrs === null || hrs === undefined || isNaN(hrs)) return uhStatusObj('neutral', 'no data');
+  if (hrs > T.sleepGoal - 0.5) return uhStatusObj('green', 'on target');
   if (hrs >= T.sleepGoal - 1.0) return uhStatusObj('amber', 'close');
   return uhStatusObj('red', 'off target');
+}
+function uhStatusAwakenings(cnt) {
+  if (cnt === null || cnt === undefined || isNaN(cnt)) return uhStatusObj('neutral', 'no data');
+  if (cnt <= 2.5) return uhStatusObj('green', 'restful');
+  if (cnt <= 4.0) return uhStatusObj('amber', 'moderate');
+  return uhStatusObj('red', 'disrupted');
+}
+function uhStatusAwakeMin(mins) {
+  if (mins === null || mins === undefined || isNaN(mins)) return uhStatusObj('neutral', 'no data');
+  if (mins <= 35) return uhStatusObj('green', 'low');
+  if (mins <= 55) return uhStatusObj('amber', 'moderate');
+  return uhStatusObj('red', 'high');
 }
 function uhStatusBedtime(bedHr, T = uh.targets) {
   if (bedHr === null || bedHr === undefined) return uhStatusObj('neutral', 'no data');
@@ -6575,36 +6650,41 @@ function uhEffSed(d, allowLive) {
 
 /* --- Master Monday-to-Sunday Weekly Analytics Engine --- */
 
-function uhBuildWeekStat(wMonDate, weekBuckets, exByDate, curWeekMon, todayYmd, T, sleepVal, effAzmWeekly) {
-  const wEndDate = addDays(wMonDate, 6);
-  const wMon = formatYMD(wMonDate);
-  const wEnd = formatYMD(wEndDate);
-  const isCurrent = wMon === curWeekMon;
-  const rawRows = (weekBuckets[wMon] || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+function uhComputeAggregateStats(rawRows, exByDate, isCurrent, T, sleepVal, effAzmWeekly, meta) {
   const completeRows = rawRows.filter(r => r.dayComplete === 'Y');
-  const isFull = !isCurrent && completeRows.length >= 4;
-
   const actRows = isCurrent
     ? rawRows.filter(r => uhEffSteps(r, true) !== null || uhEffAzm(r, true) !== null || r.dayComplete === 'Y')
     : completeRows;
+  const effActRows = actRows.length ? actRows : rawRows.filter(r => uhEffSteps(r, true) !== null || uhEffAzm(r, true) !== null);
 
   const sleepRows = rawRows.filter(r => sleepVal(r) !== null);
   const sleepList = sleepRows.map(r => sleepVal(r));
-  const bedList = rawRows.map(r => r.bedtime).filter(v => v !== null);
-  const wakeList = rawRows.map(r => r.wakeTime).filter(v => v !== null);
-  const hrvList = rawRows.map(r => r.hrv).filter(v => v !== null);
-  const rhrList = rawRows.map(r => r.rhr).filter(v => v !== null);
-  const recList = rawRows.map(r => r.recoveryScore).filter(v => v !== null);
-  const slScoreList = rawRows.map(r => r.sleepScore).filter(v => v !== null);
+  const bedList = rawRows.map(r => r.bedtime).filter(v => v !== null && v !== undefined);
+  const wakeList = rawRows.map(r => r.wakeTime).filter(v => v !== null && v !== undefined);
+  const hrvList = rawRows.map(r => r.hrv).filter(v => v !== null && v !== undefined);
+  const rhrList = rawRows.map(r => r.rhr).filter(v => v !== null && v !== undefined);
+  const recList = rawRows.map(r => r.recoveryScore).filter(v => v !== null && v !== undefined);
+  const slScoreList = rawRows.map(r => r.sleepScore).filter(v => v !== null && v !== undefined);
+  const awakList = rawRows.map(r => r.awakeningCount).filter(v => v !== null && v !== undefined);
+  const awakeMinList = rawRows.map(r => r.awakeMin).filter(v => v !== null && v !== undefined);
 
-  const stepList = actRows.map(r => uhEffSteps(r, isCurrent)).filter(v => v !== null);
-  const azmList = actRows.map(r => uhEffAzm(r, isCurrent)).filter(v => v !== null);
-  const sedList = actRows.map(r => uhEffSed(r, isCurrent)).filter(v => v !== null);
+  const stepList = effActRows.map(r => uhEffSteps(r, isCurrent)).filter(v => v !== null);
+  const azmList = effActRows.map(r => uhEffAzm(r, isCurrent)).filter(v => v !== null);
+  const sedList = effActRows.map(r => uhEffSed(r, isCurrent)).filter(v => v !== null);
 
-  let modMin = 0, vigMin = 0, exWalk = 0, exStrength = 0, exCardio = 0, exMinTotal = 0, exHasAny = false;
-  actRows.forEach(r => {
-    modMin += (r.fatBurn || 0);
-    vigMin += (r.cardio || 0) + (r.peak || 0);
+  let modMin = 0, vigMin = 0, fatBurnSum = 0, cardioSum = 0, peakSum = 0, zoneDays = 0;
+  let exWalk = 0, exStrength = 0, exCardio = 0, exMinTotal = 0, exHasAny = false;
+  effActRows.forEach(r => {
+    const fb = Number(r.fatBurn) || 0;
+    const cd = Number(r.cardio) || 0;
+    const pk = Number(r.peak) || 0;
+    fatBurnSum += fb;
+    cardioSum += cd;
+    peakSum += pk;
+    modMin += fb;
+    vigMin += cd + pk;
+    if (r.fatBurn !== undefined || r.cardio !== undefined || r.peak !== undefined) zoneDays++;
+
     const exD = exByDate[r.date];
     if (exD) {
       exWalk += exD.Walk;
@@ -6628,44 +6708,24 @@ function uhBuildWeekStat(wMonDate, weekBuckets, exByDate, curWeekMon, todayYmd, 
   const nightsOnTarget = sleepRows.filter(r => uhStatusSleep(sleepVal(r), T).level === 'green').length;
   const daysOnStepTarget = stepList.filter(v => uhStatusRatio(v, T.stepsDaily).level === 'green').length;
   const bedStdHr = uhStdDev(bedList);
-
-  const elapsedFactor = isCurrent ? Math.max(1, daysWithAct) : 7;
-  const elapsedStepTarget = T.stepsDaily * elapsedFactor;
   const wkAzmTgt = effAzmWeekly || T.azmWeekly;
-  const elapsedAzmTarget = isCurrent ? (wkAzmTgt * (elapsedFactor / 7)) : wkAzmTgt;
-  const elapsedExTarget = isCurrent ? (T.exMinWeekly * (elapsedFactor / 7)) : T.exMinWeekly;
+  const daysInPeriod = meta.daysInPeriod || 7;
+  const elapsedFactor = isCurrent ? Math.max(1, daysWithAct) : Math.max(1, daysWithAct || daysInPeriod);
+  const exSumVal = exHasAny ? exMinTotal : (effActRows.length ? 0 : null);
+  const avgExMin = (exSumVal !== null && daysWithAct > 0) ? (exSumVal / daysWithAct) : null;
+  const avgFatBurn = zoneDays > 0 ? (fatBurnSum / zoneDays) : null;
+  const avgCardio = zoneDays > 0 ? (cardioSum / zoneDays) : null;
+  const avgPeak = zoneDays > 0 ? (peakSum / zoneDays) : null;
 
-  const daySlots = [];
-  for (let d = 0; d < 7; d++) {
-    const dtObj = addDays(wMonDate, d);
-    const dtStr = formatYMD(dtObj);
-    const row = rawRows.find(r => r.date === dtStr) || null;
-    const isFuture = dtStr > todayYmd;
-    const sv = row ? sleepVal(row) : null;
-    const stp = row ? uhEffSteps(row, isCurrent) : null;
-    const az = row ? uhEffAzm(row, isCurrent) : null;
-    daySlots.push({
-      dow: DAY_NAMES[d],
-      date: dtStr,
-      isToday: dtStr === todayYmd,
-      isFuture,
-      isPartial: Boolean(row && row.dayComplete !== 'Y'),
-      sleepHrs: sv,
-      sleepStatus: sv !== null ? uhStatusSleep(sv, T) : uhStatusObj('neutral', 'no data'),
-      steps: stp,
-      azm: az
-    });
-  }
+  const periodStepsGoal = T.stepsDaily * daysInPeriod;
+  const periodSleepGoal = T.sleepGoal * daysInPeriod;
+  const periodAzmGoal = Math.round(wkAzmTgt * (daysInPeriod / 7));
+  const periodExGoal = Math.round(T.exMinWeekly * (daysInPeriod / 7));
 
   return {
-    mon: wMon,
-    end: wEnd,
-    label: formatPrettyDate(wMonDate, false),
-    rangeLabel: `${formatPrettyDate(wMonDate, false)} – ${formatPrettyDate(wEndDate, false)}`,
+    ...meta,
     hasData: rawRows.length > 0,
     isCurrent,
-    isFull,
-    isLight: isCurrent || !isFull,
     completeCount: completeRows.length,
     daysWithAct,
     sleepCount: sleepList.length,
@@ -6676,15 +6736,20 @@ function uhBuildWeekStat(wMonDate, weekBuckets, exByDate, curWeekMon, todayYmd, 
     avgBedtime: uhMean(bedList),
     avgWake: uhMean(wakeList),
     bedVarMin: bedStdHr !== null ? bedStdHr * 60 : null,
+    avgAwakenings: uhMean(awakList),
+    avgAwakeMin: uhMean(awakeMinList),
     nightsOnTarget,
     avgSteps: uhMean(stepList),
     totalSteps: stepList.length ? uhSum(stepList) : null,
     daysOnStepTarget,
     azmSum: azmList.length ? uhSum(azmList) : null,
-    modMin,
-    vigMin,
+    avgAzm: uhMean(azmList),
+    modMin, vigMin,
+    fatBurnSum, cardioSum, peakSum,
+    avgFatBurn, avgCardio, avgPeak,
     avgSedentary: uhMean(sedList),
-    exMinutesSum: exHasAny ? exMinTotal : (actRows.length ? 0 : null),
+    exMinutesSum: exSumVal,
+    avgExMin,
     exWalk, exStrength, exCardio,
     avgHrv: uhMean(hrvList),
     avgRhr: uhMean(rhrList),
@@ -6692,17 +6757,77 @@ function uhBuildWeekStat(wMonDate, weekBuckets, exByDate, curWeekMon, todayYmd, 
     avgHrvBase: uhMean(rawRows.map(r => r.hrvBase).filter(v => v !== null)),
     avgRhrBase: uhMean(rawRows.map(r => r.rhrBase).filter(v => v !== null)),
     elapsedFactor,
-    elapsedStepTarget,
-    elapsedAzmTarget,
-    elapsedExTarget,
-    daySlots
+    elapsedStepTarget: T.stepsDaily * (isCurrent ? Math.max(1, daysWithAct) : daysInPeriod),
+    elapsedAzmTarget: isCurrent ? (periodAzmGoal * (Math.max(1, daysWithAct) / daysInPeriod)) : periodAzmGoal,
+    elapsedExTarget: isCurrent ? (periodExGoal * (Math.max(1, daysWithAct) / daysInPeriod)) : periodExGoal,
+    periodStepsGoal,
+    periodSleepGoal,
+    periodAzmGoal,
+    periodExGoal,
+    remDaysAct: isCurrent ? Math.max(1, daysInPeriod - daysWithAct) : 0,
+    remNightsSlp: isCurrent ? Math.max(1, daysInPeriod - sleepList.length) : 0
   };
+}
+
+function uhBuildWeekStat(wMonDate, weekBuckets, exByDate, curWeekMon, todayYmd, T, sleepVal, effAzmWeekly) {
+  const wEndDate = addDays(wMonDate, 6);
+  const wMon = formatYMD(wMonDate);
+  const wEnd = formatYMD(wEndDate);
+  const isCurrent = wMon === curWeekMon;
+  const rawRows = (weekBuckets[wMon] || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+  const completeRows = rawRows.filter(r => r.dayComplete === 'Y');
+  const isFull = !isCurrent && completeRows.length >= 4;
+
+  const daySlots = [];
+  for (let d = 0; d < 7; d++) {
+    const dtObj = addDays(wMonDate, d);
+    const dtStr = formatYMD(dtObj);
+    const row = rawRows.find(r => r.date === dtStr) || null;
+    const isFuture = dtStr > todayYmd;
+    const sv = row ? sleepVal(row) : null;
+    const stp = row ? uhEffSteps(row, isCurrent) : null;
+    const az = row ? uhEffAzm(row, isCurrent) : null;
+    const exD = exByDate[dtStr];
+    const exM = row ? (row.dayComplete === 'Y' && row.exMinutes !== null ? row.exMinutes : (isCurrent && exD ? exD.total : null)) : null;
+    daySlots.push({
+      dow: DAY_NAMES[d],
+      date: dtStr,
+      label: DAY_NAMES[d],
+      isToday: dtStr === todayYmd,
+      isFuture,
+      isPartial: Boolean(row && row.dayComplete !== 'Y'),
+      sleepHrs: sv,
+      sleepStatus: sv !== null ? uhStatusSleep(sv, T) : uhStatusObj('neutral', 'no data'),
+      steps: stp,
+      azm: az,
+      exMin: exM,
+      sleepScore: row ? row.sleepScore : null,
+      recoveryScore: row ? row.recoveryScore : null,
+      hrv: row ? row.hrv : null,
+      hrvBase: row ? row.hrvBase : null,
+      rhr: row ? row.rhr : null,
+      rhrBase: row ? row.rhrBase : null
+    });
+  }
+
+  return uhComputeAggregateStats(rawRows, exByDate, isCurrent, T, sleepVal, effAzmWeekly, {
+    key: wMon,
+    mon: wMon,
+    end: wEnd,
+    label: formatPrettyDate(wMonDate, false),
+    rangeLabel: `${formatPrettyDate(wMonDate, false)} – ${formatPrettyDate(wEndDate, false)}`,
+    daysInPeriod: 7,
+    isFull,
+    isLight: isCurrent || !isFull,
+    daySlots,
+    rawRows
+  });
 }
 
 function computeHealthAnalytics() {
   if (!uh.data || !Array.isArray(uh.data.days) || !uh.data.days.length) return null;
   const T = uh.targets;
-  const days = uh.data.days; // sorted ascending
+  const days = uh.data.days;
   const exercises = uh.data.exercises || [];
   const todayYmd = formatYMD(todayMidnight());
   const curWeekMon = uhMondayOf(todayYmd);
@@ -6711,7 +6836,6 @@ function computeHealthAnalytics() {
 
   const sleepVal = d => uh.includeNaps ? d.sleepHours : (d.mainSleepHours !== null ? d.mainSleepHours : d.sleepHours);
 
-  // Exercise lookup by date
   const exByDate = {};
   exercises.forEach(ex => {
     if (!exByDate[ex.date]) exByDate[ex.date] = { Walk: 0, Strength: 0, Cardio: 0, total: 0 };
@@ -6720,7 +6844,6 @@ function computeHealthAnalytics() {
     exByDate[ex.date].total += ex.duration;
   });
 
-  // Group all days into strict Monday-to-Sunday calendar weeks
   const weekBuckets = {};
   const yearSet = new Set([2025, 2026, todayMidnight().getFullYear()]);
   days.forEach(d => {
@@ -6732,10 +6855,7 @@ function computeHealthAnalytics() {
   });
   const availableYears = Array.from(yearSet).sort((a, b) => b - a);
 
-  // Adaptive 28-Day AZM Target:
-  // Uses the 28 complete days strictly before the current Mon–Sun week (locks cleanly for the week!),
-  // applies a gentle growth push (+azmGrowthPct%, default +8%), rounds to nearest 5 AZM,
-  // and scales down smoothly if recent performance was poor (down to azmFloor).
+  // Adaptive 28-Day AZM Target
   const win28Start = formatYMD(addDays(curMonDate, -28));
   let base28Days = days.filter(d => d.dayComplete === 'Y' && d.azm !== null && d.date >= win28Start && d.date < curWeekMon);
   if (base28Days.length < 7) {
@@ -6750,11 +6870,10 @@ function computeHealthAnalytics() {
   const effectiveAzmWeekly = azmAdaptiveUsed
     ? Math.max(azmFloor, Math.min(450, Math.round((azmBaseline28 * (1 + azmGrowthPct / 100)) / 5) * 5))
     : T.azmWeekly;
-  const azmTargetNote = azmAdaptiveUsed
-    ? `28d avg ${Math.round(azmBaseline28)} +${azmGrowthPct}%`
-    : `Fixed goal`;
+  const dailyAzmTargetExact = effectiveAzmWeekly / 7;
+  const dailyExTargetExact = T.exMinWeekly / 7;
+  const azmTargetNote = azmAdaptiveUsed ? `28d avg ${Math.round(azmBaseline28)} +${azmGrowthPct}%` : `Fixed goal`;
 
-  // Cache week builds by Monday YMD so we don't recompute
   const weekCache = {};
   const getWeekObj = (wMonDate) => {
     const key = formatYMD(wMonDate);
@@ -6762,54 +6881,56 @@ function computeHealthAnalytics() {
     return weekCache[key];
   };
 
-  // Always build recent 26 weeks ending at current week for Recent 4 Weeks + Sustained Trend Detection
+  const firstMonDate = parseLocalDate(uhMondayOf(earliestDate));
+  const totalSpanWks = Math.max(12, Math.round((curMonDate - firstMonDate) / (7 * 86400000)) + 1);
+  const allWeeksNewest = [];
+  for (let i = 0; i < totalSpanWks; i++) {
+    allWeeksNewest.push(getWeekObj(addDays(curMonDate, -i * 7)));
+  }
+
   const recent26 = [];
   for (let i = 25; i >= 0; i--) recent26.push(getWeekObj(addDays(curMonDate, -i * 7)));
 
-  // Build dynamic `trendWeeks` based on user's selected Trend Range (12w, 26w, 52w, all, or year:YYYY)
   const rng = uh.trendRange || '26w';
   let trendWeeks = [];
-  let trendRangeLabel = 'Last 26 weeks';
+  let trendRangeLabel = 'Last 26 Weeks';
   let trendAxisNote = `Mon–Sun · history starts ${formatPrettyDate(parseLocalDate(earliestDate), false)}`;
 
-  if (rng === '12w' || rng === '26w' || rng === '52w') {
+  if (/^\d+w$/.test(rng)) {
     const count = Number(rng.replace('w', ''));
-    trendRangeLabel = `Last ${count} weeks`;
+    trendRangeLabel = count === 104 ? 'Last 2 Years (104w)' : `Last ${count} Weeks`;
     for (let i = count - 1; i >= 0; i--) trendWeeks.push(getWeekObj(addDays(curMonDate, -i * 7)));
   } else if (rng === 'all') {
-    const firstMonDate = parseLocalDate(uhMondayOf(earliestDate));
-    const spanWks = Math.max(12, Math.round((curMonDate - firstMonDate) / (7 * 86400000)) + 1);
-    for (let i = spanWks - 1; i >= 0; i--) trendWeeks.push(getWeekObj(addDays(curMonDate, -i * 7)));
-    trendRangeLabel = `All history (${trendWeeks.length} wks)`;
+    for (let i = totalSpanWks - 1; i >= 0; i--) trendWeeks.push(getWeekObj(addDays(curMonDate, -i * 7)));
+    trendRangeLabel = `All History (${trendWeeks.length} wks)`;
   } else if (rng.startsWith('year:')) {
     const yr = Number(rng.slice(5)) || todayMidnight().getFullYear();
-    // Monday of the week containing Jan 4 of yr through the last Monday in Dec of yr
     let cursor = parseLocalDate(uhMondayOf(`${yr}-01-04`));
     const dec31 = parseLocalDate(`${yr}-12-31`);
     while (cursor <= dec31) {
       trendWeeks.push(getWeekObj(cursor));
       cursor = addDays(cursor, 7);
     }
-    trendRangeLabel = `Calendar Year ${yr}`;
+    trendRangeLabel = `Year ${yr}`;
     trendAxisNote = `Mon–Sun weeks · Calendar ${yr} (${trendWeeks.length} wks)`;
   } else {
     trendWeeks = recent26.slice();
   }
 
-  // Last 4 Monday–Sunday weeks (index 0 = This Wk, 1 = Last Wk, 2 = 2 Wks Ago, 3 = 3 Wks Ago)
-  const recent4Weeks = [recent26[25], recent26[24], recent26[23], recent26[22]];
-  const selWeek = recent4Weeks[uh.selectedWeekOffset] || recent26[25];
-  const prevToSelWeek = recent26[25 - uh.selectedWeekOffset - 1] || null;
+  const recent4Weeks = allWeeksNewest.slice(0, 4);
+  const safeWkOff = Math.max(0, Math.min(allWeeksNewest.length - 1, uh.selectedWeekOffset || 0));
+  const selWeek = allWeeksNewest[safeWkOff] || allWeeksNewest[0];
+  const prevToSelWeek = allWeeksNewest[safeWkOff + 1] || null;
 
-  // Sustained Trend Detection (full Mon-Sun weeks only ending at last full week)
   const fullWeeks = recent26.filter(w => w.isFull);
   const trendDefs = [
     { key: 'avgSleep',     name: 'Sleep',         tab: 'sleep',    minDelta: 0.3,   goodDir: 1,  fmt: v => `${v.toFixed(1)} h` },
     { key: 'avgBedtime',   name: 'Bedtime',       tab: 'sleep',    minDelta: 20/60, goodDir: -1, fmt: v => uhFmtClock(v) },
     { key: 'bedVarMin',    name: 'Bedtime var.',  tab: 'sleep',    minDelta: 20,    goodDir: -1, fmt: v => `±${Math.round(v)} m` },
+    { key: 'avgAwakeMin',  name: 'Awake time',    tab: 'sleep',    minDelta: 10,    goodDir: -1, fmt: v => `${Math.round(v)} m` },
     { key: 'avgSteps',     name: 'Steps',         tab: 'movement', minDelta: 500,   goodDir: 1,  fmt: v => uhFmtInt(v) },
-    { key: 'azmSum',       name: 'AZM',           tab: 'movement', minDelta: 40,    goodDir: 1,  fmt: v => `${Math.round(v)}` },
-    { key: 'exMinutesSum', name: 'Exercise',      tab: 'movement', minDelta: 40,    goodDir: 1,  fmt: v => `${Math.round(v)} m` },
+    { key: 'avgAzm',       name: 'Daily AZM',     tab: 'movement', minDelta: 5,     goodDir: 1,  fmt: v => `${v.toFixed(1)}/d` },
+    { key: 'avgExMin',     name: 'Exercise',      tab: 'movement', minDelta: 6,     goodDir: 1,  fmt: v => `${Math.round(v)} m/d` },
     { key: 'avgSedentary', name: 'Sedentary',     tab: 'movement', minDelta: 0.5,   goodDir: -1, fmt: v => `${v.toFixed(1)} h` },
     { key: 'avgHrv',       name: 'HRV',           tab: 'recovery', minDelta: 5,     goodDir: 1,  fmt: v => `${v.toFixed(1)} ms` },
     { key: 'avgRhr',       name: 'Resting HR',    tab: 'recovery', minDelta: 2,     goodDir: -1, fmt: v => `${v.toFixed(1)} bpm` }
@@ -6868,11 +6989,8 @@ function computeHealthAnalytics() {
   const daysSinceNewest = Math.round((todayMidnight() - parseLocalDate(newestRow.date)) / 86400000);
   const isStale = daysSinceNewest > 1;
 
-  // Remaining days in This Week:
-  // If Fri already has steps counted (elapsedFactor = 5), 7 - 5 = 2 days remaining (Sat, Sun) -> matches user's 25,000 / 2 = 12,500/day!
   const remainingDaysAfterAct = Math.max(1, 7 - recent4Weeks[0].daysWithAct);
   const remainingNightsAfterSleep = Math.max(1, 7 - recent4Weeks[0].sleepCount);
-
   let remainingDaysThisWk = 0;
   for (let d = 0; d < 7; d++) {
     if (formatYMD(addDays(curMonDate, d)) >= todayYmd) remainingDaysThisWk++;
@@ -6885,7 +7003,7 @@ function computeHealthAnalytics() {
   const usualWake = uhMean(sameDayWakes);
   const asleepBy = usualWake !== null ? ((usualWake - T.sleepGoal + 24) % 24) : null;
 
-  // Build Calendar Month stats (Aug, Sep, Oct, Nov, Dec, ...) WITHOUT disturbing weekly logic!
+  // Build Calendar Months list (newest first)
   const monthBuckets = {};
   const curMonthKey = todayYmd.slice(0, 7);
   monthBuckets[curMonthKey] = [];
@@ -6894,7 +7012,7 @@ function computeHealthAnalytics() {
     if (!monthBuckets[mk]) monthBuckets[mk] = [];
     monthBuckets[mk].push(d);
   });
-  const sortedMonthKeys = Object.keys(monthBuckets).sort((a, b) => b.localeCompare(a)); // newest first
+  const sortedMonthKeys = Object.keys(monthBuckets).sort((a, b) => b.localeCompare(a));
 
   const buildMonthStat = (mk) => {
     const [yr, mo] = mk.split('-').map(Number);
@@ -6904,84 +7022,16 @@ function computeHealthAnalytics() {
     const shortLbl = mDate.toLocaleDateString(undefined, { month: 'short' });
     const fullLbl = mDate.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
     const rawRows = (monthBuckets[mk] || []).slice().sort((a, b) => a.date.localeCompare(b.date));
-    const completeRows = rawRows.filter(r => r.dayComplete === 'Y');
-    const actRows = isCurrent
-      ? rawRows.filter(r => uhEffSteps(r, true) !== null || uhEffAzm(r, true) !== null || r.dayComplete === 'Y')
-      : completeRows;
-
-    const sleepRows = rawRows.filter(r => sleepVal(r) !== null);
-    const sleepList = sleepRows.map(r => sleepVal(r));
-    const bedList = rawRows.map(r => r.bedtime).filter(v => v !== null);
-    const wakeList = rawRows.map(r => r.wakeTime).filter(v => v !== null);
-    const hrvList = rawRows.map(r => r.hrv).filter(v => v !== null);
-    const rhrList = rawRows.map(r => r.rhr).filter(v => v !== null);
-    const recList = rawRows.map(r => r.recoveryScore).filter(v => v !== null);
-    const slScoreList = rawRows.map(r => r.sleepScore).filter(v => v !== null);
-
-    const stepList = actRows.map(r => uhEffSteps(r, isCurrent)).filter(v => v !== null);
-    const azmList = actRows.map(r => uhEffAzm(r, isCurrent)).filter(v => v !== null);
-    const sedList = actRows.map(r => uhEffSed(r, isCurrent)).filter(v => v !== null);
-
-    let exWalk = 0, exStrength = 0, exCardio = 0, exMinTotal = 0, exHasAny = false;
-    actRows.forEach(r => {
-      const exD = exByDate[r.date];
-      if (exD) { exWalk += exD.Walk; exStrength += exD.Strength; exCardio += exD.Cardio; }
-      if (r.dayComplete === 'Y' && r.exMinutes !== null) { exMinTotal += r.exMinutes; exHasAny = true; }
-      else if (isCurrent && exD && exD.total > 0) { exMinTotal += exD.total; exHasAny = true; }
-    });
-    if (!exHasAny && (exWalk + exStrength + exCardio > 0)) { exMinTotal = exWalk + exStrength + exCardio; exHasAny = true; }
-
-    const daysWithAct = Math.max(stepList.length, azmList.length, completeRows.length);
-    const elapsedFactor = isCurrent ? Math.max(1, daysWithAct) : daysInMonth;
-    const bedStdHr = uhStdDev(bedList);
-
-    // Exact calendar-month scaled targets (e.g. 10,000 * 31 = 310,000 for December!)
-    const periodStepsGoal = T.stepsDaily * daysInMonth;
-    const periodSleepGoal = T.sleepGoal * daysInMonth;
-    const periodAzmGoal = Math.round(effectiveAzmWeekly * (daysInMonth / 7));
-    const periodExGoal = Math.round(T.exMinWeekly * (daysInMonth / 7));
-
-    return {
+    return uhComputeAggregateStats(rawRows, exByDate, isCurrent, T, sleepVal, effectiveAzmWeekly, {
       key: mk,
+      mon: mk,
       label: `${shortLbl} ${yr}`,
       shortLabel: shortLbl,
       rangeLabel: `${fullLbl} (${daysInMonth}d)`,
       daysInPeriod: daysInMonth,
-      isCurrent,
-      completeCount: completeRows.length,
-      daysWithAct,
-      sleepCount: sleepList.length,
-      avgSleep: uhMean(sleepList),
-      totalSleepHrs: sleepList.length ? uhSum(sleepList) : null,
-      avgSleepScore: uhMean(slScoreList),
-      avgBedtime: uhMean(bedList),
-      avgWake: uhMean(wakeList),
-      bedVarMin: bedStdHr !== null ? bedStdHr * 60 : null,
-      nightsOnTarget: sleepRows.filter(r => uhStatusSleep(sleepVal(r), T).level === 'green').length,
-      avgSteps: uhMean(stepList),
-      totalSteps: stepList.length ? uhSum(stepList) : null,
-      daysOnStepTarget: stepList.filter(v => uhStatusRatio(v, T.stepsDaily).level === 'green').length,
-      azmSum: azmList.length ? uhSum(azmList) : null,
-      avgSedentary: uhMean(sedList),
-      exMinutesSum: exHasAny ? exMinTotal : (actRows.length ? 0 : null),
-      exWalk, exStrength, exCardio,
-      avgHrv: uhMean(hrvList),
-      avgRhr: uhMean(rhrList),
-      avgRecovery: uhMean(recList),
-      avgHrvBase: uhMean(rawRows.map(r => r.hrvBase).filter(v => v !== null)),
-      avgRhrBase: uhMean(rawRows.map(r => r.rhrBase).filter(v => v !== null)),
-      elapsedFactor,
-      elapsedStepTarget: T.stepsDaily * elapsedFactor,
-      elapsedAzmTarget: isCurrent ? (periodAzmGoal * (elapsedFactor / daysInMonth)) : periodAzmGoal,
-      elapsedExTarget: isCurrent ? (periodExGoal * (elapsedFactor / daysInMonth)) : periodExGoal,
-      periodStepsGoal,
-      periodSleepGoal,
-      periodAzmGoal,
-      periodExGoal,
-      remDaysAct: isCurrent ? Math.max(1, daysInMonth - daysWithAct) : 0,
-      remNightsSlp: isCurrent ? Math.max(1, daysInMonth - sleepList.length) : 0,
-      daySlots: selWeek.daySlots // keeps compatibility if needed
-    };
+      daySlots: selWeek.daySlots,
+      rawRows
+    });
   };
 
   const monthsList = sortedMonthKeys.map(buildMonthStat);
@@ -6990,27 +7040,159 @@ function computeHealthAnalytics() {
   const selMonthIdx = monthsList.findIndex(m => m.key === selMonth.key);
   const prevToSelMonth = monthsList[selMonthIdx + 1] || null;
 
-  // Unified activePeriod object: seamlessly returns either Weekly (Mon-Sun 7d) or Monthly (Calendar Month 28-31d)!
-  const isMonthly = uh.periodMode === 'month';
-  const activePeriod = isMonthly ? selMonth : {
-    ...selWeek,
-    daysInPeriod: 7,
-    periodStepsGoal: T.stepsDaily * 7,
-    periodSleepGoal: T.sleepGoal * 7,
-    periodAzmGoal: effectiveAzmWeekly,
-    periodExGoal: T.exMinWeekly,
-    remDaysAct: selWeek.isCurrent ? Math.max(1, 7 - selWeek.daysWithAct) : 0,
-    remNightsSlp: selWeek.isCurrent ? Math.max(1, 7 - selWeek.sleepCount) : 0
+  // Build TODAY period object
+  const todayActEx = exByDate[liveLatestRow.date];
+  const todayExMin = (liveLatestRow.dayComplete === 'Y' && liveLatestRow.exMinutes !== null)
+    ? liveLatestRow.exMinutes : (todayActEx ? todayActEx.total : 0);
+  const todayPeriod = {
+    key: liveLatestRow.date,
+    mon: recent4Weeks[0].mon,
+    label: liveLatestRow.date === todayYmd ? 'Today' : formatPrettyDate(parseLocalDate(liveLatestRow.date), false),
+    shortLabel: 'Today',
+    rangeLabel: `${liveLatestRow.date === todayYmd ? 'Today' : 'Latest'} · ${formatPrettyDate(parseLocalDate(liveLatestRow.date), true)}`,
+    daysInPeriod: 1,
+    isCurrent: true,
+    hasData: true,
+    completeCount: liveLatestIsPartial ? 0 : 1,
+    daysWithAct: 1,
+    sleepCount: 1,
+    avgSleep: sleepVal(newestSleepRow),
+    totalSleepHrs: sleepVal(newestSleepRow),
+    avgSleepScore: newestSleepRow.sleepScore,
+    avgBedtime: newestSleepRow.bedtime,
+    avgWake: newestSleepRow.wakeTime,
+    bedVarMin: recent4Weeks[0].bedVarMin,
+    avgAwakenings: newestSleepRow.awakeningCount,
+    avgAwakeMin: newestSleepRow.awakeMin,
+    nightsOnTarget: uhStatusSleep(sleepVal(newestSleepRow), T).level === 'green' ? 1 : 0,
+    avgSteps: liveLatestSteps,
+    totalSteps: liveLatestSteps,
+    daysOnStepTarget: uhStatusRatio(liveLatestSteps, T.stepsDaily).level === 'green' ? 1 : 0,
+    azmSum: liveLatestAzm,
+    avgAzm: liveLatestAzm,
+    fatBurnSum: liveLatestRow.fatBurn || 0,
+    cardioSum: liveLatestRow.cardio || 0,
+    peakSum: liveLatestRow.peak || 0,
+    avgFatBurn: liveLatestRow.fatBurn ?? null,
+    avgCardio: liveLatestRow.cardio ?? null,
+    avgPeak: liveLatestRow.peak ?? null,
+    avgSedentary: liveLatestSed,
+    exMinutesSum: todayExMin,
+    avgExMin: todayExMin,
+    exWalk: todayActEx ? todayActEx.Walk : 0,
+    exStrength: todayActEx ? todayActEx.Strength : 0,
+    exCardio: todayActEx ? todayActEx.Cardio : 0,
+    avgHrv: newestRecRow.hrv,
+    avgRhr: newestRecRow.rhr,
+    avgRecovery: newestRecRow.recoveryScore,
+    avgHrvBase: newestRecRow.hrvBase,
+    avgRhrBase: newestRecRow.rhrBase,
+    elapsedFactor: 1,
+    elapsedStepTarget: T.stepsDaily,
+    elapsedAzmTarget: dailyAzmTargetExact,
+    elapsedExTarget: dailyExTargetExact,
+    periodStepsGoal: T.stepsDaily,
+    periodSleepGoal: T.sleepGoal,
+    periodAzmGoal: Math.round(dailyAzmTargetExact),
+    periodExGoal: Math.round(dailyExTargetExact),
+    remDaysAct: 1,
+    remNightsSlp: 1,
+    daySlots: recent4Weeks[0].daySlots
   };
-  const prevActivePeriod = isMonthly ? prevToSelMonth : prevToSelWeek;
+
+  // Build TREND aggregate period (averages across ALL days inside `trendWeeks` — e.g. Last 52 Weeks, Last 2 Years, Year 2026!)
+  const trendStartYmd = trendWeeks.length ? trendWeeks[0].mon : earliestDate;
+  const trendEndYmd = trendWeeks.length ? trendWeeks[trendWeeks.length - 1].end : todayYmd;
+  const trendDays = days.filter(d => d.date >= trendStartYmd && d.date <= trendEndYmd);
+  const trendIncludesNow = trendEndYmd >= todayYmd;
+  const trendPeriod = uhComputeAggregateStats(trendDays, exByDate, trendIncludesNow, T, sleepVal, effectiveAzmWeekly, {
+    key: 'trend:' + rng,
+    mon: recent4Weeks[0].mon,
+    label: trendRangeLabel,
+    shortLabel: trendRangeLabel,
+    rangeLabel: `${trendRangeLabel} (${trendDays.length} days)`,
+    daysInPeriod: Math.max(1, trendDays.length),
+    daySlots: recent4Weeks[0].daySlots,
+    rawRows: trendDays
+  });
+
+  const mapDayToMiniPt = (r) => {
+    const isCur = r.date >= curWeekMon;
+    const exD = exByDate[r.date];
+    const exM = (r.dayComplete === 'Y' && r.exMinutes !== null) ? r.exMinutes : (isCur && exD ? exD.total : null);
+    return {
+      id: r.date,
+      isSel: r.date === todayYmd || r.date === liveLatestRow.date,
+      isLight: r.dayComplete !== 'Y',
+      avgSteps: uhEffSteps(r, isCur),
+      avgSleep: sleepVal(r),
+      avgAzm: uhEffAzm(r, isCur),
+      avgExMin: exM,
+      avgSleepScore: r.sleepScore,
+      avgRecovery: r.recoveryScore,
+      avgHrv: r.hrv,
+      avgHrvBase: r.hrvBase,
+      avgRhr: r.rhr,
+      avgRhrBase: r.rhrBase
+    };
+  };
+
+  const pMode = ['today', 'month', 'week', 'trend'].includes(uh.periodMode) ? uh.periodMode : 'week';
+  const isTodayMode = pMode === 'today';
+  const isMonthly = pMode === 'month';
+  const isTrendMode = pMode === 'trend';
+
+  let activePeriod = selWeek;
+  let prevActivePeriod = prevToSelWeek;
+  let miniSeries = [];
+  let miniSeriesLabel = '';
+
+  if (isTodayMode) {
+    activePeriod = todayPeriod;
+    prevActivePeriod = null;
+    miniSeries = days.slice(-14).map(mapDayToMiniPt);
+    miniSeriesLabel = 'Last 14 days';
+  } else if (isMonthly) {
+    activePeriod = selMonth;
+    prevActivePeriod = prevToSelMonth;
+    miniSeries = (selMonth.rawRows || []).map(mapDayToMiniPt);
+    miniSeriesLabel = `${selMonth.label} (${miniSeries.length}d)`;
+  } else if (isTrendMode) {
+    activePeriod = trendPeriod;
+    prevActivePeriod = null;
+    miniSeries = trendWeeks.map(w => ({ ...w, id: w.mon, isSel: w.mon === selWeek.mon }));
+    miniSeriesLabel = `${trendRangeLabel} (${trendWeeks.length} wks)`;
+  } else {
+    activePeriod = selWeek;
+    prevActivePeriod = prevToSelWeek;
+    miniSeries = selWeek.daySlots.map(s => ({
+      id: s.date,
+      isSel: s.isToday,
+      isLight: s.isPartial,
+      avgSteps: s.steps,
+      avgSleep: s.sleepHrs,
+      avgAzm: s.azm,
+      avgExMin: s.exMin,
+      avgSleepScore: s.sleepScore,
+      avgRecovery: s.recoveryScore,
+      avgHrv: s.hrv,
+      avgHrvBase: s.hrvBase,
+      avgRhr: s.rhr,
+      avgRhrBase: s.rhrBase
+    }));
+    miniSeriesLabel = `${selWeek.rangeLabel} (Mon–Sun)`;
+  }
 
   return {
     T, days, exercises, exByDate,
-    effectiveAzmWeekly, azmBaseline28, azmAdaptiveUsed, azmTargetNote, azmBaseline28Days: base28Days.length,
+    effectiveAzmWeekly, dailyAzmTargetExact, dailyExTargetExact,
+    azmBaseline28, azmAdaptiveUsed, azmTargetNote, azmBaseline28Days: base28Days.length,
     weeks26: trendWeeks,
     trendWeeks, trendRangeLabel, trendAxisNote, availableYears,
-    fullWeeks, recent4Weeks, selWeek, prevToSelWeek,
-    monthsList, selMonth, prevToSelMonth, isMonthly, activePeriod, prevActivePeriod,
+    fullWeeks, allWeeksNewest, recent4Weeks, selWeek, prevToSelWeek, safeWkOff,
+    monthsList, selMonth, prevToSelMonth, todayPeriod, trendPeriod,
+    pMode, isTodayMode, isMonthly, isTrendMode,
+    activePeriod, prevActivePeriod, miniSeries, miniSeriesLabel,
     trendsByKey, sustainedChanges,
     newestRow, todayRow, newestSleepRow, newestRecRow, lastCompleteRow,
     liveLatestRow, liveLatestSteps, liveLatestAzm, liveLatestSed, liveLatestIsPartial,
@@ -7046,30 +7228,45 @@ function uhChartTooltipBox(chartId) {
   return `<div id="uhtip_${chartId}" class="uh-tap-tip ${txt ? '' : 'hidden'}">${txt ? `<span>${txt}</span><button class="uh-btn uh-btn-sm" style="min-height:24px;padding:0 8px" onclick="clearUhTip('${chartId}')">×</button>` : ''}</div>`;
 }
 
-// 4-Week Mon-Sun Mini Strip inside KPI Cards
+// 6-Period Sliding Comparison Strip inside KPI Cards (Shows 6 Months or 6 Weeks — ALWAYS includes selected period!)
 function uhFourWeekMiniStrip(A, getVal, fmtVal, getStatus) {
-  if (A.isMonthly) {
-    const orderedM = A.monthsList.slice(0, 4).reverse();
+  const useMonths = A.isMonthly || (A.isTrendMode && A.monthsList.length >= 2 && A.trendWeeks.length >= 20);
+  if (useMonths) {
+    const allM = A.monthsList;
+    const selIdx = A.isMonthly ? Math.max(0, allM.findIndex(m => m.key === A.selMonth.key)) : 0;
+    const winSize = Math.min(6, allM.length);
+    let startIdx = Math.max(0, selIdx - Math.floor(winSize / 2));
+    if (startIdx + winSize > allM.length) startIdx = Math.max(0, allM.length - winSize);
+    const orderedM = allM.slice(startIdx, startIdx + winSize).reverse();
     return `<div class="uh-4wk-strip">${orderedM.map(m => {
       const v = getVal(m);
-      const st = v !== null ? getStatus(m, v) : uhStatusObj('neutral', '');
-      const isSel = m.key === A.selMonth.key;
+      const st = v !== null && v !== undefined ? getStatus(m, v) : uhStatusObj('neutral', '');
+      const isSel = A.isMonthly && m.key === A.selMonth.key;
+      const yrSuffix = m.key.slice(0, 4) !== String(todayMidnight().getFullYear()) ? ` '${m.key.slice(2,4)}` : '';
       return `<div class="uh-4wk-pill ${isSel ? 'sel' : ''}" onclick="setUhMonthKey('${m.key}')" title="${esc(m.rangeLabel)}">
-        <span class="uh-4wk-lbl">${esc(m.shortLabel)}</span>
-        <span class="uh-4wk-val uh-c-${st.level}">${v !== null ? fmtVal(v) : '—'}</span>
+        <span class="uh-4wk-lbl">${esc(m.shortLabel + yrSuffix)}</span>
+        <span class="uh-4wk-val uh-c-${st.level}">${v !== null && v !== undefined ? fmtVal(v) : '—'}</span>
       </div>`;
     }).join('')}</div>`;
   }
-  const labels = ['3W ago', '2W ago', 'Last Wk', 'This Wk'];
-  const ordered = [A.recent4Weeks[3], A.recent4Weeks[2], A.recent4Weeks[1], A.recent4Weeks[0]];
-  const offsets = [3, 2, 1, 0];
-  return `<div class="uh-4wk-strip">${ordered.map((w, idx) => {
+
+  const allW = A.allWeeksNewest;
+  const selOff = A.pMode === 'week' ? A.safeWkOff : 0;
+  const winSize = Math.min(6, allW.length);
+  let startIdx = Math.max(0, selOff - Math.floor(winSize / 2));
+  if (startIdx + winSize > allW.length) startIdx = Math.max(0, allW.length - winSize);
+  const sliceWithOff = [];
+  for (let i = startIdx + winSize - 1; i >= startIdx; i--) {
+    sliceWithOff.push({ w: allW[i], off: i });
+  }
+  return `<div class="uh-4wk-strip">${sliceWithOff.map(({ w, off }) => {
     const v = getVal(w);
-    const st = v !== null ? getStatus(w, v) : uhStatusObj('neutral', '');
-    const isSel = uh.selectedWeekOffset === offsets[idx];
-    return `<div class="uh-4wk-pill ${isSel ? 'sel' : ''}" onclick="setUhWeekOffset(${offsets[idx]})" title="${esc(w.rangeLabel)}">
-      <span class="uh-4wk-lbl">${labels[idx]}</span>
-      <span class="uh-4wk-val uh-c-${st.level}">${v !== null ? fmtVal(v) : '—'}</span>
+    const st = v !== null && v !== undefined ? getStatus(w, v) : uhStatusObj('neutral', '');
+    const isSel = A.pMode === 'week' && A.safeWkOff === off;
+    const lbl = off === 0 ? 'This' : (off === 1 ? 'Last' : w.label.replace(/\s+\d{4}$/, ''));
+    return `<div class="uh-4wk-pill ${isSel ? 'sel' : ''}" onclick="setUhWeekOffset(${off})" title="${esc(w.rangeLabel)}">
+      <span class="uh-4wk-lbl">${esc(lbl)}</span>
+      <span class="uh-4wk-val uh-c-${st.level}">${v !== null && v !== undefined ? fmtVal(v) : '—'}</span>
     </div>`;
   }).join('')}</div>`;
 }
@@ -7610,28 +7807,44 @@ function renderHealthTab() {
     ? sl.lastSuccessTime
     : (uh.data && uh.data.lastSynced ? uh.data.lastSynced : 'not synced yet');
   const hasSyncFail = Boolean(sl && sl.hasLatestFailure);
-  const wkBtns = A ? [
-    [0, `This Wk`],
-    [1, `Last Wk`],
-    [2, `2W Ago`],
-    [3, `3W Ago`]
-  ] : [[0, 'This Wk'], [1, 'Last Wk'], [2, '2W Ago'], [3, '3W Ago']];
 
-  const firstTabLabel = uh.periodMode === 'month' ? 'This Month' : 'This Week';
-  const periodPickerHtml = (A && A.isMonthly) ? `
-    <div class="uh-week-seg" title="Select calendar month">
-      ${A.monthsList.slice(0, 4).map((m, i) => `<button class="${m.key === A.selMonth.key ? 'active' : ''}" onclick="setUhMonthKey('${m.key}')">${i === 0 ? esc(m.shortLabel) + ' (Now)' : esc(m.shortLabel)}</button>`).join('')}
-    </div>
-    ${A.monthsList.length > 4 ? `
-      <select class="uh-range-sel" onchange="setUhMonthKey(this.value)" title="Pick any earlier month">
-        ${A.monthsList.map(m => `<option value="${m.key}" ${m.key === A.selMonth.key ? 'selected' : ''}>${esc(m.label)}</option>`).join('')}
-      </select>
-    ` : ''}
-  ` : `
-    <div class="uh-week-seg" title="Select Monday–Sunday calendar week">
-      ${wkBtns.map(([off, lbl]) => `<button class="${uh.selectedWeekOffset === off ? 'active' : ''}" onclick="setUhWeekOffset(${off})">${esc(lbl)}</button>`).join('')}
-    </div>
-  `;
+  const pMode = A ? A.pMode : (uh.periodMode || 'week');
+
+  let activeSlicerPickerHtml = '';
+  if (A) {
+    if (pMode === 'today') {
+      activeSlicerPickerHtml = `<span class="uh-chip neutral" style="min-height:32px;padding:0 11px;font-size:12px">${esc(A.todayPeriod.rangeLabel)}</span>`;
+    } else if (pMode === 'month') {
+      activeSlicerPickerHtml = `
+        <select class="uh-range-sel" onchange="setUhMonthKey(this.value)" title="Select calendar month">
+          ${A.monthsList.map((m, i) => `<option value="${m.key}" ${m.key === A.selMonth.key ? 'selected' : ''}>${i === 0 ? esc(m.label) + ' (Current)' : esc(m.label)}</option>`).join('')}
+        </select>
+      `;
+    } else if (pMode === 'week') {
+      activeSlicerPickerHtml = `
+        <select class="uh-range-sel" onchange="setUhWeekOffset(this.value)" title="Select Monday–Sunday week">
+          ${A.allWeeksNewest.slice(0, 52).map((w, idx) => {
+            const prefix = idx === 0 ? 'This Week' : (idx === 1 ? 'Last Week' : `${idx} Wks Ago`);
+            return `<option value="${idx}" ${idx === A.safeWkOff ? 'selected' : ''}>${prefix} (${esc(w.rangeLabel)})</option>`;
+          }).join('')}
+        </select>
+      `;
+    } else {
+      activeSlicerPickerHtml = `
+        <select class="uh-range-sel" onchange="setUhTrendRange(this.value, true)" title="Select multi-week or multi-year horizon">
+          <option value="4w" ${uh.trendRange === '4w' ? 'selected' : ''}>Last 4 Weeks</option>
+          <option value="12w" ${uh.trendRange === '12w' ? 'selected' : ''}>Last 12 Weeks</option>
+          <option value="26w" ${uh.trendRange === '26w' ? 'selected' : ''}>Last 26 Weeks</option>
+          <option value="52w" ${uh.trendRange === '52w' ? 'selected' : ''}>Last 52 Weeks</option>
+          <option value="104w" ${uh.trendRange === '104w' ? 'selected' : ''}>Last 2 Years (104w)</option>
+          <option value="all" ${uh.trendRange === 'all' ? 'selected' : ''}>All History</option>
+          ${A.availableYears.map(yr => `<option value="year:${yr}" ${uh.trendRange === 'year:' + yr ? 'selected' : ''}>Year ${yr}</option>`).join('')}
+        </select>
+      `;
+    }
+  }
+
+
 
   const headerHtml = `
     <div class="uh-header uh-header-stacked">
@@ -7641,12 +7854,12 @@ function renderHealthTab() {
             <span>Umair Health</span>
             ${A && A.isStale ? '<span class="uh-chip amber">Data stale</span>' : ''}
           </div>
-          <div class="uh-sync-meta">Fitbit Air · ${uh.periodMode === 'month' ? (A ? esc(A.selMonth.rangeLabel) : 'Monthly') : (A ? esc(A.selWeek.rangeLabel) : 'Mon–Sun Weeks')}</div>
+          <div class="uh-sync-meta">Fitbit Air · ${A ? esc(A.activePeriod.rangeLabel) : 'Loading…'}</div>
         </div>
 
         <div class="uh-tabs" role="tablist">
           ${[
-            ['today', firstTabLabel],
+            ['today', 'Summary'],
             ['sleep', 'Sleep'],
             ['movement', 'Movement'],
             ['recovery', 'Recovery'],
@@ -7665,21 +7878,13 @@ function renderHealthTab() {
 
       <div class="uh-hdr-controls">
         <div class="uh-hdr-left-ctrl">
-          <div class="uh-mode-seg" title="Switch between Weekly (Mon–Sun) and Monthly (Calendar Month) view">
-            <button class="${uh.periodMode === 'week' ? 'active' : ''}" onclick="setUhPeriodMode('week')">Weekly</button>
-            <button class="${uh.periodMode === 'month' ? 'active' : ''}" onclick="setUhPeriodMode('month')">Monthly</button>
+          <div class="uh-mode-seg" title="Switch perspective: Today, Weekly, Monthly, or Trends">
+            <button class="${pMode === 'today' ? 'active' : ''}" onclick="setUhPeriodMode('today')">Today</button>
+            <button class="${pMode === 'week' ? 'active' : ''}" onclick="setUhPeriodMode('week')">Weekly</button>
+            <button class="${pMode === 'month' ? 'active' : ''}" onclick="setUhPeriodMode('month')">Monthly</button>
+            <button class="${pMode === 'trend' ? 'active' : ''}" onclick="setUhPeriodMode('trend')">Trends</button>
           </div>
-          ${periodPickerHtml}
-        </div>
-        <div style="display:flex;align-items:center;gap:6px">
-          <span class="small muted" style="font-weight:700">Trend:</span>
-          <select class="uh-range-sel" onchange="setUhTrendRange(this.value)" title="Chart time range or calendar year">
-            <option value="12w" ${uh.trendRange === '12w' ? 'selected' : ''}>Last 12 Weeks</option>
-            <option value="26w" ${uh.trendRange === '26w' ? 'selected' : ''}>Last 26 Weeks</option>
-            <option value="52w" ${uh.trendRange === '52w' ? 'selected' : ''}>Last 52 Weeks</option>
-            <option value="all" ${uh.trendRange === 'all' ? 'selected' : ''}>All History</option>
-            ${(A ? A.availableYears : [2026, 2025]).map(yr => `<option value="year:${yr}" ${uh.trendRange === 'year:' + yr ? 'selected' : ''}>Year ${yr}</option>`).join('')}
-          </select>
+          ${activeSlicerPickerHtml}
         </div>
       </div>
     </div>
@@ -7691,7 +7896,7 @@ function renderHealthTab() {
         ${headerHtml}
         <div class="uh-card" style="text-align:center;padding:30px 20px">
           <div style="font-size:18px;font-weight:800;margin-bottom:6px">${uh.status === 'loading' ? 'Loading Google Health…' : 'Connect Google Health Spreadsheet'}</div>
-          <p class="muted" style="max-width:540px;margin:0 auto 12px">${uh.error ? esc(uh.error) : 'Update Code.gs to v14, redeploy New version, then tap Refresh.'}</p>
+          <p class="muted" style="max-width:540px;margin:0 auto 12px">${uh.error ? esc(uh.error) : 'Update Code.gs to v32, redeploy New version, then tap Refresh.'}</p>
           <button class="uh-btn" onclick="fetchGoogleHealth(true)">↻ Load Live Data</button>
         </div>
       </div>
@@ -7722,15 +7927,16 @@ function uhFmtPacePctChip(actualVal, goalVal, elapsedDays, totalDays, isCurrent)
 }
 
 /**
- * Compact Mini Weekly Trend Chart (Bar or Area Line) embedded directly beneath each of the 8 Health Tachometers.
- * Follows the active Trend Range filter (12w, 26w, 52w, All, Year 2026, Year 2025)!
+ * Dynamic Mini Bar/Line Chart embedded beneath each of the 8 Health Summary Tachometers.
+ * Reacts seamlessly to active slicer: Today (14d daily), Weekly (Mon–Sun 7d), Monthly (1..31d), or Trend (N weekly bars)!
  */
 function uhMiniTachoTrendSVG(opts) {
-  const { weeks, selMon, type = 'bar', getVal, getColor, targetVal, rangeLabel, avgUnit = '' } = opts;
-  const W = 210, H = 40, padT = 5, padB = 4, padL = 2, padR = 2;
+  const { items, type = 'bar', getVal, getColor, targetVal, rangeLabel, avgUnit = '' } = opts;
+  const W = 210, H = 38, padT = 5, padB = 3, padL = 2, padR = 2;
   const plotW = W - padL - padR, plotH = H - padT - padB;
-  const n = Math.max(1, weeks.length);
-  const validVals = weeks.map(getVal).filter(v => v !== null && v !== undefined && !isNaN(v));
+  const arr = Array.isArray(items) ? items : [];
+  const n = Math.max(1, arr.length);
+  const validVals = arr.map(getVal).filter(v => v !== null && v !== undefined && !isNaN(v));
   if (!validVals.length) {
     return `<div class="uh-mini-trend-wrap"><div class="uh-mini-trend-lbl"><span>${esc(rangeLabel)}</span><span>—</span></div></div>`;
   }
@@ -7740,28 +7946,29 @@ function uhMiniTachoTrendSVG(opts) {
     : (avgUnit === 'h' ? `${avgOverRange.toFixed(1)}h`
     : (avgUnit === 'ms' ? `${avgOverRange.toFixed(0)}ms`
     : (avgUnit === 'bpm' ? `${avgOverRange.toFixed(0)}bpm`
-    : `${Math.round(avgOverRange)}${avgUnit}`)));
+    : (avgUnit === '/d' ? `${avgOverRange.toFixed(0)}/d`
+    : `${Math.round(avgOverRange)}${avgUnit}`))));
 
   let svgInner = '';
   if (type === 'bar') {
     const maxY = Math.max(targetVal || 0, ...validVals) * 1.08 || 1;
     const yPos = v => padT + plotH - (Math.max(0, v) / maxY) * plotH;
     const slotW = plotW / n;
-    const barW = Math.max(2, Math.min(9, slotW * 0.66));
+    const barW = Math.max(1.6, Math.min(18, slotW * 0.68));
     if (targetVal) {
       const ty = yPos(targetVal);
-      svgInner += `<line x1="${padL}" y1="${ty.toFixed(1)}" x2="${W - padR}" y2="${ty.toFixed(1)}" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="3 2"/>`;
+      svgInner += `<line x1="${padL}" y1="${ty.toFixed(1)}" x2="${W - padR}" y2="${ty.toFixed(1)}" stroke="rgba(255,255,255,0.24)" stroke-width="1" stroke-dasharray="3 2"/>`;
     }
-    weeks.forEach((w, i) => {
-      const v = getVal(w);
+    arr.forEach((it, i) => {
+      const v = getVal(it);
       if (v === null || v === undefined || isNaN(v)) return;
       const cx = padL + i * slotW + slotW / 2;
       const y = yPos(v);
       const bh = Math.max(2, padT + plotH - y);
-      const col = getColor ? getColor(w, v) : '#5b8def';
-      const isSel = w.mon === selMon;
-      svgInner += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="1.2" fill="${col}" fill-opacity="${isSel ? 1 : (w.isLight ? 0.45 : 0.82)}"/>`;
-      if (isSel) {
+      const col = getColor ? getColor(it, v) : '#5b8def';
+      const isSel = Boolean(it.isSel);
+      svgInner += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="1.2" fill="${col}" fill-opacity="${isSel ? 1 : (it.isLight ? 0.45 : 0.84)}"/>`;
+      if (isSel && n <= 40) {
         svgInner += `<rect x="${(cx - barW / 2 - 0.6).toFixed(1)}" y="${(y - 0.6).toFixed(1)}" width="${(barW + 1.2).toFixed(1)}" height="${(bh + 0.6).toFixed(1)}" rx="1.4" fill="none" stroke="#fff" stroke-width="0.9"/>`;
       }
     });
@@ -7773,37 +7980,41 @@ function uhMiniTachoTrendSVG(opts) {
     const slotW = plotW / n;
     if (targetVal !== null && targetVal !== undefined) {
       const ty = yPos(targetVal);
-      svgInner += `<line x1="${padL}" y1="${ty.toFixed(1)}" x2="${W - padR}" y2="${ty.toFixed(1)}" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="3 2"/>`;
+      svgInner += `<line x1="${padL}" y1="${ty.toFixed(1)}" x2="${W - padR}" y2="${ty.toFixed(1)}" stroke="rgba(255,255,255,0.24)" stroke-width="1" stroke-dasharray="3 2"/>`;
     }
     const pts = [];
     let dots = '';
-    weeks.forEach((w, i) => {
-      const v = getVal(w);
+    arr.forEach((it, i) => {
+      const v = getVal(it);
       if (v === null || v === undefined || isNaN(v)) return;
       const cx = padL + i * slotW + slotW / 2;
       const y = yPos(v);
-      pts.push({ x: cx, y, w, v });
-      if (w.mon === selMon) {
-        const col = getColor ? getColor(w, v) : '#5b8def';
+      pts.push({ x: cx, y, it, v });
+      if (it.isSel) {
+        const col = getColor ? getColor(it, v) : '#5b8def';
         dots += `<circle cx="${cx.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="${col}" stroke="#fff" stroke-width="1"/>`;
       }
     });
     if (pts.length >= 2) {
       const last = pts[pts.length - 1];
-      const lineCol = getColor ? getColor(last.w, last.v) : '#5b8def';
+      const lineCol = getColor ? getColor(last.it, last.v) : '#5b8def';
       const polyStr = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
       const areaStr = `${pts[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} ${polyStr} ${last.x.toFixed(1)},${(padT + plotH).toFixed(1)}`;
       svgInner += `<polygon points="${areaStr}" fill="${lineCol}" fill-opacity="0.14"/>`;
       svgInner += `<polyline fill="none" stroke="${lineCol}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${polyStr}"/>`;
       svgInner += dots || `<circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="2.4" fill="${lineCol}"/>`;
+    } else if (pts.length === 1) {
+      const p0 = pts[0];
+      const col = getColor ? getColor(p0.it, p0.v) : '#5b8def';
+      svgInner += `<circle cx="${p0.x.toFixed(1)}" cy="${p0.y.toFixed(1)}" r="3.2" fill="${col}"/>`;
     }
   }
 
   return `
     <div class="uh-mini-trend-wrap">
       <div class="uh-mini-trend-lbl">
-        <span>${esc(rangeLabel)}</span>
-        <span style="color:#94a3b8">avg ${esc(avgTxt)}</span>
+        <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(rangeLabel)}</span>
+        <span style="color:#94a3b8;flex-shrink:0">avg ${esc(avgTxt)}</span>
       </div>
       <svg class="uh-mini-trend-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${svgInner}</svg>
     </div>
@@ -7811,8 +8022,7 @@ function uhMiniTachoTrendSVG(opts) {
 }
 
 function renderUhToday(A) {
-  const { T, activePeriod: P, selWeek, isMonthly, newestRow, newestSleepRow, newestRecRow, lastCompleteRow, syncState } = A;
-  const pTag = isMonthly ? P.shortLabel : 'Weekly';
+  const { T, activePeriod: P, pMode, isTodayMode, isMonthly, isTrendMode, newestRow, newestSleepRow, newestRecRow, lastCompleteRow, syncState, miniSeries, miniSeriesLabel } = A;
 
   let syncBanner = '';
   if (syncState === 'no_today') {
@@ -7821,47 +8031,46 @@ function renderUhToday(A) {
     syncBanner = `<div class="uh-banner"><span>Last night's sleep has not synced yet — showing ${esc(formatPrettyDate(parseLocalDate(newestSleepRow.date), true))}.</span></div>`;
   }
 
-  const remDaysAct = P.remDaysAct;
-  const remNightsSlp = P.remNightsSlp;
+  const scopePill = isTodayMode ? 'Today' : (isMonthly ? P.shortLabel : (isTrendMode ? 'Trend' : 'Avg/d'));
+  const pctStatus = (pct, gAt, aAt) => {
+    if (pct === null || pct === undefined || isNaN(pct)) return uhStatusObj('neutral', 'no data');
+    if (pct >= gAt) return uhStatusObj('green', 'on target');
+    if (pct >= aAt) return uhStatusObj('amber', 'close');
+    return uhStatusObj('red', 'low');
+  };
 
-  // --- ROW 1: 4 ACHIEVEMENT TACHOMETERS (+20% Default Headroom + Always-Visible Target Tick + Dynamic Stretch!) ---
-  const stepsGoal = P.periodStepsGoal;
-  const stepsVal = P.totalSteps || 0;
-  const stepsOver = stepsVal > stepsGoal;
-  const stepsMax = uhCalcTachoMax(stepsVal, stepsGoal, 1000);
-  const stepsLeft = Math.max(0, stepsGoal - stepsVal);
-  const stepsDailyNeed = remDaysAct > 0 ? Math.ceil(stepsLeft / remDaysAct) : 0;
-  const stepsPaceSt = P.avgSteps !== null ? uhStatusRatio(P.avgSteps, T.stepsDaily) : uhStatusObj('neutral', 'starting');
-  const stepsPaceFrac = P.isCurrent ? Math.min(0.98, P.elapsedStepTarget / stepsMax) : null;
+  // --- ROW 1: 4 DAILY-AVERAGE NEEDLE-FREE AOD-STYLE TACHOMETERS ---
+  const stpDailyGoal = Math.max(1, T.stepsDaily);
+  const stpVal = P.avgSteps !== null ? Math.round(P.avgSteps) : null;
+  const stpPct = stpVal !== null ? Math.round((stpVal / stpDailyGoal) * 100) : null;
+  const stpOver = stpVal !== null && stpVal > stpDailyGoal;
+  const stpMax = uhCalcTachoMax(stpVal || 0, stpDailyGoal, 500);
+  const stpSt = pctStatus(stpPct, 90, 75);
 
-  const sleepGoalTot = P.periodSleepGoal;
-  const sleepValTot = P.totalSleepHrs || 0;
-  const sleepOver = sleepValTot > sleepGoalTot;
-  const sleepMax = uhCalcTachoMax(sleepValTot, sleepGoalTot, 1);
-  const sleepLeft = Math.max(0, sleepGoalTot - sleepValTot);
-  const sleepPerNightNeed = remNightsSlp > 0 ? (sleepLeft / remNightsSlp) : 0;
-  const sleepPaceSt = P.avgSleep !== null ? uhStatusSleep(P.avgSleep, T) : uhStatusObj('neutral', 'starting');
-  const sleepPaceFrac = P.isCurrent && P.sleepCount > 0 ? Math.min(0.98, (P.sleepCount * T.sleepGoal) / sleepMax) : null;
+  const slpGoal = T.sleepGoal;
+  const slpVal = P.avgSleep;
+  const slpPct = slpVal !== null ? Math.round((slpVal / Math.max(1, slpGoal)) * 100) : null;
+  const slpOver = slpVal !== null && slpVal > slpGoal;
+  const slpMax = uhCalcTachoMax(slpVal || 0, slpGoal, 0.5);
+  const slpSt = uhStatusSleep(slpVal, T);
 
-  const azmGoal = P.periodAzmGoal;
-  const azmVal = P.azmSum || 0;
-  const azmOver = azmVal > azmGoal;
-  const azmMax = uhCalcTachoMax(azmVal, azmGoal, 10);
-  const azmLeft = Math.max(0, azmGoal - azmVal);
-  const azmDailyNeed = remDaysAct > 0 ? Math.ceil(azmLeft / remDaysAct) : 0;
-  const azmPaceSt = P.azmSum !== null ? uhStatusRatio(azmVal, P.elapsedAzmTarget) : uhStatusObj('neutral', 'starting');
-  const azmPaceFrac = P.isCurrent ? Math.min(0.98, P.elapsedAzmTarget / azmMax) : null;
+  const azmDailyExact = A.dailyAzmTargetExact;
+  const azmDailyDisp = Math.max(1, Math.round(azmDailyExact));
+  const azmVal = P.avgAzm !== null ? Math.round(P.avgAzm) : null;
+  const azmPct = P.avgAzm !== null ? Math.round((P.avgAzm / Math.max(0.1, azmDailyExact)) * 100) : null;
+  const azmOver = P.avgAzm !== null && P.avgAzm > azmDailyExact;
+  const azmMax = uhCalcTachoMax(P.avgAzm || 0, azmDailyExact, 5);
+  const azmSt = pctStatus(azmPct, 90, 70);
 
-  const exGoal = P.periodExGoal;
-  const exVal = P.exMinutesSum || 0;
-  const exOver = exVal > exGoal;
-  const exMax = uhCalcTachoMax(exVal, exGoal, 10);
-  const exLeft = Math.max(0, exGoal - exVal);
-  const exDailyNeed = remDaysAct > 0 ? Math.ceil(exLeft / remDaysAct) : 0;
-  const exPaceSt = P.exMinutesSum !== null ? uhStatusRatio(exVal, P.elapsedExTarget) : uhStatusObj('neutral', 'starting');
-  const exPaceFrac = P.isCurrent ? Math.min(0.98, P.elapsedExTarget / exMax) : null;
+  const exDailyExact = A.dailyExTargetExact;
+  const exDailyDisp = Math.max(1, Math.round(exDailyExact));
+  const exVal = P.avgExMin !== null ? Math.round(P.avgExMin) : null;
+  const exPct = P.avgExMin !== null ? Math.round((P.avgExMin / Math.max(0.1, exDailyExact)) * 100) : null;
+  const exOver = P.avgExMin !== null && P.avgExMin > exDailyExact;
+  const exMax = uhCalcTachoMax(P.avgExMin || 0, exDailyExact, 5);
+  const exSt = pctStatus(exPct, 90, 70);
 
-  // --- ROW 2: 4 SCORE & PERSONAL BASELINE TACHOMETERS ---
+  // --- ROW 2: 4 SCORE & BASELINE NEEDLE-FREE TACHOMETERS ---
   const slScoreVal = P.avgSleepScore !== null ? P.avgSleepScore : newestSleepRow.sleepScore;
   const slScoreSt = uhStatusScore(slScoreVal, T);
 
@@ -7871,11 +8080,9 @@ function renderUhToday(A) {
   const hrvVal = P.avgHrv !== null ? P.avgHrv : newestRecRow.hrv;
   const hrvBase = P.avgHrvBase || newestRecRow.hrvBase || 80;
   const hrvMin = Math.max(10, Math.round(hrvBase * 0.5));
-  const hrvMax = Math.max(Math.round(hrvBase * 1.35), hrvVal !== null ? Math.ceil((hrvVal * 1.1) / 5) * 5 : 110);
+  const hrvMax = Math.max(Math.round(hrvBase * 1.3), hrvVal !== null ? Math.ceil((hrvVal * 1.1) / 5) * 5 : 110);
   const hrvSt = uhStatusHRV(hrvVal, hrvBase);
   const hrvPctDiff = (hrvVal !== null && hrvBase) ? Math.round(((hrvVal - hrvBase) / hrvBase) * 100) : null;
-  const hrvAmberFrac = (hrvBase * 0.85 - hrvMin) / (hrvMax - hrvMin);
-  const hrvGreenFrac = (hrvBase * 0.95 - hrvMin) / (hrvMax - hrvMin);
 
   const rhrVal = P.avgRhr !== null ? P.avgRhr : newestRecRow.rhr;
   const rhrBase = P.avgRhrBase || newestRecRow.rhrBase || 60;
@@ -7887,213 +8094,250 @@ function renderUhToday(A) {
   const debtVal = newestSleepRow.sleepDebt;
   const debtSt = uhStatusDebt(debtVal, T);
   const yStepsSt = uhStatusRatio(lastCompleteRow.steps, T.stepsDaily);
-  const yAzmSt = uhStatusRatio(lastCompleteRow.azm, A.effectiveAzmWeekly / 7);
+  const yAzmSt = uhStatusRatio(lastCompleteRow.azm, A.dailyAzmTargetExact);
   const ySedSt = uhStatusSedentary(lastCompleteRow.sedentary, T);
-  const yExSt = uhStatusRatio(lastCompleteRow.exMinutes, T.exMinWeekly / 7);
+  const yExSt = uhStatusRatio(lastCompleteRow.exMinutes, A.dailyExTargetExact);
   const illLvl = newestRecRow.illnessLevel || 0;
-  const wkNames = ['This Wk', 'Last Wk', '2W ago', '3W ago'];
-  const avgTag = isMonthly ? `${P.shortLabel} avg` : 'Wk avg';
+
+  // Build 6-row sliding comparison table (Months if Monthly/Long Trend, else Weeks!)
+  const showMonthsTable = isMonthly || (isTrendMode && A.monthsList.length >= 2 && A.trendWeeks.length >= 20);
+  let cmpRowsHtml = '';
+  if (showMonthsTable) {
+    const allM = A.monthsList;
+    const selI = isMonthly ? Math.max(0, allM.findIndex(m => m.key === A.selMonth.key)) : 0;
+    const win = Math.min(6, allM.length);
+    let stI = Math.max(0, selI - Math.floor(win / 2));
+    if (stI + win > allM.length) stI = Math.max(0, allM.length - win);
+    cmpRowsHtml = allM.slice(stI, stI + win).map(m => {
+      const sSt = uhStatusSleep(m.avgSleep, T);
+      const stSt = uhStatusRatio(m.avgSteps, T.stepsDaily);
+      const azSt = uhStatusRatio(m.avgAzm, A.dailyAzmTargetExact);
+      const sdSt = uhStatusSedentary(m.avgSedentary, T);
+      const hrSt = uhStatusHRV(m.avgHrv, m.avgHrvBase);
+      const isS = isMonthly && m.key === A.selMonth.key;
+      return `<tr class="${isS ? 'sel-row' : ''}" onclick="setUhMonthKey('${m.key}')">
+        <td style="color:${isS ? '#93c5fd' : '#cbd5e1'}">${esc(m.label)} <span class="muted" style="font-weight:500;font-size:10px">${m.daysWithAct}d</span></td>
+        <td class="uh-c-${sSt.level}">${m.avgSleep !== null ? uhFmtDurShort(m.avgSleep) : '—'}</td>
+        <td class="uh-c-${stSt.level}">${m.avgSteps !== null ? uhFmtInt(m.avgSteps) : '—'}</td>
+        <td class="uh-c-${azSt.level}">${m.avgAzm !== null ? Math.round(m.avgAzm) + '/d' : '—'}</td>
+        <td class="uh-c-${sdSt.level}">${m.avgSedentary !== null ? uhFmt1(m.avgSedentary) + 'h' : '—'}</td>
+        <td class="uh-c-${hrSt.level}">${m.avgHrv !== null ? Math.round(m.avgHrv) : '—'}</td>
+      </tr>`;
+    }).join('');
+  } else {
+    const allW = A.allWeeksNewest;
+    const selI = pMode === 'week' ? A.safeWkOff : 0;
+    const win = Math.min(6, allW.length);
+    let stI = Math.max(0, selI - Math.floor(win / 2));
+    if (stI + win > allW.length) stI = Math.max(0, allW.length - win);
+    for (let idx = stI; idx < stI + win; idx++) {
+      const w = allW[idx];
+      const sSt = uhStatusSleep(w.avgSleep, T);
+      const stSt = uhStatusRatio(w.avgSteps, T.stepsDaily);
+      const azSt = uhStatusRatio(w.avgAzm, A.dailyAzmTargetExact);
+      const sdSt = uhStatusSedentary(w.avgSedentary, T);
+      const hrSt = uhStatusHRV(w.avgHrv, w.avgHrvBase);
+      const isS = pMode === 'week' && idx === A.safeWkOff;
+      const wTag = idx === 0 ? 'This Wk' : (idx === 1 ? 'Last Wk' : `${idx}W ago`);
+      cmpRowsHtml += `<tr class="${isS ? 'sel-row' : ''}" onclick="setUhWeekOffset(${idx})">
+        <td style="color:${isS ? '#93c5fd' : '#cbd5e1'}">${wTag} <span class="muted" style="font-weight:500;font-size:10.5px">${esc(w.label)}</span></td>
+        <td class="uh-c-${sSt.level}">${w.avgSleep !== null ? uhFmtDurShort(w.avgSleep) : '—'}</td>
+        <td class="uh-c-${stSt.level}">${w.avgSteps !== null ? uhFmtInt(w.avgSteps) : '—'}</td>
+        <td class="uh-c-${azSt.level}">${w.avgAzm !== null ? Math.round(w.avgAzm) + '/d' : '—'}</td>
+        <td class="uh-c-${sdSt.level}">${w.avgSedentary !== null ? uhFmt1(w.avgSedentary) + 'h' : '—'}</td>
+        <td class="uh-c-${hrSt.level}">${w.avgHrv !== null ? Math.round(w.avgHrv) : '—'}</td>
+      </tr>`;
+    }
+  }
 
   return `
     ${syncBanner}
 
-    <!-- 8-TACHOMETER AT-A-GLANCE DASHBOARD WITH PACE TARGETS & MINI WEEKLY TREND CHARTS -->
+    <!-- 8 NEEDLE-FREE AOD-STYLE DAILY-AVERAGE TACHOMETERS WITH PROMINENT GLOW BORDERS & SYNCED CHARTS -->
     <div class="uh-tacho-grid">
-      <div class="uh-tacho-card" onclick="setUhSubTab('movement')">
-        <div class="uh-tacho-head">
-          <div class="uh-tacho-title"><span class="uh-status-dot uh-bg-${stepsPaceSt.level}"></span>${esc(pTag)} Steps</div>
-          <span class="uh-chip ${stepsPaceSt.level}" title="Achieved % / Target pace %">${uhFmtPacePctChip(stepsVal, stepsGoal, P.elapsedFactor, P.daysInPeriod, P.isCurrent)}</span>
+      <div class="uh-tacho-card st-${stpSt.level}" onclick="setUhSubTab('movement')">
+        <div class="aod-bt-head">
+          <span class="aod-bt-title">${AOD_WHITE_ICONS.steps}<span>Steps</span></span>
+          <span class="aod-bt-badge" style="color:${stpSt.hex}">${esc(scopePill)}</span>
         </div>
-        ${uhTachometerSVG({
-          value: stepsVal, min: 0, max: stepsMax,
-          isOverTarget: stepsOver,
-          targetMark: stepsGoal,
-          targetMarkLabel: `Target ${uhFmtCompactK(stepsGoal)}`,
-          paceFrac: stepsPaceFrac,
-          statusHex: stepsPaceSt.hex, mode: 'cumulative',
-          leftLabel: '0', rightLabel: uhFmtCompactK(stepsMax)
-        })}
-        <div class="uh-tacho-val">${uhFmtInt(stepsVal)} <span style="font-size:11.5px;color:#94a3b8;font-weight:600">/ ${uhFmtInt(stepsGoal)}</span></div>
-        <div class="uh-tacho-sub">${P.isCurrent
-          ? (stepsLeft > 0 ? `${uhFmtInt(stepsLeft)} left · <strong>${uhFmtInt(stepsDailyNeed)}/day</strong> (${remDaysAct}d)` : `Goal beat! Avg ${uhFmtInt(P.avgSteps)}/d`)
-          : `Avg ${uhFmtInt(P.avgSteps)}/day · ${P.daysOnStepTarget}/${P.daysWithAct}d on goal`}</div>
+        <div class="aod-bt-svg-wrap">
+          ${aodHeroTachometerSVG({
+            value: stpVal, min: 0, max: stpMax,
+            isOverTarget: stpOver, targetMark: stpDailyGoal, targetIcon: 'steps', mode: 'cumulative',
+            centerPrimary: stpVal !== null ? uhFmtInt(stpVal) : '—',
+            centerSecondary: `/ ${uhFmtInt(stpDailyGoal)}`
+          })}
+        </div>
+        <div class="aod-bt-pill">${stpPct !== null ? `<b style="color:${stpSt.hex}">${stpPct}%</b> Complete` : 'No data'}</div>
         ${uhMiniTachoTrendSVG({
-          weeks: A.trendWeeks, selMon: selWeek.mon, type: 'bar',
-          getVal: w => w.avgSteps,
-          getColor: (w, v) => uhStatusRatio(v, T.stepsDaily).hex,
-          targetVal: T.stepsDaily, rangeLabel: A.trendRangeLabel, avgUnit: 'steps'
+          items: miniSeries, type: 'bar',
+          getVal: x => x.avgSteps,
+          getColor: (x, v) => uhStatusRatio(v, T.stepsDaily).hex,
+          targetVal: T.stepsDaily, rangeLabel: miniSeriesLabel, avgUnit: 'steps'
         })}
       </div>
 
-      <div class="uh-tacho-card" onclick="setUhSubTab('sleep')">
-        <div class="uh-tacho-head">
-          <div class="uh-tacho-title"><span class="uh-status-dot uh-bg-${sleepPaceSt.level}"></span>${esc(pTag)} Sleep</div>
-          <span class="uh-chip ${sleepPaceSt.level}" title="Achieved % / Target pace %">${uhFmtPacePctChip(sleepValTot, sleepGoalTot, Math.max(1, P.sleepCount || P.elapsedFactor), P.daysInPeriod, P.isCurrent)}</span>
+      <div class="uh-tacho-card st-${slpSt.level}" onclick="setUhSubTab('sleep')">
+        <div class="aod-bt-head">
+          <span class="aod-bt-title">${AOD_WHITE_ICONS.sleep}<span>Sleep</span></span>
+          <span class="aod-bt-badge" style="color:${slpSt.hex}">${esc(scopePill)}</span>
         </div>
-        ${uhTachometerSVG({
-          value: sleepValTot, min: 0, max: sleepMax,
-          isOverTarget: sleepOver,
-          targetMark: sleepGoalTot,
-          targetMarkLabel: `Target ${uhFmtCleanDec(sleepGoalTot)}h`,
-          paceFrac: sleepPaceFrac,
-          statusHex: sleepPaceSt.hex, mode: 'cumulative',
-          leftLabel: '0h', rightLabel: `${uhFmtCleanDec(sleepMax)}h`
-        })}
-        <div class="uh-tacho-val">${uhFmt1(sleepValTot)} h <span style="font-size:11.5px;color:#94a3b8;font-weight:600">/ ${sleepGoalTot}h</span></div>
-        <div class="uh-tacho-sub">${P.isCurrent
-          ? (sleepLeft > 0 ? `${uhFmt1(sleepLeft)}h left · <strong>${uhFmt1(sleepPerNightNeed)}h/nt</strong> (${remNightsSlp}n)` : `Goal beat! Avg ${uhFmt1(P.avgSleep)}h/nt`)
-          : `Avg ${uhFmtDur(P.avgSleep)} · ${P.nightsOnTarget}/${P.sleepCount} on goal`}</div>
+        <div class="aod-bt-svg-wrap">
+          ${aodHeroTachometerSVG({
+            value: slpVal, min: 0, max: slpMax,
+            isOverTarget: slpOver, targetMark: slpGoal, targetIcon: 'sleep', mode: 'cumulative',
+            centerPrimary: slpVal !== null ? `${uhFmt1(slpVal)} h` : '—',
+            centerSecondary: `/ ${uhFmtCleanDec(slpGoal)} h`
+          })}
+        </div>
+        <div class="aod-bt-pill">${slpPct !== null ? `<b style="color:${slpSt.hex}">${slpPct}%</b> Complete` : 'No data'}</div>
         ${uhMiniTachoTrendSVG({
-          weeks: A.trendWeeks, selMon: selWeek.mon, type: 'bar',
-          getVal: w => w.avgSleep,
-          getColor: (w, v) => uhStatusSleep(v, T).hex,
-          targetVal: T.sleepGoal, rangeLabel: A.trendRangeLabel, avgUnit: 'h'
+          items: miniSeries, type: 'bar',
+          getVal: x => x.avgSleep,
+          getColor: (x, v) => uhStatusSleep(v, T).hex,
+          targetVal: T.sleepGoal, rangeLabel: miniSeriesLabel, avgUnit: 'h'
         })}
       </div>
 
-      <div class="uh-tacho-card" onclick="setUhSubTab('movement')">
-        <div class="uh-tacho-head">
-          <div class="uh-tacho-title"><span class="uh-status-dot uh-bg-${azmPaceSt.level}"></span>${esc(pTag)} AZM</div>
-          <span class="uh-chip ${azmPaceSt.level}" title="Achieved % / Target pace %">${uhFmtPacePctChip(azmVal, azmGoal, P.elapsedFactor, P.daysInPeriod, P.isCurrent)}</span>
+      <div class="uh-tacho-card st-${azmSt.level}" onclick="setUhSubTab('movement')">
+        <div class="aod-bt-head">
+          <span class="aod-bt-title">${AOD_WHITE_ICONS.azm}<span>AZM</span></span>
+          <span class="aod-bt-badge" style="color:${azmSt.hex}">${esc(scopePill)}</span>
         </div>
-        ${uhTachometerSVG({
-          value: azmVal, min: 0, max: azmMax,
-          isOverTarget: azmOver,
-          targetMark: azmGoal,
-          targetMarkLabel: `Target ${azmGoal}`,
-          paceFrac: azmPaceFrac,
-          statusHex: azmPaceSt.hex, mode: 'cumulative',
-          leftLabel: '0', rightLabel: `${Math.round(azmMax)}`
-        })}
-        <div class="uh-tacho-val">${Math.round(azmVal)} <span style="font-size:11.5px;color:#94a3b8;font-weight:600">/ ${azmGoal}</span></div>
-        <div class="uh-tacho-sub">${P.isCurrent
-          ? (azmLeft > 0 ? `${Math.round(azmLeft)} left · <strong>${azmDailyNeed}/day</strong> (${remDaysAct}d)` : 'AZM target reached!')
-          : `${azmPaceSt.word} · ${P.daysWithAct}d total`}${A.azmAdaptiveUsed ? ` · <span style="color:#93c5fd">${esc(A.azmTargetNote)}</span>` : ''}</div>
+        <div class="aod-bt-svg-wrap">
+          ${aodHeroTachometerSVG({
+            value: P.avgAzm, min: 0, max: azmMax,
+            isOverTarget: azmOver, targetMark: azmDailyExact, targetIcon: 'azm', mode: 'cumulative',
+            centerPrimary: azmVal !== null ? `${azmVal}` : '—',
+            centerSecondary: `/ ${azmDailyDisp}`
+          })}
+        </div>
+        <div class="aod-bt-pill">${azmPct !== null ? `<b style="color:${azmSt.hex}">${azmPct}%</b> Complete` : 'No data'}</div>
         ${uhMiniTachoTrendSVG({
-          weeks: A.trendWeeks, selMon: selWeek.mon, type: 'bar',
-          getVal: w => w.azmSum,
-          getColor: (w, v) => uhStatusRatio(v, w.elapsedAzmTarget).hex,
-          targetVal: A.effectiveAzmWeekly, rangeLabel: A.trendRangeLabel, avgUnit: '/wk'
+          items: miniSeries, type: 'bar',
+          getVal: x => x.avgAzm,
+          getColor: (x, v) => uhStatusRatio(v, azmDailyExact).hex,
+          targetVal: azmDailyExact, rangeLabel: miniSeriesLabel, avgUnit: '/d'
         })}
       </div>
 
-      <div class="uh-tacho-card" onclick="setUhSubTab('movement')">
-        <div class="uh-tacho-head">
-          <div class="uh-tacho-title"><span class="uh-status-dot uh-bg-${exPaceSt.level}"></span>${esc(pTag)} Exercise</div>
-          <span class="uh-chip ${exPaceSt.level}" title="Achieved % / Target pace %">${uhFmtPacePctChip(exVal, exGoal, P.elapsedFactor, P.daysInPeriod, P.isCurrent)}</span>
+      <div class="uh-tacho-card st-${exSt.level}" onclick="setUhSubTab('movement')">
+        <div class="aod-bt-head">
+          <span class="aod-bt-title">${AOD_WHITE_ICONS.exercise}<span>Exercise</span></span>
+          <span class="aod-bt-badge" style="color:${exSt.hex}">${esc(scopePill)}</span>
         </div>
-        ${uhTachometerSVG({
-          value: exVal, min: 0, max: exMax,
-          isOverTarget: exOver,
-          targetMark: exGoal,
-          targetMarkLabel: `Target ${exGoal}m`,
-          paceFrac: exPaceFrac,
-          statusHex: exPaceSt.hex, mode: 'cumulative',
-          leftLabel: '0m', rightLabel: `${Math.round(exMax)}m`
-        })}
-        <div class="uh-tacho-val">${Math.round(exVal)} min <span style="font-size:11.5px;color:#94a3b8;font-weight:600">/ ${exGoal}m</span></div>
-        <div class="uh-tacho-sub">${P.isCurrent
-          ? (exLeft > 0 ? `${Math.round(exLeft)}m left · <strong>${exDailyNeed}m/day</strong> (${remDaysAct}d)` : 'Exercise target reached!')
-          : `${exPaceSt.word} · ${P.exWalk}w / ${P.exStrength}s / ${P.exCardio}c`}</div>
+        <div class="aod-bt-svg-wrap">
+          ${aodHeroTachometerSVG({
+            value: P.avgExMin, min: 0, max: exMax,
+            isOverTarget: exOver, targetMark: exDailyExact, targetIcon: 'exercise', mode: 'cumulative',
+            centerPrimary: exVal !== null ? `${exVal} m` : '—',
+            centerSecondary: `/ ${exDailyDisp} m`
+          })}
+        </div>
+        <div class="aod-bt-pill">${exPct !== null ? `<b style="color:${exSt.hex}">${exPct}%</b> Complete` : 'No data'}</div>
         ${uhMiniTachoTrendSVG({
-          weeks: A.trendWeeks, selMon: selWeek.mon, type: 'bar',
-          getVal: w => w.exMinutesSum,
-          getColor: (w, v) => uhStatusRatio(v, w.elapsedExTarget).hex,
-          targetVal: T.exMinWeekly, rangeLabel: A.trendRangeLabel, avgUnit: 'm'
+          items: miniSeries, type: 'bar',
+          getVal: x => x.avgExMin,
+          getColor: (x, v) => uhStatusRatio(v, exDailyExact).hex,
+          targetVal: exDailyExact, rangeLabel: miniSeriesLabel, avgUnit: 'm'
         })}
       </div>
 
-      <div class="uh-tacho-card" onclick="setUhSubTab('sleep')">
-        <div class="uh-tacho-head">
-          <div class="uh-tacho-title"><span class="uh-status-dot uh-bg-${slScoreSt.level}"></span>Sleep Score</div>
-          <span class="uh-chip ${slScoreSt.level}">${slScoreVal !== null ? Math.round(slScoreVal) : '—'} / ${T.scoreGreen}</span>
+      <div class="uh-tacho-card st-${slScoreSt.level}" onclick="setUhSubTab('sleep')">
+        <div class="aod-bt-head">
+          <span class="aod-bt-title">${AOD_WHITE_ICONS.score}<span>Sleep Score</span></span>
+          <span class="aod-bt-badge" style="color:${slScoreSt.hex}">${slScoreSt.word}</span>
         </div>
-        ${uhTachometerSVG({
-          value: slScoreVal, min: 0, max: 100,
-          targetMark: T.scoreGreen, targetMarkLabel: `${T.scoreGreen}`,
-          statusHex: slScoreSt.hex, mode: 'score',
-          amberFrac: T.scoreAmber / 100, greenFrac: T.scoreGreen / 100,
-          leftLabel: '0', rightLabel: '100'
-        })}
-        <div class="uh-tacho-val uh-c-${slScoreSt.level}">${slScoreVal !== null ? Math.round(slScoreVal) : '—'}</div>
-        <div class="uh-tacho-sub">${esc(avgTag)} · Latest: ${newestSleepRow.sleepScore ?? '—'} (bed ${uhFmtClock(newestSleepRow.bedtime)})</div>
+        <div class="aod-bt-svg-wrap">
+          ${aodHeroTachometerSVG({
+            value: slScoreVal, min: 0, max: 100,
+            isOverTarget: slScoreVal !== null && slScoreVal > T.scoreGreen,
+            targetMark: T.scoreGreen, targetIcon: 'score', mode: 'cumulative',
+            centerPrimary: slScoreVal !== null ? `${Math.round(slScoreVal)}` : '—',
+            centerSecondary: `/ ${T.scoreGreen}`
+          })}
+        </div>
+        <div class="aod-bt-pill">${slScoreVal !== null ? `<b style="color:${slScoreSt.hex}">${Math.round(slScoreVal)}%</b> · Bed ${uhFmtClock(P.avgBedtime ?? newestSleepRow.bedtime)}` : 'No data'}</div>
         ${uhMiniTachoTrendSVG({
-          weeks: A.trendWeeks, selMon: selWeek.mon, type: 'line',
-          getVal: w => w.avgSleepScore,
-          getColor: (w, v) => uhStatusScore(v, T).hex,
-          targetVal: T.scoreGreen, rangeLabel: A.trendRangeLabel, avgUnit: ''
+          items: miniSeries, type: 'line',
+          getVal: x => x.avgSleepScore,
+          getColor: (x, v) => uhStatusScore(v, T).hex,
+          targetVal: T.scoreGreen, rangeLabel: miniSeriesLabel, avgUnit: ''
         })}
       </div>
 
-      <div class="uh-tacho-card" onclick="setUhSubTab('recovery')">
-        <div class="uh-tacho-head">
-          <div class="uh-tacho-title"><span class="uh-status-dot uh-bg-${rcScoreSt.level}"></span>Recovery Score</div>
-          <span class="uh-chip ${rcScoreSt.level}">${rcScoreVal !== null ? Math.round(rcScoreVal) : '—'} / ${T.scoreGreen}</span>
+      <div class="uh-tacho-card st-${rcScoreSt.level}" onclick="setUhSubTab('recovery')">
+        <div class="aod-bt-head">
+          <span class="aod-bt-title">${AOD_WHITE_ICONS.score}<span>Recovery</span></span>
+          <span class="aod-bt-badge" style="color:${rcScoreSt.hex}">${rcScoreSt.word}</span>
         </div>
-        ${uhTachometerSVG({
-          value: rcScoreVal, min: 0, max: 100,
-          targetMark: T.scoreGreen, targetMarkLabel: `${T.scoreGreen}`,
-          statusHex: rcScoreSt.hex, mode: 'score',
-          amberFrac: T.scoreAmber / 100, greenFrac: T.scoreGreen / 100,
-          leftLabel: '0', rightLabel: '100'
-        })}
-        <div class="uh-tacho-val uh-c-${rcScoreSt.level}">${rcScoreVal !== null ? Math.round(rcScoreVal) : '—'}</div>
-        <div class="uh-tacho-sub">${esc(avgTag)} · Latest: ${newestRecRow.recoveryScore ?? '—'}${illLvl > 0 ? ` · Illness Lvl ${illLvl}` : ''}</div>
+        <div class="aod-bt-svg-wrap">
+          ${aodHeroTachometerSVG({
+            value: rcScoreVal, min: 0, max: 100,
+            isOverTarget: rcScoreVal !== null && rcScoreVal > T.scoreGreen,
+            targetMark: T.scoreGreen, targetIcon: 'score', mode: 'cumulative',
+            centerPrimary: rcScoreVal !== null ? `${Math.round(rcScoreVal)}` : '—',
+            centerSecondary: `/ ${T.scoreGreen}`
+          })}
+        </div>
+        <div class="aod-bt-pill">${rcScoreVal !== null ? `<b style="color:${rcScoreSt.hex}">${Math.round(rcScoreVal)}%</b>${illLvl > 0 ? ` · Illness Lvl ${illLvl}` : ' · Ready'}` : 'No data'}</div>
         ${uhMiniTachoTrendSVG({
-          weeks: A.trendWeeks, selMon: selWeek.mon, type: 'line',
-          getVal: w => w.avgRecovery,
-          getColor: (w, v) => uhStatusScore(v, T).hex,
-          targetVal: T.scoreGreen, rangeLabel: A.trendRangeLabel, avgUnit: ''
+          items: miniSeries, type: 'line',
+          getVal: x => x.avgRecovery,
+          getColor: (x, v) => uhStatusScore(v, T).hex,
+          targetVal: T.scoreGreen, rangeLabel: miniSeriesLabel, avgUnit: ''
         })}
       </div>
 
-      <div class="uh-tacho-card" onclick="setUhSubTab('recovery')">
-        <div class="uh-tacho-head">
-          <div class="uh-tacho-title"><span class="uh-status-dot uh-bg-${hrvSt.level}"></span>HRV vs Base</div>
-          <span class="uh-chip ${hrvSt.level}">${hrvPctDiff !== null ? (hrvPctDiff >= 0 ? '+' : '') + hrvPctDiff + '%' : hrvSt.word}</span>
+      <div class="uh-tacho-card st-${hrvSt.level}" onclick="setUhSubTab('recovery')">
+        <div class="aod-bt-head">
+          <span class="aod-bt-title">${AOD_WHITE_ICONS.hrv}<span>HRV</span></span>
+          <span class="aod-bt-badge" style="color:${hrvSt.hex}">${hrvPctDiff !== null ? (hrvPctDiff >= 0 ? '+' : '') + hrvPctDiff + '%' : hrvSt.word}</span>
         </div>
-        ${uhTachometerSVG({
-          value: hrvVal, min: hrvMin, max: hrvMax,
-          targetMark: hrvBase, targetMarkLabel: `Base ${Math.round(hrvBase)}`,
-          statusHex: hrvSt.hex, mode: 'hrv',
-          amberFrac: Math.max(0.1, Math.min(0.8, hrvAmberFrac)),
-          greenFrac: Math.max(0.2, Math.min(0.9, hrvGreenFrac)),
-          leftLabel: `${hrvMin}`, rightLabel: `${hrvMax}`
-        })}
-        <div class="uh-tacho-val uh-c-${hrvSt.level}">${hrvVal !== null ? uhFmt1(hrvVal) + ' ms' : '—'}</div>
-        <div class="uh-tacho-sub">${esc(avgTag)} · Latest: ${newestRecRow.hrv !== null ? Math.round(newestRecRow.hrv) + ' ms' : '—'}</div>
+        <div class="aod-bt-svg-wrap">
+          ${aodHeroTachometerSVG({
+            value: hrvVal, min: hrvMin, max: hrvMax,
+            isOverTarget: hrvVal !== null && hrvVal > hrvBase,
+            targetMark: hrvBase, targetIcon: 'hrv', mode: 'cumulative',
+            centerPrimary: hrvVal !== null ? `${Math.round(hrvVal)} ms` : '—',
+            centerSecondary: `Base ${Math.round(hrvBase)}`
+          })}
+        </div>
+        <div class="aod-bt-pill">${hrvPctDiff !== null ? `<b style="color:${hrvSt.hex}">${hrvPctDiff >= 0 ? '+' : ''}${hrvPctDiff}%</b> vs baseline` : 'No data'}</div>
         ${uhMiniTachoTrendSVG({
-          weeks: A.trendWeeks, selMon: selWeek.mon, type: 'line',
-          getVal: w => w.avgHrv,
-          getColor: (w, v) => uhStatusHRV(v, w.avgHrvBase || hrvBase).hex,
-          targetVal: hrvBase, rangeLabel: A.trendRangeLabel, avgUnit: 'ms'
+          items: miniSeries, type: 'line',
+          getVal: x => x.avgHrv,
+          getColor: (x, v) => uhStatusHRV(v, x.avgHrvBase || hrvBase).hex,
+          targetVal: hrvBase, rangeLabel: miniSeriesLabel, avgUnit: 'ms'
         })}
       </div>
 
-      <div class="uh-tacho-card" onclick="setUhSubTab('recovery')">
-        <div class="uh-tacho-head">
-          <div class="uh-tacho-title"><span class="uh-status-dot uh-bg-${rhrSt.level}"></span>Resting HR</div>
-          <span class="uh-chip ${rhrSt.level}">${rhrDiff !== null ? (rhrDiff >= 0 ? '+' : '') + uhFmt1(rhrDiff) : rhrSt.word}</span>
+      <div class="uh-tacho-card st-${rhrSt.level}" onclick="setUhSubTab('recovery')">
+        <div class="aod-bt-head">
+          <span class="aod-bt-title">${AOD_WHITE_ICONS.rhr}<span>Resting HR</span></span>
+          <span class="aod-bt-badge" style="color:${rhrSt.hex}">${rhrDiff !== null ? (rhrDiff >= 0 ? '+' : '') + uhFmt1(rhrDiff) : rhrSt.word}</span>
         </div>
-        ${uhTachometerSVG({
-          value: rhrVal, min: rhrMin, max: rhrMax,
-          targetMark: rhrBase, targetMarkLabel: `Base ${Math.round(rhrBase)}`,
-          statusHex: rhrSt.hex, mode: 'rhr',
-          leftLabel: `${rhrMin}`, rightLabel: `${rhrMax}`
-        })}
-        <div class="uh-tacho-val uh-c-${rhrSt.level}">${rhrVal !== null ? uhFmt1(rhrVal) + ' bpm' : '—'}</div>
-        <div class="uh-tacho-sub">${esc(avgTag)} (lower better) · Latest: ${newestRecRow.rhr !== null ? Math.round(newestRecRow.rhr) : '—'}</div>
+        <div class="aod-bt-svg-wrap">
+          ${aodHeroTachometerSVG({
+            value: rhrVal, min: rhrMin, max: rhrMax,
+            isOverTarget: rhrVal !== null && rhrVal > rhrBase,
+            targetMark: rhrBase, targetIcon: 'rhr', mode: 'rhr',
+            centerPrimary: rhrVal !== null ? `${uhFmt1(rhrVal)}` : '—',
+            centerSecondary: `Base ${Math.round(rhrBase)} bpm`
+          })}
+        </div>
+        <div class="aod-bt-pill">${rhrDiff !== null ? `<b style="color:${rhrSt.hex}">${rhrDiff >= 0 ? '+' : ''}${uhFmt1(rhrDiff)} bpm</b> vs base` : 'No data'}</div>
         ${uhMiniTachoTrendSVG({
-          weeks: A.trendWeeks, selMon: selWeek.mon, type: 'line',
-          getVal: w => w.avgRhr,
-          getColor: (w, v) => uhStatusRHR(v, w.avgRhrBase || rhrBase).hex,
-          targetVal: rhrBase, rangeLabel: A.trendRangeLabel, avgUnit: 'bpm'
+          items: miniSeries, type: 'line',
+          getVal: x => x.avgRhr,
+          getColor: (x, v) => uhStatusRHR(v, x.avgRhrBase || rhrBase).hex,
+          targetVal: rhrBase, rangeLabel: miniSeriesLabel, avgUnit: 'bpm'
         })}
       </div>
     </div>
 
     <!-- SLEEP DEBT + LAST COMPLETE DAY COMPACT STRIP -->
-    <div class="uh-card uh-yest-strip">
+    <div class="uh-card st-${debtSt.level} uh-yest-strip">
       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
         <div>
           <div class="uh-yest-lbl">Sleep Debt${T.sleepGoal !== 8 ? ' (vs 8h)' : ''}</div>
@@ -8109,72 +8353,17 @@ function renderUhToday(A) {
       </div>
     </div>
 
-    <!-- BOTTOM 2-COL: LAST 4 WEEKS OR MONTHLY COMPARISON + WHAT IS CHANGING -->
+    <!-- BOTTOM 2-COL: 6-PERIOD COMPARISON TABLE + WHAT IS CHANGING -->
     <div class="uh-grid-2">
       <div class="uh-card">
         <div class="uh-card-head" style="margin-bottom:4px">
-          <div class="uh-card-title">${isMonthly ? 'Monthly Comparison (Calendar Months)' : 'Last 4 Weeks (Mon–Sun Averages)'}</div>
+          <div class="uh-card-title">${showMonthsTable ? '6-Month Comparison (Daily Averages)' : '6-Week Comparison (Mon–Sun Daily Averages)'}</div>
           <div class="uh-card-win">Tap any row to switch all 8 tachometers</div>
         </div>
-        ${isMonthly ? `
-          <table class="uh-mini-table">
-            <thead><tr><th>Month</th><th>Sleep</th><th>Steps/d</th><th>AZM</th><th>Sit</th><th>HRV</th></tr></thead>
-            <tbody>
-              ${A.monthsList.slice(0, 6).map(m => {
-                const sSt = uhStatusSleep(m.avgSleep, T);
-                const stSt = uhStatusRatio(m.avgSteps, T.stepsDaily);
-                const azSt = uhStatusRatio(m.azmSum, m.elapsedAzmTarget);
-                const sdSt = uhStatusSedentary(m.avgSedentary, T);
-                const hrSt = uhStatusHRV(m.avgHrv, m.avgHrvBase);
-                return `<tr class="${m.key === A.selMonth.key ? 'sel-row' : ''}" onclick="setUhMonthKey('${m.key}')">
-                  <td style="color:${m.key === A.selMonth.key ? '#93c5fd' : '#cbd5e1'}">${esc(m.label)} <span class="muted" style="font-weight:500;font-size:10px">${m.daysWithAct}d</span></td>
-                  <td class="uh-c-${sSt.level}">${m.avgSleep !== null ? uhFmtDurShort(m.avgSleep) : '—'}</td>
-                  <td class="uh-c-${stSt.level}">${m.avgSteps !== null ? uhFmtInt(m.avgSteps) : '—'}</td>
-                  <td class="uh-c-${azSt.level}">${m.azmSum !== null ? Math.round(m.azmSum) : '—'}</td>
-                  <td class="uh-c-${sdSt.level}">${m.avgSedentary !== null ? uhFmt1(m.avgSedentary) + 'h' : '—'}</td>
-                  <td class="uh-c-${hrSt.level}">${m.avgHrv !== null ? Math.round(m.avgHrv) : '—'}</td>
-                </tr>`;
-              }).join('')}
-            </tbody>
-          </table>
-        ` : `
-          <table class="uh-mini-table">
-            <thead><tr><th>Week</th><th>Sleep</th><th>Steps/d</th><th>AZM</th><th>Sit</th><th>HRV</th></tr></thead>
-            <tbody>
-              ${A.recent4Weeks.map((w, idx) => {
-                const sSt = uhStatusSleep(w.avgSleep, T);
-                const stSt = uhStatusRatio(w.avgSteps, T.stepsDaily);
-                const azSt = uhStatusRatio(w.azmSum, w.elapsedAzmTarget);
-                const sdSt = uhStatusSedentary(w.avgSedentary, T);
-                const hrSt = uhStatusHRV(w.avgHrv, w.avgHrvBase);
-                return `<tr class="${uh.selectedWeekOffset === idx ? 'sel-row' : ''}" onclick="setUhWeekOffset(${idx})">
-                  <td style="color:${uh.selectedWeekOffset === idx ? '#93c5fd' : '#cbd5e1'}">${wkNames[idx]} <span class="muted" style="font-weight:500;font-size:10.5px">${esc(w.label)}</span></td>
-                  <td class="uh-c-${sSt.level}">${w.avgSleep !== null ? uhFmtDurShort(w.avgSleep) : '—'}</td>
-                  <td class="uh-c-${stSt.level}">${w.avgSteps !== null ? uhFmtInt(w.avgSteps) : '—'}</td>
-                  <td class="uh-c-${azSt.level}">${w.azmSum !== null ? Math.round(w.azmSum) : '—'}</td>
-                  <td class="uh-c-${sdSt.level}">${w.avgSedentary !== null ? uhFmt1(w.avgSedentary) + 'h' : '—'}</td>
-                  <td class="uh-c-${hrSt.level}">${w.avgHrv !== null ? Math.round(w.avgHrv) : '—'}</td>
-                </tr>`;
-              }).join('')}
-            </tbody>
-          </table>
-          <div style="margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,0.06)">
-            <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-bottom:3px">
-              <span>${esc(selWeek.rangeLabel)} · Sleep by Night</span>
-              <span class="muted">${selWeek.nightsOnTarget} on goal (${T.sleepGoal}h)</span>
-            </div>
-            <div class="uh-dots-7">
-              ${selWeek.daySlots.map(x => `
-                <div class="uh-dot-day">
-                  <span>${x.dow}</span>
-                  ${x.isFuture || x.sleepHrs === null
-                    ? `<div class="uh-dot-circle future">—</div>`
-                    : `<div class="uh-dot-circle uh-bg-${x.sleepStatus.level}" title="${x.date}: ${uhFmtDur(x.sleepHrs)}">${x.sleepHrs.toFixed(1)}</div>`}
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `}
+        <table class="uh-mini-table">
+          <thead><tr><th>${showMonthsTable ? 'Month' : 'Week'}</th><th>Sleep</th><th>Steps/d</th><th>AZM/d</th><th>Sit</th><th>HRV</th></tr></thead>
+          <tbody>${cmpRowsHtml}</tbody>
+        </table>
       </div>
 
       <div class="uh-card">
@@ -8209,6 +8398,8 @@ function renderUhSleep(A) {
   const slSt = uhStatusSleep(selWeek.avgSleep, T);
   const bedSt = uhStatusBedtime(selWeek.avgBedtime, T);
   const varSt = uhStatusBedVar(selWeek.bedVarMin, T);
+  const awkCntSt = uhStatusAwakenings(selWeek.avgAwakenings);
+  const awkMinSt = uhStatusAwakeMin(selWeek.avgAwakeMin);
   const debtVal = newestSleepRow.sleepDebt;
   const debtSt = uhStatusDebt(debtVal, T);
   const debt30 = A.days.slice(-30).map(d => d.sleepDebt);
@@ -8223,8 +8414,9 @@ function renderUhSleep(A) {
         <strong style="color:#93c5fd">Latest Night (${esc(formatPrettyDate(parseLocalDate(newestSleepRow.date), true))}):</strong>
         <span>Sleep <strong class="uh-c-${uhStatusSleep(A.sleepVal(newestSleepRow), T).level}">${uhFmtDur(A.sleepVal(newestSleepRow))}</strong></span>
         <span>Bed <strong>${uhFmtClock(newestSleepRow.bedtime)}</strong> → Wake <strong>${uhFmtClock(newestSleepRow.wakeTime)}</strong></span>
+        <span>Awake <strong>${newestSleepRow.awakeMin !== null && newestSleepRow.awakeMin !== undefined ? Math.round(newestSleepRow.awakeMin) + 'm' : '—'}</strong>${newestSleepRow.awakeningCount !== null && newestSleepRow.awakeningCount !== undefined ? ` (${newestSleepRow.awakeningCount}×)` : ''}</span>
         <span>Score <strong>${newestSleepRow.sleepScore ?? '—'}</strong></span>
-        <span class="muted">Naps: ${naps7}/7 nights</span>
+        <span class="muted">Naps: ${naps7}/7</span>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;cursor:pointer">
@@ -8235,19 +8427,20 @@ function renderUhSleep(A) {
       </div>
     </div>
 
-    <div class="uh-grid-4">
-      <div class="uh-card">
+    <!-- ROW 1: 3 CORE SLEEP KPI CARDS WITH GLOW BORDERS & 6-PERIOD COMPARISON -->
+    <div class="uh-grid-3">
+      <div class="uh-card st-${slSt.level}">
         <div class="uh-card-head" style="margin-bottom:2px">
           <div class="uh-card-title"><span class="uh-status-dot uh-bg-${slSt.level}"></span>Avg Sleep</div>
           ${uhTrendChipHtml(trendsByKey.avgSleep)}
         </div>
         <div class="uh-card-win">${esc(selWeek.rangeLabel)} (${selWeek.sleepCount} nights)</div>
         <div class="uh-kpi-val uh-c-${slSt.level}">${uhFmtDur(selWeek.avgSleep)}</div>
-        <div class="uh-kpi-sub">${slSt.word}${slDelta !== null ? ` · ${slDelta >= 0 ? '+' : ''}${slDelta}m vs prior wk` : ''}</div>
+        <div class="uh-kpi-sub">${slSt.word}${slDelta !== null ? ` · ${slDelta >= 0 ? '+' : ''}${slDelta}m vs prior` : ''}</div>
         ${uhFourWeekMiniStrip(A, w => w.avgSleep, v => uhFmtDurShort(v), (w, v) => uhStatusSleep(v, T))}
       </div>
 
-      <div class="uh-card">
+      <div class="uh-card st-${bedSt.level}">
         <div class="uh-card-head" style="margin-bottom:2px">
           <div class="uh-card-title"><span class="uh-status-dot uh-bg-${bedSt.level}"></span>Bedtime → Wake</div>
           ${uhTrendChipHtml(trendsByKey.avgBedtime)}
@@ -8258,7 +8451,7 @@ function renderUhSleep(A) {
         ${uhFourWeekMiniStrip(A, w => w.avgBedtime, v => uhFmtClock(v), (w, v) => uhStatusBedtime(v, T))}
       </div>
 
-      <div class="uh-card">
+      <div class="uh-card st-${varSt.level}">
         <div class="uh-card-head" style="margin-bottom:2px">
           <div class="uh-card-title"><span class="uh-status-dot uh-bg-${varSt.level}"></span>Bedtime Variability</div>
           ${uhTrendChipHtml(trendsByKey.bedVarMin)}
@@ -8268,8 +8461,32 @@ function renderUhSleep(A) {
         <div class="uh-kpi-sub">${varSt.word} · max ±${T.bedtimeVarMax} min</div>
         ${uhFourWeekMiniStrip(A, w => w.bedVarMin, v => '±' + Math.round(v) + 'm', (w, v) => uhStatusBedVar(v, T))}
       </div>
+    </div>
 
-      <div class="uh-card">
+    <!-- ROW 2: AWAKENING COUNT + AWAKE MINUTES + SLEEP DEBT (WITH GLOW BORDERS & 6-PERIOD COMPARISON) -->
+    <div class="uh-grid-3">
+      <div class="uh-card st-${awkCntSt.level}">
+        <div class="uh-card-head" style="margin-bottom:2px">
+          <div class="uh-card-title"><span class="uh-status-dot uh-bg-${awkCntSt.level}"></span>Avg Awakenings</div>
+        </div>
+        <div class="uh-card-win">${esc(selWeek.rangeLabel)} · times awake / night</div>
+        <div class="uh-kpi-val uh-c-${awkCntSt.level}">${selWeek.avgAwakenings !== null && selWeek.avgAwakenings !== undefined ? selWeek.avgAwakenings.toFixed(1) + '×' : '—'}</div>
+        <div class="uh-kpi-sub">${awkCntSt.word} · target ≤ 2.5×/night</div>
+        ${uhFourWeekMiniStrip(A, w => w.avgAwakenings, v => v.toFixed(1) + '×', (w, v) => uhStatusAwakenings(v))}
+      </div>
+
+      <div class="uh-card st-${awkMinSt.level}">
+        <div class="uh-card-head" style="margin-bottom:2px">
+          <div class="uh-card-title"><span class="uh-status-dot uh-bg-${awkMinSt.level}"></span>Avg Awake Time</div>
+          ${uhTrendChipHtml(trendsByKey.avgAwakeMin)}
+        </div>
+        <div class="uh-card-win">${esc(selWeek.rangeLabel)} · minutes awake / night</div>
+        <div class="uh-kpi-val uh-c-${awkMinSt.level}">${selWeek.avgAwakeMin !== null && selWeek.avgAwakeMin !== undefined ? Math.round(selWeek.avgAwakeMin) + ' min' : '—'}</div>
+        <div class="uh-kpi-sub">${awkMinSt.word} · target ≤ 35 min/night</div>
+        ${uhFourWeekMiniStrip(A, w => w.avgAwakeMin, v => Math.round(v) + 'm', (w, v) => uhStatusAwakeMin(v))}
+      </div>
+
+      <div class="uh-card st-${debtSt.level}">
         <div class="uh-card-head" style="margin-bottom:2px">
           <div class="uh-card-title"><span class="uh-status-dot uh-bg-${debtSt.level}"></span>Sleep Debt${T.sleepGoal !== 8 ? ' (vs 8h)' : ''}</div>
         </div>
@@ -8353,19 +8570,77 @@ function renderUhSleep(A) {
         })}
       </div>
     </div>
+
+    <!-- NEW: AWAKENING COUNT & AWAKE MINUTES WEEKLY TREND CHARTS -->
+    <div class="uh-grid-2">
+      <div class="uh-card">
+        <div class="uh-card-head">
+          <div>
+            <div class="uh-card-title">Avg awakenings / night by week</div>
+            <div class="uh-card-win">${esc(A.trendRangeLabel)} · lower is more restful (target ≤ 2.5×)</div>
+          </div>
+        </div>
+        ${uhWeeklyBarChartSVG({
+          id: 'awak_cnt_26w',
+          weeks: A.trendWeeks,
+          selMon: selWeek.mon,
+          axisNote: A.trendAxisNote,
+          getValue: w => w.avgAwakenings,
+          getColor: (w, v) => uhStatusAwakenings(v).hex,
+          targetVal: 2.5,
+          targetLabel: '2.5×',
+          stepCandidates: [1, 2],
+          floorMax: 5,
+          fmtAxis: v => `${v}×`,
+          fmtTip: (w, v) => `Week of ${w.label}: avg ${v.toFixed(1)} awakenings/night (${uhStatusAwakenings(v).word})`
+        })}
+      </div>
+
+      <div class="uh-card">
+        <div class="uh-card-head">
+          <div>
+            <div class="uh-card-title">Avg awake time (min) / night by week</div>
+            <div class="uh-card-win">${esc(A.trendRangeLabel)} · lower is better (target ≤ 35m)</div>
+          </div>
+        </div>
+        ${uhWeeklyBarChartSVG({
+          id: 'awak_min_26w',
+          weeks: A.trendWeeks,
+          selMon: selWeek.mon,
+          axisNote: A.trendAxisNote,
+          getValue: w => w.avgAwakeMin,
+          getColor: (w, v) => uhStatusAwakeMin(v).hex,
+          targetVal: 35,
+          targetLabel: '35m',
+          stepCandidates: [15, 20, 25],
+          floorMax: 75,
+          fmtAxis: v => `${v}m`,
+          trendObj: trendsByKey.avgAwakeMin,
+          fmtTip: (w, v) => `Week of ${w.label}: avg ${Math.round(v)} min awake/night (${uhStatusAwakeMin(v).word})`
+        })}
+      </div>
+    </div>
   `;
 }
 
 function renderUhMovement(A) {
-  const { T, activePeriod: selWeek, prevActivePeriod: prevToSelWeek, liveLatestRow, liveLatestSteps, liveLatestAzm, liveLatestSed, liveLatestIsPartial, trendsByKey } = A;
+  const { T, activePeriod: selWeek, liveLatestRow, liveLatestSteps, liveLatestAzm, liveLatestSed, liveLatestIsPartial, trendsByKey } = A;
 
+  const dailyAzmTgt = A.dailyAzmTargetExact;
+  const dailyExTgt = A.dailyExTargetExact;
   const stepsSt = uhStatusRatio(selWeek.avgSteps, T.stepsDaily);
-  const azmSt = uhStatusRatio(selWeek.azmSum, selWeek.elapsedAzmTarget);
+  const azmSt = uhStatusRatio(selWeek.avgAzm, dailyAzmTgt);
   const sedSt = uhStatusSedentary(selWeek.avgSedentary, T);
-  const exSt = uhStatusRatio(selWeek.exMinutesSum, selWeek.elapsedExTarget);
+  const exSt = uhStatusRatio(selWeek.avgExMin, dailyExTgt);
 
-  // Selected week 7-day bar chart with clean round Y-axis (2k step!)
-  const maxDayStep = Math.max(T.stepsDaily, ...selWeek.daySlots.map(x => x.steps || 0));
+  const fbSt = uhStatusRatio(selWeek.avgFatBurn, 15);
+  const cdSt = uhStatusRatio(selWeek.avgCardio, 5);
+  const pkSt = selWeek.avgPeak !== null && selWeek.avgPeak > 0
+    ? uhStatusObj(selWeek.avgPeak >= 1 ? 'green' : 'amber', selWeek.avgPeak >= 1 ? 'active' : 'light')
+    : uhStatusObj('neutral', 'none');
+
+  const slots7 = selWeek.daySlots || A.selWeek.daySlots;
+  const maxDayStep = Math.max(T.stepsDaily, ...slots7.map(x => x.steps || 0));
   const dAx = uhNiceAxis(0, maxDayStep, [2000, 2500, 3000, 5000], true, T.stepsDaily);
   const Wd = 460, Hd = 128, pT = 12, pB = 20, pL = 34, pR = 42;
   const dPlotH = Hd - pT - pB, dPlotW = Wd - pL - pR;
@@ -8379,7 +8654,7 @@ function renderUhMovement(A) {
   });
   dayBarsSvg += `<line x1="${pL}" y1="${dyPos(T.stepsDaily).toFixed(1)}" x2="${Wd - pR}" y2="${dyPos(T.stepsDaily).toFixed(1)}" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>
     <text x="${Wd - pR + 4}" y="${(dyPos(T.stepsDaily) + 3).toFixed(1)}" fill="#cbd5e1" font-size="8.5">${(T.stepsDaily / 1000)}k</text>`;
-  selWeek.daySlots.forEach((x, i) => {
+  slots7.forEach((x, i) => {
     const cx = pL + i * dColW + dColW / 2;
     dayBarsSvg += `<text x="${cx.toFixed(1)}" y="${Hd - 5}" fill="${x.isToday ? '#93c5fd' : '#94a3b8'}" font-size="9" text-anchor="middle">${x.dow}</text>`;
     if (x.steps !== null && x.steps > 0) {
@@ -8394,13 +8669,12 @@ function renderUhMovement(A) {
     }
   });
 
-  // Compact 7x26 Steps Heatmap
   const dayByYmd = {};
   A.days.forEach(d => { const s = uhEffSteps(d, d.date >= A.recent4Weeks[0].mon); if (s !== null) dayByYmd[d.date] = s; });
   let hmRows = '';
   for (let dow = 0; dow < 7; dow++) {
     hmRows += `<div style="font-size:9.5px;color:#8c95a6;font-weight:700">${DAY_NAMES[dow].slice(0,2)}</div>`;
-    A.weeks26.forEach(w => {
+    A.trendWeeks.forEach(w => {
       const dtStr = formatYMD(addDays(parseLocalDate(w.mon), dow));
       const sVal = dayByYmd[dtStr];
       if (sVal === undefined) hmRows += `<div class="uh-hm-cell"></div>`;
@@ -8418,37 +8692,39 @@ function renderUhMovement(A) {
         <strong style="color:#93c5fd">Latest Activity (${esc(formatPrettyDate(parseLocalDate(liveLatestRow.date), true))}${liveLatestIsPartial ? ' · Live' : ''}):</strong>
         <span>Steps <strong class="uh-c-${uhStatusRatio(liveLatestSteps, T.stepsDaily).level}">${uhFmtInt(liveLatestSteps)}</strong></span>
         <span>AZM <strong>${liveLatestAzm !== null ? Math.round(liveLatestAzm) : '—'}</strong></span>
+        <span>Zones <strong>${Math.round(liveLatestRow.fatBurn || 0)}</strong> FB · <strong>${Math.round(liveLatestRow.cardio || 0)}</strong> C · <strong>${Math.round(liveLatestRow.peak || 0)}</strong> P</span>
         <span>Sitting <strong class="uh-c-${uhStatusSedentary(liveLatestSed, T).level}">${liveLatestSed !== null ? uhFmt1(liveLatestSed) + ' h' : '—'}</strong></span>
       </div>
       <button class="uh-btn uh-btn-sm" onclick="openUhSessionsModal()">Sessions (last 30)</button>
     </div>
 
+    <!-- ROW 1: 4 DAILY AVERAGE MOVEMENT KPI CARDS (GLOW BORDERS + 6-PERIOD STRIPS) -->
     <div class="uh-grid-4">
-      <div class="uh-card">
+      <div class="uh-card st-${stepsSt.level}">
         <div class="uh-card-head" style="margin-bottom:2px">
           <div class="uh-card-title"><span class="uh-status-dot uh-bg-${stepsSt.level}"></span>Avg Steps / day</div>
           ${uhTrendChipHtml(trendsByKey.avgSteps)}
         </div>
         <div class="uh-card-win">${esc(selWeek.rangeLabel)} (${selWeek.daysWithAct}d)</div>
         <div class="uh-kpi-val uh-c-${stepsSt.level}">${uhFmtInt(selWeek.avgSteps)}</div>
-        <div class="uh-kpi-sub">${stepsSt.word} · total ${uhFmtInt(selWeek.totalSteps)} / ${uhFmtInt(selWeek.elapsedStepTarget)}</div>
+        <div class="uh-kpi-sub">${stepsSt.word} · goal ${uhFmtInt(T.stepsDaily)}/day</div>
         ${uhFourWeekMiniStrip(A, w => w.avgSteps, v => (v / 1000).toFixed(1) + 'k', (w, v) => uhStatusRatio(v, T.stepsDaily))}
       </div>
 
-      <div class="uh-card">
+      <div class="uh-card st-${azmSt.level}">
         <div class="uh-card-head" style="margin-bottom:2px">
-          <div class="uh-card-title"><span class="uh-status-dot uh-bg-${azmSt.level}"></span>AZM (${selWeek.isCurrent ? selWeek.elapsedFactor + 'd pace' : 'Mon–Sun'})</div>
-          ${uhTrendChipHtml(trendsByKey.azmSum)}
+          <div class="uh-card-title"><span class="uh-status-dot uh-bg-${azmSt.level}"></span>Avg AZM / day</div>
+          ${uhTrendChipHtml(trendsByKey.avgAzm)}
         </div>
-        <div class="uh-card-win">${esc(selWeek.rangeLabel)} · ${A.effectiveAzmWeekly}/wk (${esc(A.azmTargetNote)})</div>
-        <div class="uh-kpi-val uh-c-${azmSt.level}">${selWeek.azmSum !== null ? Math.round(selWeek.azmSum) : '—'}</div>
-        <div class="uh-kpi-sub">${azmSt.word} · pace target ${Math.round(selWeek.elapsedAzmTarget)}</div>
-        ${uhFourWeekMiniStrip(A, w => w.azmSum, v => Math.round(v), (w, v) => uhStatusRatio(v, w.elapsedAzmTarget))}
+        <div class="uh-card-win">${esc(selWeek.rangeLabel)} · ${Math.round(dailyAzmTgt)}/d (${esc(A.azmTargetNote)})</div>
+        <div class="uh-kpi-val uh-c-${azmSt.level}">${selWeek.avgAzm !== null ? uhFmt1(selWeek.avgAzm) : '—'}</div>
+        <div class="uh-kpi-sub">${azmSt.word} · total ${selWeek.azmSum !== null ? Math.round(selWeek.azmSum) : '—'}</div>
+        ${uhFourWeekMiniStrip(A, w => w.avgAzm, v => Math.round(v), (w, v) => uhStatusRatio(v, dailyAzmTgt))}
       </div>
 
-      <div class="uh-card">
+      <div class="uh-card st-${sedSt.level}">
         <div class="uh-card-head" style="margin-bottom:2px">
-          <div class="uh-card-title"><span class="uh-status-dot uh-bg-${sedSt.level}"></span>Sedentary Hours</div>
+          <div class="uh-card-title"><span class="uh-status-dot uh-bg-${sedSt.level}"></span>Sedentary / day</div>
           ${uhTrendChipHtml(trendsByKey.avgSedentary)}
         </div>
         <div class="uh-card-win">${esc(selWeek.rangeLabel)} · lower is better</div>
@@ -8457,15 +8733,48 @@ function renderUhMovement(A) {
         ${uhFourWeekMiniStrip(A, w => w.avgSedentary, v => uhFmt1(v) + 'h', (w, v) => uhStatusSedentary(v, T))}
       </div>
 
-      <div class="uh-card">
+      <div class="uh-card st-${exSt.level}">
         <div class="uh-card-head" style="margin-bottom:2px">
-          <div class="uh-card-title"><span class="uh-status-dot uh-bg-${exSt.level}"></span>Exercise Minutes</div>
-          ${uhTrendChipHtml(trendsByKey.exMinutesSum)}
+          <div class="uh-card-title"><span class="uh-status-dot uh-bg-${exSt.level}"></span>Avg Exercise / day</div>
+          ${uhTrendChipHtml(trendsByKey.avgExMin)}
         </div>
-        <div class="uh-card-win">${esc(selWeek.rangeLabel)} · ${T.exMinWeekly}m/wk</div>
-        <div class="uh-kpi-val uh-c-${exSt.level}">${selWeek.exMinutesSum !== null ? Math.round(selWeek.exMinutesSum) + ' min' : '—'}</div>
-        <div class="uh-kpi-sub">${exSt.word} · pace target ${Math.round(selWeek.elapsedExTarget)}m</div>
-        ${uhFourWeekMiniStrip(A, w => w.exMinutesSum, v => Math.round(v) + 'm', (w, v) => uhStatusRatio(v, w.elapsedExTarget))}
+        <div class="uh-card-win">${esc(selWeek.rangeLabel)} · goal ${Math.round(dailyExTgt)}m/day</div>
+        <div class="uh-kpi-val uh-c-${exSt.level}">${selWeek.avgExMin !== null ? Math.round(selWeek.avgExMin) + ' min' : '—'}</div>
+        <div class="uh-kpi-sub">${exSt.word} · total ${selWeek.exMinutesSum !== null ? Math.round(selWeek.exMinutesSum) + 'm' : '—'}</div>
+        ${uhFourWeekMiniStrip(A, w => w.avgExMin, v => Math.round(v) + 'm', (w, v) => uhStatusRatio(v, dailyExTgt))}
+      </div>
+    </div>
+
+    <!-- ROW 2: NEW HR ZONE DAILY AVERAGES (FAT BURN · CARDIO · PEAK) WITH 6-PERIOD STRIPS -->
+    <div class="uh-grid-3">
+      <div class="uh-card st-${fbSt.level}">
+        <div class="uh-card-head" style="margin-bottom:2px">
+          <div class="uh-card-title"><span class="uh-status-dot" style="background:#fbbf24"></span>Avg Fat Burn / day</div>
+        </div>
+        <div class="uh-card-win">${esc(selWeek.rangeLabel)} · moderate HR zone (1× AZM)</div>
+        <div class="uh-kpi-val" style="color:#fbbf24">${selWeek.avgFatBurn !== null ? uhFmt1(selWeek.avgFatBurn) + ' min' : '—'}</div>
+        <div class="uh-kpi-sub">Total ${Math.round(selWeek.fatBurnSum || 0)} min in period</div>
+        ${uhFourWeekMiniStrip(A, w => w.avgFatBurn, v => Math.round(v) + 'm', (w, v) => uhStatusRatio(v, 15))}
+      </div>
+
+      <div class="uh-card st-${cdSt.level}">
+        <div class="uh-card-head" style="margin-bottom:2px">
+          <div class="uh-card-title"><span class="uh-status-dot" style="background:#f97316"></span>Avg Cardio / day</div>
+        </div>
+        <div class="uh-card-win">${esc(selWeek.rangeLabel)} · vigorous HR zone (2× AZM)</div>
+        <div class="uh-kpi-val" style="color:#fb923c">${selWeek.avgCardio !== null ? uhFmt1(selWeek.avgCardio) + ' min' : '—'}</div>
+        <div class="uh-kpi-sub">Total ${Math.round(selWeek.cardioSum || 0)} min in period</div>
+        ${uhFourWeekMiniStrip(A, w => w.avgCardio, v => uhFmt1(v) + 'm', (w, v) => uhStatusRatio(v, 5))}
+      </div>
+
+      <div class="uh-card st-${pkSt.level}">
+        <div class="uh-card-head" style="margin-bottom:2px">
+          <div class="uh-card-title"><span class="uh-status-dot" style="background:#f43f5e"></span>Avg Peak / day</div>
+        </div>
+        <div class="uh-card-win">${esc(selWeek.rangeLabel)} · max intensity zone (2× AZM)</div>
+        <div class="uh-kpi-val" style="color:#fb7185">${selWeek.avgPeak !== null ? uhFmt1(selWeek.avgPeak) + ' min' : '—'}</div>
+        <div class="uh-kpi-sub">Total ${Math.round(selWeek.peakSum || 0)} min in period</div>
+        ${uhFourWeekMiniStrip(A, w => w.avgPeak, v => uhFmt1(v) + 'm', (w, v) => v >= 1 ? uhStatusObj('green','') : (v > 0 ? uhStatusObj('amber','') : uhStatusObj('neutral','')))}
       </div>
     </div>
 
@@ -8497,31 +8806,27 @@ function renderUhMovement(A) {
       <div class="uh-card">
         <div class="uh-card-head">
           <div>
-            <div class="uh-card-title">Active Zone Minutes by week (Mon–Sun)</div>
-            <div class="uh-card-win">${esc(A.trendRangeLabel)} · moderate + 2× vigorous = AZM</div>
+            <div class="uh-card-title">Avg daily HR Zones by week (Fat Burn · Cardio · Peak)</div>
+            <div class="uh-card-win">${esc(A.trendRangeLabel)} · Fat Burn (gold) · Cardio (orange) · Peak (rose)</div>
           </div>
         </div>
         ${uhWeeklyStackedBarSVG({
-          id: 'azm_26w',
+          id: 'hrzones_26w',
           weeks: A.trendWeeks,
           selMon: selWeek.mon,
           axisNote: A.trendAxisNote,
-          getTotal: w => w.azmSum,
-          getSegments: w => {
-            const st = uhStatusRatio(w.azmSum, w.elapsedAzmTarget);
-            const mod = w.modMin || 0, vig2 = (w.vigMin || 0) * 2, sumZ = mod + vig2;
-            const scale = (sumZ > 0 && w.azmSum !== null) ? (w.azmSum / sumZ) : 1;
-            return [
-              { val: sumZ > 0 ? mod * scale : (w.azmSum || 0), color: st.hex, alpha: 0.65 },
-              { val: sumZ > 0 ? vig2 * scale : 0, color: st.hex, alpha: 1.0 }
-            ];
-          },
-          targetVal: A.effectiveAzmWeekly,
-          targetLabel: `${A.effectiveAzmWeekly}`,
-          stepCandidates: [50, 100, 150],
-          floorMax: 200,
+          getTotal: w => (w.avgFatBurn || 0) + (w.avgCardio || 0) + (w.avgPeak || 0),
+          getSegments: w => [
+            { val: w.avgFatBurn || 0, color: '#fbbf24', alpha: 0.9 },
+            { val: w.avgCardio || 0, color: '#f97316', alpha: 0.95 },
+            { val: w.avgPeak || 0, color: '#f43f5e', alpha: 1.0 }
+          ],
+          targetVal: Math.round(dailyAzmTgt),
+          targetLabel: `${Math.round(dailyAzmTgt)}m/d`,
+          stepCandidates: [10, 15, 20, 25],
+          floorMax: 40,
           showStatusDot: false,
-          fmtTip: (w, tot) => `Week of ${w.label} (${w.daysWithAct}d${w.isCurrent ? ', so far' : ''}): ${Math.round(tot)} AZM (${uhStatusRatio(tot, w.elapsedAzmTarget).word}) · Fat Burn ${w.modMin}m · Cardio+Peak ${w.vigMin}m`
+          fmtTip: (w, tot) => `Week of ${w.label}: ${uhFmt1(tot)}m/day zones · Fat Burn ${uhFmt1(w.avgFatBurn || 0)}m · Cardio ${uhFmt1(w.avgCardio || 0)}m · Peak ${uhFmt1(w.avgPeak || 0)}m · Avg AZM ${uhFmt1(w.avgAzm || 0)}/d`
         })}
       </div>
     </div>
@@ -8575,7 +8880,7 @@ function renderUhMovement(A) {
           stepCandidates: [50, 100, 150],
           floorMax: 250,
           showStatusDot: true,
-          fmtTip: (w, tot) => `Week of ${w.label}: ${Math.round(tot)} min (${uhStatusRatio(tot, w.elapsedExTarget).word}) · Walk ${w.exWalk}m · Strength ${w.exStrength}m · Cardio ${w.exCardio}m`
+          fmtTip: (w, tot) => `Week of ${w.label}: ${Math.round(tot)} min (${uhFmt1(w.avgExMin || 0)}m/d) · Walk ${w.exWalk}m · Strength ${w.exStrength}m · Cardio ${w.exCardio}m`
         })}
       </div>
     </div>
@@ -8584,7 +8889,7 @@ function renderUhMovement(A) {
       <div class="uh-card">
         <div class="uh-card-head">
           <div>
-            <div class="uh-card-title">Daily steps · ${esc(selWeek.rangeLabel)}</div>
+            <div class="uh-card-title">Daily steps · ${esc(A.selWeek.rangeLabel)}</div>
             <div class="uh-card-win">Dashed bar = in-progress live count from Daily Health</div>
           </div>
         </div>
@@ -8628,35 +8933,35 @@ function renderUhRecovery(A) {
     </div>
 
     <div class="uh-grid-3">
-      <div class="uh-card">
+      <div class="uh-card st-${uhStatusHRV(selWeek.avgHrv, selWeek.avgHrvBase).level}">
         <div class="uh-card-head" style="margin-bottom:2px">
-          <div class="uh-card-title"><span class="uh-status-dot uh-bg-${hrvSt.level}"></span>HRV · ${esc(selWeek.label)} wk</div>
+          <div class="uh-card-title"><span class="uh-status-dot uh-bg-${uhStatusHRV(selWeek.avgHrv, selWeek.avgHrvBase).level}"></span>HRV · ${esc(selWeek.label)}</div>
           ${uhTrendChipHtml(trendsByKey.avgHrv)}
         </div>
-        <div class="uh-card-win">Latest: ${newestRecRow.hrv !== null ? uhFmt1(newestRecRow.hrv) + ' ms' : '—'} (${hrvPct !== null ? (hrvPct >= 0 ? '+' : '') + hrvPct + '%' : '—'} vs base)</div>
+        <div class="uh-card-win">${esc(selWeek.rangeLabel)} · Latest: ${newestRecRow.hrv !== null ? uhFmt1(newestRecRow.hrv) + ' ms' : '—'} (${hrvPct !== null ? (hrvPct >= 0 ? '+' : '') + hrvPct + '%' : '—'})</div>
         <div class="uh-kpi-val uh-c-${uhStatusHRV(selWeek.avgHrv, selWeek.avgHrvBase).level}">${selWeek.avgHrv !== null ? uhFmt1(selWeek.avgHrv) + ' ms' : '—'}</div>
-        <div class="uh-kpi-sub">Mon–Sun avg · baseline ${selWeek.avgHrvBase !== null ? uhFmt1(selWeek.avgHrvBase) + ' ms' : '—'}</div>
+        <div class="uh-kpi-sub">Period daily avg · baseline ${selWeek.avgHrvBase !== null ? uhFmt1(selWeek.avgHrvBase) + ' ms' : '—'}</div>
         ${uhFourWeekMiniStrip(A, w => w.avgHrv, v => Math.round(v) + 'ms', (w, v) => uhStatusHRV(v, w.avgHrvBase))}
       </div>
 
-      <div class="uh-card">
+      <div class="uh-card st-${uhStatusRHR(selWeek.avgRhr, selWeek.avgRhrBase).level}">
         <div class="uh-card-head" style="margin-bottom:2px">
-          <div class="uh-card-title"><span class="uh-status-dot uh-bg-${rhrSt.level}"></span>Resting HR · ${esc(selWeek.label)} wk</div>
+          <div class="uh-card-title"><span class="uh-status-dot uh-bg-${uhStatusRHR(selWeek.avgRhr, selWeek.avgRhrBase).level}"></span>Resting HR · ${esc(selWeek.label)}</div>
           ${uhTrendChipHtml(trendsByKey.avgRhr)}
         </div>
-        <div class="uh-card-win">Latest: ${newestRecRow.rhr !== null ? Math.round(newestRecRow.rhr) + ' bpm' : '—'} (${rhrDiff !== null ? (rhrDiff >= 0 ? '+' : '') + uhFmt1(rhrDiff) : '—'} vs base)</div>
+        <div class="uh-card-win">${esc(selWeek.rangeLabel)} · Latest: ${newestRecRow.rhr !== null ? Math.round(newestRecRow.rhr) + ' bpm' : '—'} (${rhrDiff !== null ? (rhrDiff >= 0 ? '+' : '') + uhFmt1(rhrDiff) : '—'})</div>
         <div class="uh-kpi-val uh-c-${uhStatusRHR(selWeek.avgRhr, selWeek.avgRhrBase).level}">${selWeek.avgRhr !== null ? uhFmt1(selWeek.avgRhr) + ' bpm' : '—'}</div>
-        <div class="uh-kpi-sub">Mon–Sun avg · baseline ${selWeek.avgRhrBase !== null ? uhFmt1(selWeek.avgRhrBase) + ' bpm' : '—'}</div>
+        <div class="uh-kpi-sub">Period daily avg · baseline ${selWeek.avgRhrBase !== null ? uhFmt1(selWeek.avgRhrBase) + ' bpm' : '—'}</div>
         ${uhFourWeekMiniStrip(A, w => w.avgRhr, v => Math.round(v), (w, v) => uhStatusRHR(v, w.avgRhrBase))}
       </div>
 
-      <div class="uh-card">
+      <div class="uh-card st-${uhStatusScore(selWeek.avgRecovery, T).level}">
         <div class="uh-card-head" style="margin-bottom:2px">
-          <div class="uh-card-title"><span class="uh-status-dot uh-bg-${recSt.level}"></span>Recovery Score · ${esc(selWeek.label)} wk</div>
+          <div class="uh-card-title"><span class="uh-status-dot uh-bg-${uhStatusScore(selWeek.avgRecovery, T).level}"></span>Recovery · ${esc(selWeek.label)}</div>
         </div>
-        <div class="uh-card-win">Latest: ${newestRecRow.recoveryScore ?? '—'} (${recSt.word})</div>
+        <div class="uh-card-win">${esc(selWeek.rangeLabel)} · Latest: ${newestRecRow.recoveryScore ?? '—'} (${recSt.word})</div>
         <div class="uh-kpi-val uh-c-${uhStatusScore(selWeek.avgRecovery, T).level}">${selWeek.avgRecovery !== null ? Math.round(selWeek.avgRecovery) : '—'}</div>
-        <div class="uh-kpi-sub">Mon–Sun weekly average</div>
+        <div class="uh-kpi-sub">Period daily average score</div>
         ${uhFourWeekMiniStrip(A, w => w.avgRecovery, v => Math.round(v), (w, v) => uhStatusScore(v, T))}
       </div>
     </div>
@@ -10877,7 +11182,7 @@ function renderMoreTab() {
         <div class="mobile-hub-tile" onclick="enterNightDim(true)"><span class="ico">🌙</span><span>Wall Display</span></div>
       </div>
 
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px"><h1 class="page-title" style="margin:0">Settings &amp; Cook Log</h1><span class="badge">v30</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px"><h1 class="page-title" style="margin:0">Settings &amp; Cook Log</h1><span class="badge">v33</span></div>
 
       <div class="card" style="margin-bottom:14px">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
