@@ -1014,7 +1014,7 @@
       max-height: 620px;
     }
     .aod-shell.has-top-strip .aod-cal-card-natural {
-      height: calc(100dvh - 288px);
+      height: calc(100dvh - 294px);
       min-height: 340px;
     }
     .aod-cal-card-natural.is-week-view {
@@ -1680,13 +1680,25 @@
       border: 1px solid rgba(0,0,0,0.14); background: #fff; font-size: 13px; font-weight: 600;
     }
     .appt-alarm-banner {
-      position: sticky; top: 0; z-index: 118;
-      background: linear-gradient(90deg, #b91c1c, #ea580c, #b91c1c);
-      color: #fff; padding: 13px 20px;
-      display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
-      font-weight: 800; font-size: 16px;
-      box-shadow: 0 6px 24px rgba(185,28,28,0.45);
-      animation: alarmPulse 0.7s infinite alternate;
+      position: fixed;
+      top: calc(10px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 248;
+      width: calc(100% - 24px);
+      max-width: 840px;
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 52%, #c2410c 100%);
+      border: 2px solid rgba(254, 240, 138, 0.82);
+      color: #fff;
+      border-radius: 18px;
+      padding: 13px 16px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.62), 0 0 30px rgba(239, 68, 68, 0.55);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      animation: alarmPulse 1.2s infinite alternate;
+    }
+    .appt-alarm-banner.ring-done {
+      animation: none;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.52), 0 0 22px rgba(239, 68, 68, 0.36);
     }
     .appt-alarm-bar {
       background: var(--surface); border: 1px solid var(--soft-border);
@@ -2449,16 +2461,60 @@
       font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
-    /* Outdoor vs Indoor Treadmill Walk Coach Strip on AOD (Morning till 3 PM) */
+    /* Prominent Glowing Coach Strip on AOD (Walk Coach 6 AM–3 PM | Sleep Coach 3 PM Onward) */
     .aod-walk-strip {
-      background: linear-gradient(90deg, rgba(15,23,42,0.92), rgba(22,33,54,0.92));
-      border: 1px solid rgba(96,165,250,0.26);
-      border-radius: 13px; padding: 6px 13px;
+      border-radius: 14px;
+      padding: 7px 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      font-size: 12.5px; font-weight: 700; color: #e2e8f0;
+      font-size: 13.5px; font-weight: 800; color: #f8fafc;
+      letter-spacing: -0.01em;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .aod-walk-strip.indoor { border-color: rgba(251,191,36,0.35); }
-    .aod-walk-strip.outdoor { border-color: rgba(52,211,153,0.4); }
+    .aod-walk-strip.outdoor {
+      background: linear-gradient(90deg, rgba(6, 78, 59, 0.68) 0%, rgba(15, 23, 42, 0.92) 65%, rgba(12, 74, 110, 0.58) 100%);
+      border: 2px solid rgba(52, 211, 153, 0.92);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.22), 0 0 22px rgba(16, 185, 129, 0.38), inset 0 0 16px rgba(52, 211, 153, 0.14);
+      color: #ecfdf5;
+    }
+    .aod-walk-strip.indoor {
+      background: linear-gradient(90deg, rgba(120, 53, 15, 0.66) 0%, rgba(20, 24, 38, 0.94) 65%, rgba(113, 63, 18, 0.56) 100%);
+      border: 2px solid rgba(251, 191, 36, 0.92);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.22), 0 0 22px rgba(245, 158, 11, 0.38), inset 0 0 16px rgba(251, 191, 36, 0.14);
+      color: #fefce8;
+    }
+    .aod-walk-strip.sleep-urgent {
+      background: linear-gradient(90deg, rgba(124, 45, 18, 0.72) 0%, rgba(24, 18, 38, 0.94) 60%, rgba(153, 27, 27, 0.58) 100%);
+      border: 2px solid rgba(251, 146, 60, 0.95);
+      box-shadow: 0 0 0 1px rgba(251, 146, 60, 0.25), 0 0 24px rgba(234, 88, 12, 0.44), inset 0 0 16px rgba(251, 146, 60, 0.16);
+      color: #fff7ed;
+    }
+    .aod-walk-strip.sleep-catchup {
+      background: linear-gradient(90deg, rgba(49, 46, 129, 0.76) 0%, rgba(19, 23, 42, 0.94) 62%, rgba(120, 53, 15, 0.52) 100%);
+      border: 2px solid rgba(167, 139, 250, 0.92);
+      box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.24), 0 0 22px rgba(139, 92, 246, 0.4), inset 0 0 16px rgba(167, 139, 250, 0.15);
+      color: #f5f3ff;
+    }
+    .aod-walk-strip.sleep-good {
+      background: linear-gradient(90deg, rgba(30, 58, 138, 0.68) 0%, rgba(15, 23, 42, 0.94) 60%, rgba(6, 78, 59, 0.6) 100%);
+      border: 2px solid rgba(56, 189, 248, 0.9);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22), 0 0 22px rgba(14, 165, 233, 0.36), inset 0 0 16px rgba(56, 189, 248, 0.14);
+      color: #f0f9ff;
+    }
+    .aod-coach-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10.5px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 2px 8px; border-radius: 999px;
+      background: rgba(255,255,255,0.16); color: #fff;
+      margin-right: 8px; flex-shrink: 0;
+    }
+    .aod-walk-strip .aod-coach-main {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 4px; min-width: 0; flex: 1;
+    }
+    .aod-walk-strip .aod-coach-hi {
+      color: #fde047; font-weight: 900;
+    }
+    .aod-walk-strip.outdoor .aod-coach-hi { color: #6ee7b7; }
+    .aod-walk-strip.sleep-good .aod-coach-hi { color: #7dd3fc; }
 
     /* Trend Delta Arrows (Week vs Last Week / Month vs Last Month) */
     .delta-arr {
@@ -2886,9 +2942,9 @@ function stopAlarmLoop() {
 let apptAlarmDevCfg = (() => {
   try {
     const r = localStorage.getItem(LS_APPT_ALARM_DEV);
-    if (r) return { enabled: false, ...JSON.parse(r) };
+    if (r) return { enabled: false, ringDurationSec: 5, ...JSON.parse(r) };
   } catch (e) {}
-  return { enabled: false }; // Per-device: turn ON for your mounted kitchen iPad!
+  return { enabled: false, ringDurationSec: 5 }; // Default: 5-second loud alert (banner stays until dismissed)
 })();
 
 let apptAlarmRules = { defaultMins: [], events: {} }; // Synced via state.settings.cal_alarms_json
@@ -2900,6 +2956,8 @@ let apptAlarmFiredMap = (() => {
 let activeApptAlarms = []; // [{ key, title, startIso, location, leadLabel, snoozedUntil? }]
 let apptSnoozeQueue = [];  // [{ key, title, startIso, location, leadLabel, triggerAtMs }]
 let apptRingInterval = null;
+let apptRingStopTimeout = null;
+let apptAlarmCurrentlyRinging = false;
 
 function saveApptAlarmDevCfg() {
   try { localStorage.setItem(LS_APPT_ALARM_DEV, JSON.stringify(apptAlarmDevCfg)); } catch (e) {}
@@ -2945,61 +3003,79 @@ function getEffectiveAlarmsForEvent(ev) {
   return { muted: false, mins: Array.isArray(apptAlarmRules.defaultMins) ? apptAlarmRules.defaultMins : [], isCustom: false };
 }
 
-function playLoudAppointmentAlarmBurst() {
+function playLoudAppointmentAlarmBurst(maxSec = 2.0) {
   runWithAudioCtx((ctx) => {
   try {
     const now = ctx.currentTime;
-    // Loud, crisp, unmistakable 2-part appointment alert (sawtooth/triangle blend + octave overtone)
     const tones = [
       { f: 987.77, t: 0.00, d: 0.22 }, // B5
       { f: 1318.51, t: 0.24, d: 0.22 }, // E6
-      { f: 1567.98, t: 0.48, d: 0.36 }, // G6
-      { f: 987.77, t: 0.96, d: 0.22 }, // B5
-      { f: 1318.51, t: 1.20, d: 0.22 }, // E6
-      { f: 1975.53, t: 1.44, d: 0.48 }  // B6
+      { f: 1567.98, t: 0.48, d: 0.34 }, // G6
+      { f: 987.77, t: 0.92, d: 0.22 }, // B5
+      { f: 1318.51, t: 1.16, d: 0.22 }, // E6
+      { f: 1975.53, t: 1.40, d: 0.44 }  // B6
     ];
     tones.forEach(n => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+      if (n.t >= maxSec) return;
+      const dur = Math.min(n.d, Math.max(0.08, maxSec - n.t));
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
       osc.type = 'sawtooth';
       osc.frequency.setValueAtTime(n.f, now + n.t);
-      // Soft low-pass filter so it is loud and clear without harsh digital buzz
-      const filt = audioCtx.createBiquadFilter();
+      const filt = ctx.createBiquadFilter();
       filt.type = 'lowpass';
       filt.frequency.setValueAtTime(3200, now + n.t);
 
       gain.gain.setValueAtTime(0.001, now + n.t);
       gain.gain.exponentialRampToValueAtTime(0.45, now + n.t + 0.018);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + dur);
 
       osc.connect(filt);
       filt.connect(gain);
-      gain.connect(audioCtx.destination);
+      gain.connect(ctx.destination);
       osc.start(now + n.t);
-      osc.stop(now + n.t + n.d + 0.03);
+      osc.stop(now + n.t + dur + 0.03);
     });
   } catch (e) {}
   });
 }
 
-function startApptAlarmLoop(maxCycles = 45) {
-  // Loops ~2.05s loud burst up to 45 times (~92 seconds continuous!) until Silenced or Snoozed
-  playLoudAppointmentAlarmBurst();
-  if (apptRingInterval) return;
-  let cycles = 1;
-  apptRingInterval = setInterval(() => {
-    if (!activeApptAlarms.length || cycles >= maxCycles) {
-      clearInterval(apptRingInterval);
-      apptRingInterval = null;
-      return;
-    }
-    playLoudAppointmentAlarmBurst();
-    cycles++;
-  }, 2050);
+function startApptAlarmLoop(durationSec) {
+  stopApptAlarmLoop();
+  // durationSec: 3, 5, 10, 15, 30, or 0 (= continuous ~90s until dismissed)
+  const rawDur = (durationSec !== undefined && durationSec !== null)
+    ? Number(durationSec)
+    : Number(apptAlarmDevCfg.ringDurationSec ?? 5);
+  const totalSec = rawDur === 0 ? 90 : Math.max(2, rawDur);
+  const startedAt = Date.now();
+  apptAlarmCurrentlyRinging = true;
+  renderApptAlarmBanner();
+
+  playLoudAppointmentAlarmBurst(Math.min(2.0, totalSec));
+
+  if (totalSec > 2.05) {
+    apptRingInterval = setInterval(() => {
+      const elapsedSec = (Date.now() - startedAt) / 1000;
+      const remSec = totalSec - elapsedSec;
+      if (!activeApptAlarms.length || remSec <= 0.25) {
+        stopApptAlarmLoop();
+        renderApptAlarmBanner();
+        return;
+      }
+      playLoudAppointmentAlarmBurst(Math.min(2.0, remSec));
+    }, 2000);
+  }
+
+  apptRingStopTimeout = setTimeout(() => {
+    stopApptAlarmLoop();
+    renderApptAlarmBanner();
+  }, totalSec * 1000 + 80);
 }
 
 function stopApptAlarmLoop() {
   if (apptRingInterval) { clearInterval(apptRingInterval); apptRingInterval = null; }
+  if (apptRingStopTimeout) { clearTimeout(apptRingStopTimeout); apptRingStopTimeout = null; }
+  apptAlarmCurrentlyRinging = false;
 }
 
 function renderApptAlarmBanner() {
@@ -3012,14 +3088,28 @@ function renderApptAlarmBanner() {
     const dt = new Date(first.startIso);
     if (isNaN(dt)) return '';
     const p = format12HourParts(dt);
-    return ` · ${p.hm} ${p.ampm}`;
+    return `${p.hm} ${p.ampm}`;
   })() : '';
+  const subParts = [
+    startTxt ? `Starts ${startTxt}` : '',
+    first.leadLabel || '',
+    first.location ? `📍 ${first.location}` : '',
+    more.trim()
+  ].filter(Boolean).join(' · ');
+
   root.innerHTML = `
-    <div class="appt-alarm-banner">
-      <span>🔔 APPOINTMENT ALARM: ${esc(first.title)}${esc(startTxt)} (${esc(first.leadLabel)})${first.location ? ' · 📍 ' + esc(first.location) : ''}${more}</span>
-      <div class="row-wrap">
-        <button class="btn btn-xs" style="background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.4)" onclick="snoozeApptAlarm(10)">💤 Snooze 10m</button>
-        <button class="btn btn-xs" style="background:#fff;color:#b91c1c" onclick="dismissApptAlarms()">🔇 Silence &amp; Dismiss</button>
+    <div class="appt-alarm-banner ${apptAlarmCurrentlyRinging ? '' : 'ring-done'}">
+      <div class="move-alert-main">
+        <span class="move-alert-ico">🔔</span>
+        <div>
+          <div class="move-alert-title">${esc(first.title)}</div>
+          <div class="move-alert-sub">${esc(subParts || 'Upcoming Calendar Reminder')}</div>
+        </div>
+      </div>
+      <div class="move-alert-actions">
+        <button class="move-alert-btn" onclick="snoozeApptAlarm(10)">💤 10m</button>
+        <button class="move-alert-btn" onclick="snoozeApptAlarm(30)">💤 30m</button>
+        <button class="move-alert-btn close-x" onclick="dismissApptAlarms()" title="Dismiss reminder">✕</button>
       </div>
     </div>
   `;
@@ -3028,17 +3118,12 @@ function renderApptAlarmBanner() {
 function triggerApptAlarm(alarmObj) {
   unlockAudio();
   requestWakeLock();
-  // Auto-wake Always-On Display immediately so you see the appointment banner across the room!
-  if (nightState.active) {
-    nightState.active = false;
-    nightState.manual = false;
-    renderNightDimOverlay();
-  }
+  // Floating top banner (z-index 248) pops cleanly right over Always-On Display & every tab!
   if (!activeApptAlarms.some(a => a.key === alarmObj.key)) {
     activeApptAlarms.push(alarmObj);
   }
   renderApptAlarmBanner();
-  startApptAlarmLoop(45);
+  startApptAlarmLoop(apptAlarmDevCfg.ringDurationSec ?? 5);
 }
 
 function dismissApptAlarms() {
@@ -3065,6 +3150,7 @@ function snoozeApptAlarm(mins = 10) {
 }
 
 function testLoudAppointmentAlarm() {
+  const dur = Number(apptAlarmDevCfg.ringDurationSec ?? 5);
   triggerApptAlarm({
     key: 'test_appt_alarm',
     title: 'Sample Doctor Appointment',
@@ -3072,7 +3158,7 @@ function testLoudAppointmentAlarm() {
     location: 'Calgary Clinic',
     leadLabel: '1h before — Alarm Test'
   });
-  toast('🔔 Playing loud appointment alarm (loops ~90s until Silenced)');
+  toast(dur === 0 ? '🔔 Playing loud alarm (until dismissed)' : `🔔 Playing loud alarm for ${dur}s (banner stays until dismissed)`);
 }
 
 function checkAppointmentAlarms() {
@@ -3490,6 +3576,100 @@ function getWalkRecommendation(wx, nowDt = new Date()) {
   };
 }
 
+/* --- Smart Evening Sleep Coach Banner (3:00 PM Onward — Replaces Morning Walk Coach!) --- */
+function getSleepRecommendation(hA, nowDt = new Date()) {
+  const hr = nowDt.getHours();
+  if (hr >= 6 && hr < 15) return null; // Daytime 6 AM – 3 PM shows Walk Coach instead
+  if (!hA) return null;
+
+  const debtRaw = hA.newestSleepRow ? hA.newestSleepRow.sleepDebt : null;
+  const debt = (debtRaw !== null && debtRaw !== undefined && !isNaN(debtRaw)) ? Number(debtRaw) : 0;
+  const lastSleep = hA.newestSleepRow ? hA.sleepVal(hA.newestSleepRow) : null;
+  let wk = hA.recent4Weeks && hA.recent4Weeks[0];
+  if (wk && wk.avgSleep === null && hA.recent4Weeks[1]) wk = hA.recent4Weeks[1];
+  const wkAvg = wk && wk.avgSleep !== null ? wk.avgSleep : lastSleep;
+  const wakeStr = hA.usualWake !== null ? uhFmtClock(hA.usualWake) : '7:00 AM';
+
+  const isLateAfter22 = (hr >= 22 || hr < 6);
+  const isVeryLate = (hr >= 23 && nowDt.getMinutes() >= 15) || hr < 6;
+
+  // Tier 1 — Recovery Priority (High Debt >= 2.5h OR Last Night < 6.5h OR Weekly Avg < 7.0h)
+  const isUrgent = debt >= 2.5 || (lastSleep !== null && lastSleep < 6.5) || (wkAvg !== null && wkAvg < 7.0);
+  // Tier 2 — Catch-Up Night (Moderate Debt 1.0–2.4h OR Last Night 6.5–7.2h OR Weekly Avg 7.0–7.5h)
+  const isCatchup = !isUrgent && (debt >= 1.0 || (lastSleep !== null && lastSleep < 7.3) || (wkAvg !== null && wkAvg < 7.5));
+
+  const statBits = [];
+  if (debt >= 0.5) statBits.push(`${debt.toFixed(1)}h debt`);
+  if (lastSleep !== null) statBits.push(`last night ${lastSleep.toFixed(1)}h`);
+  else if (wkAvg !== null) statBits.push(`avg ${wkAvg.toFixed(1)}h`);
+  const statStr = statBits.length ? ` (${statBits.join(' · ')})` : '';
+
+  if (isUrgent) {
+    if (isVeryLate) {
+      return {
+        type: 'sleep-urgent',
+        tag: 'Recovery Night',
+        icon: '🌙',
+        highlight: 'Head to bed now',
+        text: `— you're behind on sleep${statStr}. Every 30 min earlier tonight helps recovery.`
+      };
+    }
+    if (isLateAfter22) {
+      return {
+        type: 'sleep-urgent',
+        tag: 'Recovery Night',
+        icon: '🌙',
+        highlight: 'Bed by 10:30–11:00 PM',
+        text: `— still 1–2 hrs earlier than midnight${statStr}; wrap up screens soon.`
+      };
+    }
+    return {
+      type: 'sleep-urgent',
+      tag: 'Recovery Night',
+      icon: '🌙',
+      highlight: 'Target bed: 10:00 PM',
+      text: `(wind down 9:30 PM)${statStr} — beating midnight tonight erases most of your sleep gap.`
+    };
+  }
+
+  if (isCatchup) {
+    if (isVeryLate) {
+      return {
+        type: 'sleep-catchup',
+        tag: 'Sleep Coach',
+        icon: '🌙',
+        highlight: 'Wind down now',
+        text: `— lights out before midnight keeps your week steady${statStr}.`
+      };
+    }
+    return {
+      type: 'sleep-catchup',
+      tag: 'Early Night',
+      icon: '🌙',
+      highlight: 'Aim for bed: 10:30 PM',
+      text: `(screens off 10:00 PM)${statStr} — keeps you refreshed for your ~${wakeStr} wake.`
+    };
+  }
+
+  // Tier 3 — On Track (Low debt & avg >= 7.5h -> 11:00 PM is fine!)
+  if (isVeryLate) {
+    return {
+      type: 'sleep-good',
+      tag: 'Sleep On Track',
+      icon: '🌙',
+      highlight: 'Ready for bed soon',
+      text: `${wkAvg !== null ? `(avg ${wkAvg.toFixed(1)}h)` : ''} — lights out before midnight protects your streak.`
+    };
+  }
+  return {
+    type: 'sleep-good',
+    tag: 'Sleep On Track',
+    icon: '🌙',
+    highlight: '11:00 PM bedtime works tonight',
+    text: `${wkAvg !== null ? `(avg ${wkAvg.toFixed(1)}h)` : ''} — aim for 10:30 PM if you want an extra recovery buffer.`
+  };
+}
+
 /* ==================== SMART STEP MILESTONES + WORK-HOURS SEDENTARY BREAK ENGINE ==================== */
 
 const DEFAULT_MOVE_ALERTS = {
@@ -3505,7 +3685,8 @@ const DEFAULT_MOVE_ALERTS = {
   sedentaryMinSteps: 200,
   sedentaryCooldownMin: 60,
   pauseSedentaryAfterGoal: false,
-  soundMode: 'chime' // 'chime' | 'loud' | 'silent'
+  soundMode: 'chime', // 'chime' | 'loud' | 'silent'
+  soundDurationSec: 5 // 1 (single chime), 3, 5, 10, 15 sec
 };
 
 let moveAlertsCfg = (() => {
@@ -3581,6 +3762,39 @@ function getTodayStepSamples() {
     }
   } catch (e) {}
   return [];
+}
+
+let moveSoundInterval = null;
+let moveSoundStopTimeout = null;
+
+function stopMoveAlertSound() {
+  if (moveSoundInterval) { clearInterval(moveSoundInterval); moveSoundInterval = null; }
+  if (moveSoundStopTimeout) { clearTimeout(moveSoundStopTimeout); moveSoundStopTimeout = null; }
+}
+
+function startMoveAlertSound() {
+  stopMoveAlertSound();
+  const mode = moveAlertsCfg.soundMode || 'chime';
+  if (mode === 'silent') return;
+  const durSec = Math.max(1, Number(moveAlertsCfg.soundDurationSec ?? 5));
+  const playOne = (remSec) => {
+    if (mode === 'loud') playLoudAppointmentAlarmBurst(Math.min(2.0, remSec));
+    else playGentleWalkChime();
+  };
+  const stepMs = mode === 'loud' ? 2000 : 1400;
+  const startedAt = Date.now();
+  playOne(durSec);
+  if (durSec > (stepMs / 1000)) {
+    moveSoundInterval = setInterval(() => {
+      const rem = durSec - ((Date.now() - startedAt) / 1000);
+      if (!activeMoveAlert || rem <= 0.25) {
+        stopMoveAlertSound();
+        return;
+      }
+      playOne(rem);
+    }, stepMs);
+  }
+  moveSoundStopTimeout = setTimeout(() => stopMoveAlertSound(), durSec * 1000 + 80);
 }
 
 function playGentleWalkChime() {
@@ -3761,8 +3975,7 @@ function evaluateMovementAlerts(allowChime = true) {
   if (allowChime && activeMoveAlert && activeMoveAlert.key !== prevKey && moveAlertRuntime.lastChimedKey !== activeMoveAlert.key) {
     moveAlertRuntime.lastChimedKey = activeMoveAlert.key;
     saveMoveRuntime();
-    if (moveAlertsCfg.soundMode === 'loud') playLoudAppointmentAlarmBurst();
-    else if (moveAlertsCfg.soundMode === 'chime') playGentleWalkChime();
+    startMoveAlertSound();
   }
 }
 
@@ -3798,6 +4011,7 @@ function dismissMovementAlert() {
   else if (k === 'afternoon') moveAlertRuntime.dismissedAfternoon = true;
   else if (k === 'sedentary') moveAlertRuntime.sedentarySnoozeUntil = Date.now() + cdMin * 60 * 1000;
   saveMoveRuntime();
+  stopMoveAlertSound();
   activeMoveAlert = null;
   renderMovementAlertBanner();
 }
@@ -3805,6 +4019,7 @@ function dismissMovementAlert() {
 function snoozeSedentaryAlert(mins = 45) {
   moveAlertRuntime.sedentarySnoozeUntil = Date.now() + mins * 60 * 1000;
   saveMoveRuntime();
+  stopMoveAlertSound();
   activeMoveAlert = null;
   renderMovementAlertBanner();
   toast(`💤 Sitting reminder snoozed for ${mins} minutes`);
@@ -3813,6 +4028,7 @@ function snoozeSedentaryAlert(mins = 45) {
 function muteMovementAlertsToday() {
   moveAlertRuntime.mutedDate = formatYMD(todayMidnight());
   saveMoveRuntime();
+  stopMoveAlertSound();
   activeMoveAlert = null;
   renderMovementAlertBanner();
   toast('🔕 Step & sitting alerts muted for the rest of today');
@@ -3838,8 +4054,7 @@ function testMovementAlertBanner() {
     isMilestone: true
   };
   renderMovementAlertBanner();
-  if (moveAlertsCfg.soundMode === 'loud') playLoudAppointmentAlarmBurst();
-  else if (moveAlertsCfg.soundMode === 'chime') playGentleWalkChime();
+  startMoveAlertSound();
 }
 
 function testLongTimerRing() {
@@ -6188,14 +6403,35 @@ function renderNightDimOverlay() {
     </div>
   `;
 
-  // Walk Recommendation Strip (visible 6:00 AM – 3:00 PM)
+  // Dynamic Coach Strip: Morning Walk Coach (6:00 AM – 3:00 PM) -> Evening Sleep Coach (3:00 PM Onward)!
   const walkRec = getWalkRecommendation(wxData, now);
-  const walkStripHtml = walkRec ? `
-    <div class="aod-walk-strip ${walkRec.type}" onclick="event.stopPropagation();openWeatherModal()" style="cursor:pointer" title="Based on Calgary hourly weather & AQI — tap for full forecast">
-      <span>${walkRec.icon} ${esc(walkRec.text)}</span>
-      <span class="aod-fresh-ts">${wxData && wxData.fetchedAt ? 'Wx ' + esc(fmtFreshClock(wxData.fetchedAt)) : 'Until 3 PM'}</span>
-    </div>
-  ` : '';
+  const sleepRec = (!walkRec && !isGuest) ? getSleepRecommendation(hA, now) : null;
+  let walkStripHtml = '';
+  if (walkRec) {
+    const tagTxt = walkRec.type === 'outdoor' ? 'Outdoor Walk' : 'Walking Pad';
+    const partsWalk = String(walkRec.text).split('—');
+    const leadHi = partsWalk.length > 1 ? partsWalk[0].trim() : walkRec.text;
+    const tailRest = partsWalk.length > 1 ? (' — ' + partsWalk.slice(1).join('—').trim()) : '';
+    walkStripHtml = `
+      <div class="aod-walk-strip ${walkRec.type}" onclick="event.stopPropagation();openWeatherModal()" style="cursor:pointer" title="Based on Calgary hourly weather & AQI — tap for full forecast">
+        <div class="aod-coach-main">
+          <span class="aod-coach-tag">${walkRec.icon} ${tagTxt}</span>
+          <span><span class="aod-coach-hi">${esc(leadHi)}</span>${esc(tailRest)}</span>
+        </div>
+        <span class="aod-fresh-ts" style="color:rgba(241,245,249,0.78)">${wxData && wxData.fetchedAt ? 'Wx ' + esc(fmtFreshClock(wxData.fetchedAt)) : 'Until 3 PM'}</span>
+      </div>
+    `;
+  } else if (sleepRec) {
+    walkStripHtml = `
+      <div class="aod-walk-strip ${sleepRec.type}" onclick="wakeFromNightDim();uh.subTab='sleep';switchTab('health')" style="cursor:pointer" title="Personalized bedtime coach from your Fitbit sleep debt & recent nights — tap for Sleep dashboard">
+        <div class="aod-coach-main">
+          <span class="aod-coach-tag">${sleepRec.icon} ${esc(sleepRec.tag)}</span>
+          <span><span class="aod-coach-hi">${esc(sleepRec.highlight)}</span> ${esc(sleepRec.text)}</span>
+        </div>
+        <span class="aod-fresh-ts" style="color:rgba(241,245,249,0.78)">Sleep Coach ›</span>
+      </div>
+    `;
+  }
 
   // Prominent Illness Watch Alert Strip (only shown when illnessLevel >= 2 and not in Guest Mode!)
   const illnessStripHtml = (!isGuest && illLvl >= 2) ? `
@@ -10305,10 +10541,17 @@ function renderUhTargets(A) {
           <div class="small muted">Choose chime volume &amp; whether sitting breaks pause after hitting your daily step goal</div>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <select onchange="moveAlertsCfg.soundMode=this.value;saveMoveAlertsCfg();render()" class="uh-range-sel" style="min-height:30px;font-size:12px">
+          <select onchange="moveAlertsCfg.soundMode=this.value;saveMoveAlertsCfg();render()" class="uh-range-sel" style="min-height:30px;font-size:12px" title="Walking & sitting reminder sound style">
             <option value="chime" ${moveAlertsCfg.soundMode==='chime'?'selected':''}>🔔 Gentle Chime</option>
             <option value="loud" ${moveAlertsCfg.soundMode==='loud'?'selected':''}>🔊 Loud Alert</option>
             <option value="silent" ${moveAlertsCfg.soundMode==='silent'?'selected':''}>🔕 Silent Banner Only</option>
+          </select>
+          <select onchange="moveAlertsCfg.soundDurationSec=Number(this.value);saveMoveAlertsCfg();render()" class="uh-range-sel" style="min-height:30px;font-size:12px" title="How long walking & sitting alert sound plays before stopping automatically">
+            <option value="1" ${Number(moveAlertsCfg.soundDurationSec ?? 5)===1?'selected':''}>1 chime (~1s)</option>
+            <option value="3" ${Number(moveAlertsCfg.soundDurationSec ?? 5)===3?'selected':''}>3 sec</option>
+            <option value="5" ${Number(moveAlertsCfg.soundDurationSec ?? 5)===5?'selected':''}>5 sec (Default)</option>
+            <option value="10" ${Number(moveAlertsCfg.soundDurationSec ?? 5)===10?'selected':''}>10 sec</option>
+            <option value="15" ${Number(moveAlertsCfg.soundDurationSec ?? 5)===15?'selected':''}>15 sec</option>
           </select>
           <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer">
             <button class="switch ${moveAlertsCfg.pauseSedentaryAfterGoal ? 'on' : ''}" onclick="moveAlertsCfg.pauseSedentaryAfterGoal=!moveAlertsCfg.pauseSedentaryAfterGoal;saveMoveAlertsCfg();render()"></button>
@@ -12316,7 +12559,7 @@ function renderMoreTab() {
         <div class="mobile-hub-tile" onclick="enterNightDim(true)"><span class="ico">🌙</span><span>Wall Display</span></div>
       </div>
 
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px"><h1 class="page-title" style="margin:0">Settings &amp; Cook Log</h1><span class="badge">v38</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px"><h1 class="page-title" style="margin:0">Settings &amp; Cook Log</h1><span class="badge">v39</span></div>
 
       <div class="card" style="margin-bottom:14px">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
@@ -12994,8 +13237,19 @@ function renderCalendarTab() {
             <option value="1440" ${apptAlarmRules.defaultMins[0]===1440?'selected':''}>24 hours before</option>
           </select>
         </div>
+        <div class="row-wrap small">
+          <span class="muted" style="font-weight:700">Sound length:</span>
+          <select onchange="apptAlarmDevCfg.ringDurationSec=Number(this.value);saveApptAlarmDevCfg();toast(Number(this.value)===0?'🔔 Calendar alarm will ring until dismissed':'🔔 Calendar alarm sound set to '+this.value+' sec');render()" style="padding:5px 9px;border-radius:9px;border:1px solid rgba(0,0,0,0.14);background:#fff;font-size:13px;font-weight:700">
+            <option value="3" ${Number(apptAlarmDevCfg.ringDurationSec ?? 5)===3?'selected':''}>3 seconds</option>
+            <option value="5" ${Number(apptAlarmDevCfg.ringDurationSec ?? 5)===5?'selected':''}>5 seconds (Default)</option>
+            <option value="10" ${Number(apptAlarmDevCfg.ringDurationSec ?? 5)===10?'selected':''}>10 seconds</option>
+            <option value="15" ${Number(apptAlarmDevCfg.ringDurationSec ?? 5)===15?'selected':''}>15 seconds</option>
+            <option value="30" ${Number(apptAlarmDevCfg.ringDurationSec ?? 5)===30?'selected':''}>30 seconds</option>
+            <option value="0" ${Number(apptAlarmDevCfg.ringDurationSec ?? 5)===0?'selected':''}>Until dismissed (~90s)</option>
+          </select>
+        </div>
       </div>
-      <button class="btn btn-light btn-xs" onclick="testLoudAppointmentAlarm()">🔔 Test Loud Alarm</button>
+      <button class="btn btn-light btn-xs" onclick="testLoudAppointmentAlarm()">🔔 Test Alarm</button>
     </div>
     <div class="gcal-layout">
       <div class="gcal-cal-card">
