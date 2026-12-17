@@ -2596,7 +2596,269 @@
     }
     .font-opt-name { font-size: 14px; font-weight: 800; line-height: 1.2; }
     .font-opt-sample { font-size: 11.5px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
-  </style>  </style>
+
+    /* ==================== v40: DAILY FLOW AOD (COLOR-CODED TIME-OF-DAY ROUTINES + HOME RESET) ==================== */
+    .aod-mode-switch {
+      display: inline-flex; align-items: center;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 12px;
+      padding: 3px; gap: 3px;
+      flex-shrink: 0;
+    }
+    .aod-mode-switch button {
+      border: none; background: transparent; color: #94a3b8;
+      padding: 6px 12px; border-radius: 9px;
+      font-size: 12.5px; font-weight: 800; cursor: pointer;
+      white-space: nowrap; transition: background 0.16s, color 0.16s, box-shadow 0.16s;
+    }
+    .aod-mode-switch button:hover { color: #e2e8f0; }
+    .aod-mode-switch button.active {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+      box-shadow: 0 3px 12px rgba(37, 99, 235, 0.45);
+    }
+    .aod-hero-controls {
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    @media (max-width: 900px) {
+      .aod-hero-controls { justify-content: center; flex-wrap: wrap; }
+    }
+
+    .df-grid {
+      flex: 1 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      min-width: 0;
+    }
+    @media (max-width: 860px) {
+      .df-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Color-Coded Atmospheric Family Routines Panel (Morning / Afternoon / Evening / Night) */
+    .df-routines-panel {
+      position: relative;
+      border-radius: 20px;
+      padding: 13px 15px 15px;
+      overflow: hidden;
+      min-width: 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.36);
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .df-routines-panel.tod-morning {
+      background: radial-gradient(circle at 88% 8%, rgba(251, 191, 36, 0.24) 0%, rgba(245, 158, 11, 0.10) 28%, rgba(14, 24, 42, 0.96) 72%),
+                  linear-gradient(160deg, #1b2234 0%, #101829 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.14), 0 10px 28px rgba(0, 0, 0, 0.36);
+    }
+    .df-routines-panel.tod-afternoon {
+      background: radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.25) 0%, rgba(14, 165, 233, 0.10) 30%, rgba(13, 24, 40, 0.96) 72%),
+                  linear-gradient(160deg, #12253a 0%, #0d1727 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.48);
+      box-shadow: 0 0 28px rgba(14, 165, 233, 0.14), 0 10px 28px rgba(0, 0, 0, 0.36);
+    }
+    .df-routines-panel.tod-evening {
+      background: radial-gradient(circle at 88% 8%, rgba(251, 113, 133, 0.22) 0%, rgba(249, 115, 22, 0.12) 30%, rgba(22, 18, 36, 0.96) 72%),
+                  linear-gradient(160deg, #271a2d 0%, #131425 100%);
+      border: 1.5px solid rgba(251, 146, 60, 0.48);
+      box-shadow: 0 0 28px rgba(249, 115, 22, 0.15), 0 10px 28px rgba(0, 0, 0, 0.36);
+    }
+    .df-routines-panel.tod-night {
+      background: radial-gradient(circle at 88% 8%, rgba(129, 140, 248, 0.24) 0%, rgba(99, 102, 241, 0.10) 30%, rgba(12, 15, 30, 0.97) 72%),
+                  linear-gradient(160deg, #141730 0%, #0a0d1c 100%);
+      border: 1.5px solid rgba(129, 140, 248, 0.48);
+      box-shadow: 0 0 28px rgba(99, 102, 241, 0.16), 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .df-sky-watermark {
+      position: absolute;
+      top: -6px; right: 12px;
+      width: 150px; height: 96px;
+      pointer-events: none;
+      opacity: 0.34;
+      z-index: 0;
+    }
+    .df-routines-panel > *:not(.df-sky-watermark) { position: relative; z-index: 1; }
+
+    .df-tod-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .df-tod-pills {
+      display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap;
+      background: rgba(8, 12, 22, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px; padding: 3px;
+    }
+    .df-tod-btn {
+      border: 1px solid transparent; background: transparent; color: #94a3b8;
+      padding: 5px 11px; border-radius: 9px;
+      font-size: 12.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      white-space: nowrap; transition: all 0.16s;
+    }
+    .df-tod-btn:hover { color: #f1f5f9; background: rgba(255,255,255,0.06); }
+    .df-tod-btn.active.slot-morning   { background: linear-gradient(135deg, #d97706, #f59e0b); color: #fff; box-shadow: 0 2px 12px rgba(245,158,11,0.45); }
+    .df-tod-btn.active.slot-afternoon { background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff; box-shadow: 0 2px 12px rgba(14,165,233,0.45); }
+    .df-tod-btn.active.slot-evening   { background: linear-gradient(135deg, #ea580c, #f43f5e); color: #fff; box-shadow: 0 2px 12px rgba(249,115,22,0.45); }
+    .df-tod-btn.active.slot-night     { background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff; box-shadow: 0 2px 12px rgba(99,102,241,0.48); }
+    .df-tod-cnt {
+      font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+      background: rgba(255,255,255,0.12); color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+    .df-tod-btn.active .df-tod-cnt { background: rgba(0,0,0,0.24); color: #fff; }
+    .df-tod-cnt.all-done { background: rgba(16,185,129,0.25); color: #6ee7b7; }
+    .df-tod-btn.active .df-tod-cnt.all-done { background: rgba(6,78,59,0.55); color: #a7f3d0; }
+
+    /* 3 Family Member Routine Columns */
+    .df-people-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .df-people-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .df-person-card {
+      background: rgba(12, 16, 28, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2px solid rgba(148, 163, 184, 0.22);
+      border-radius: 17px;
+      padding: 11px 11px 12px;
+      display: flex; flex-direction: column; gap: 8px;
+      min-width: 0;
+      transition: border-color 0.22s, box-shadow 0.22s;
+    }
+    .df-person-card.st-green {
+      border-color: rgba(52, 211, 153, 0.92);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.22), 0 0 22px rgba(16, 185, 129, 0.34), inset 0 0 16px rgba(52, 211, 153, 0.13);
+    }
+    .df-person-card.st-amber {
+      border-color: rgba(251, 191, 36, 0.88);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.2), 0 0 20px rgba(245, 158, 11, 0.28), inset 0 0 14px rgba(251, 191, 36, 0.1);
+    }
+    .df-person-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .df-person-name {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 16px; font-weight: 800; color: #f8fafc;
+    }
+    .df-person-av {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 800; color: #fff; flex-shrink: 0;
+    }
+    .df-prog-pill {
+      font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      background: rgba(251, 191, 36, 0.16); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+    .df-prog-pill.done {
+      background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.52);
+    }
+
+    /* Tappable Routine & Cleaning Checkboxes */
+    .df-item-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(30, 41, 59, 0.56);
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 10px 11px;
+      color: #f1f5f9;
+      font-size: 13.5px; font-weight: 700; line-height: 1.25;
+      display: flex; align-items: center; gap: 9px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+    .df-item-btn:active { transform: scale(0.985); }
+    .df-item-btn:hover { background: rgba(51, 65, 85, 0.65); border-color: rgba(148, 163, 184, 0.38); }
+    .df-item-btn.done {
+      background: rgba(6, 78, 59, 0.44);
+      border-color: rgba(52, 211, 153, 0.65);
+      color: #d1fae5;
+    }
+    .df-item-btn.done .df-item-txt {
+      text-decoration: line-through;
+      opacity: 0.78;
+    }
+    /* Kid-Friendly Oversized Buttons for Nael */
+    .df-item-btn.kid-btn {
+      padding: 12px 12px;
+      font-size: 15px;
+    }
+    .df-item-btn.kid-btn .df-item-ico { font-size: 21px; }
+    .df-chk {
+      width: 21px; height: 21px; border-radius: 6px; flex-shrink: 0;
+      border: 2px solid rgba(148, 163, 184, 0.58);
+      background: rgba(15, 23, 42, 0.55);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 900; color: #fff;
+    }
+    .df-item-btn.done .df-chk {
+      background: #22c55e;
+      border-color: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.45);
+    }
+    .df-item-ico { font-size: 16px; line-height: 1; flex-shrink: 0; }
+    .df-item-txt { flex: 1; min-width: 0; }
+
+    /* Right Panel: Today's Home Reset Card */
+    .df-home-card {
+      background: linear-gradient(180deg, rgba(18, 24, 38, 0.96) 0%, rgba(12, 16, 26, 0.97) 100%);
+      border: 2px solid rgba(251, 191, 36, 0.85);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.2), 0 0 22px rgba(245, 158, 11, 0.28), inset 0 0 16px rgba(251, 191, 36, 0.1);
+      border-radius: 20px;
+      padding: 13px 14px 14px;
+      display: flex; flex-direction: column; gap: 10px;
+      min-width: 0;
+    }
+    .df-home-card.st-green {
+      border-color: rgba(52, 211, 153, 0.92);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.22), 0 0 22px rgba(16, 185, 129, 0.34), inset 0 0 16px rgba(52, 211, 153, 0.13);
+    }
+    .df-sec-lbl {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #94a3b8; margin-bottom: 5px;
+    }
+    .df-zone-box {
+      background: rgba(37, 99, 235, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 14px;
+      padding: 9px 10px;
+    }
+    .df-zone-box.done {
+      background: rgba(6, 78, 59, 0.28);
+      border-color: rgba(52, 211, 153, 0.55);
+    }
+    .df-rule-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 13px;
+      padding: 9px 11px;
+      font-size: 12px; color: #cbd5e1; line-height: 1.38;
+    }
+    .df-pill-link {
+      color: #fde68a; background: rgba(245, 158, 11, 0.2); border-color: rgba(251, 191, 36, 0.44);
+      cursor: pointer;
+    }
+    .df-pill-link.all-done {
+      color: #86efac; background: rgba(16, 185, 129, 0.2); border-color: rgba(52, 211, 153, 0.45);
+    }
+    .df-edit-row {
+      display: flex; align-items: center; gap: 7px;
+      padding: 7px 9px; border-radius: 11px;
+      background: #f8f8f5; border: 1px solid var(--soft-border);
+      margin-bottom: 6px;
+    }
+  </style>
 </head>
 <body>
 
@@ -2739,7 +3001,9 @@ let ui = {
   quoteOffset: 0,
   aodHealthMode: 'week', // 'week' (Mon-Fri avg) | 'month' (current month avg)
   shopStoreFilter: 'All',
-  guestMode: false
+  guestMode: false,
+  aodScreen: 'command', // 'command' | 'dailyflow'
+  dfSlotOverride: null  // null = auto by clock, or 'morning' | 'afternoon' | 'evening' | 'night'
 };
 
 let audioCtx = null;
@@ -3543,7 +3807,9 @@ function getWalkRecommendation(wx, nowDt = new Date()) {
     if (curFlC !== null && curFlC < -10) {
       return { type: 'indoor', icon: '🏃', text: `Walk indoors on your treadmill today — feels like ${Math.round(wx.feelsLike ?? wx.temp)}${uTemp} outside.` };
     }
-    return { type: 'outdoor', icon: '🚶', text: `Good conditions for an outdoor walk (${Math.round(wx.temp)}${uTemp}, ${weatherCodeToMeta(wx.code, 1).desc}).` };
+    const fbUv = Math.max(Number(wx.uv) || 0, Number(wx.uvMax) || 0);
+    const fbSpf = fbUv > 1 ? ` · 🧴 UV ${Math.round(fbUv)} — wear sunscreen!` : '';
+    return { type: 'outdoor', icon: '🚶', uvWarn: fbUv > 1, text: `Good conditions for an outdoor walk (${Math.round(wx.temp)}${uTemp}, ${weatherCodeToMeta(wx.code, 1).desc})${fbSpf}.` };
   }
 
   const fmtHr = h24 => {
@@ -3568,12 +3834,30 @@ function getWalkRecommendation(wx, nowDt = new Date()) {
     };
   }
 
+  const bestUvRaw = (best.h.uv !== null && best.h.uv !== undefined)
+    ? Number(best.h.uv)
+    : (typeof wx.uvMax === 'number' ? Number(wx.uvMax) : (typeof wx.uv === 'number' ? Number(wx.uv) : 0));
+  const spfNote = bestUvRaw > 1 ? ` · 🧴 UV ${Math.round(bestUvRaw)} — wear sunscreen!` : '';
   const bundleNote = (best.flC !== null && best.flC < 0) ? ' (bundle up)' : '';
   return {
     type: 'outdoor',
     icon: '🚶',
-    text: `Best outdoor walk: ${fmtHr(best.hh)}–${fmtHr(best.hh + 1)} (${dispTemp}${uTemp}, ${desc}, ${dispWind} ${uWind})${bundleNote} · or walking pad anytime.`
+    uvWarn: bestUvRaw > 1,
+    text: `Best outdoor walk: ${fmtHr(best.hh)}–${fmtHr(best.hh + 1)} (${dispTemp}${uTemp}, ${desc}, ${dispWind} ${uWind})${bundleNote}${spfNote}`
   };
+}
+
+function getCurrentSunscreenReminderText(wx) {
+  if (!wx) return '';
+  const curHr = new Date().getHours();
+  if (curHr < 7 || curHr >= 19) return '';
+  const curUv = (typeof wx.uv === 'number' && !isNaN(wx.uv)) ? wx.uv : 0;
+  const maxUv = (typeof wx.uvMax === 'number' && !isNaN(wx.uvMax)) ? wx.uvMax : 0;
+  const effUv = curUv > 1 ? curUv : (curHr < 16 && maxUv > 1 ? maxUv : 0);
+  if (effUv > 1) {
+    return ` 🧴 UV ${Math.round(effUv)} outside — apply sunscreen if walking outdoors!`;
+  }
+  return '';
 }
 
 /* --- Smart Evening Sleep Coach Banner (3:00 PM Onward — Replaces Morning Walk Coach!) --- */
@@ -3967,6 +4251,12 @@ function evaluateMovementAlerts(allowChime = true) {
     nextAlert = milestoneAlert || sedAlert;
   }
 
+  if (nextAlert) {
+    const spfCue = getCurrentSunscreenReminderText(wxData);
+    if (spfCue && !nextAlert.subtitle.includes('sunscreen')) {
+      nextAlert.subtitle = `${nextAlert.subtitle}${spfCue}`;
+    }
+  }
   const prevKey = activeMoveAlert ? activeMoveAlert.key : '';
   activeMoveAlert = nextAlert;
   renderMovementAlertBanner();
@@ -4308,7 +4598,7 @@ function updateLiveClockDisplay() {
 async function fetchWeather(showToastMsg = false) {
   try {
     const unitParam = wxCfg.unit === 'F' ? '&temperature_unit=fahrenheit&wind_speed_unit=mph' : '';
-    const fcUrl = `https://api.open-meteo.com/v1/forecast?latitude=${wxCfg.lat}&longitude=${wxCfg.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,surface_pressure,uv_index&hourly=temperature_2m,apparent_temperature,weather_code,precipitation_probability,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max&timezone=auto&forecast_days=7${unitParam}`;
+    const fcUrl = `https://api.open-meteo.com/v1/forecast?latitude=${wxCfg.lat}&longitude=${wxCfg.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,surface_pressure,uv_index&hourly=temperature_2m,apparent_temperature,weather_code,precipitation_probability,wind_speed_10m,uv_index,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max&timezone=auto&forecast_days=7${unitParam}`;
     const aqUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${wxCfg.lat}&longitude=${wxCfg.lon}&current=us_aqi,pm2_5,pm10&timezone=auto`;
 
     const [fcRes, aqRes] = await Promise.all([
@@ -4332,6 +4622,7 @@ async function fetchWeather(showToastMsg = false) {
           temp: json.hourly.temperature_2m[i],
           feelsLike: json.hourly.apparent_temperature ? json.hourly.apparent_temperature[i] : json.hourly.temperature_2m[i],
           wind: json.hourly.wind_speed_10m ? json.hourly.wind_speed_10m[i] : null,
+          uv: json.hourly.uv_index ? json.hourly.uv_index[i] : null,
           code: json.hourly.weather_code[i],
           pop: json.hourly.precipitation_probability ? json.hourly.precipitation_probability[i] : 0,
           isDay: json.hourly.is_day ? json.hourly.is_day[i] : 1
@@ -5687,6 +5978,589 @@ function renderExpenseTachometerSVG(exp) {
   `;
 }
 
+/* ==================== FAMILY ROUTINES & HOME CLEANING SCHEDULE (SYNCED TO GOOGLE SHEET + DRIVE BACKUP) ==================== */
+
+const DF_TIME_SLOTS = [
+  { id: 'morning',   label: 'Morning',   ico: '🌅', hours: '5 AM – 12 PM' },
+  { id: 'afternoon', label: 'Afternoon', ico: '☀️', hours: '12 PM – 5 PM' },
+  { id: 'evening',   label: 'Evening',   ico: '🌇', hours: '5 PM – 8:30 PM' },
+  { id: 'night',     label: 'Night',     ico: '🌙', hours: '8:30 PM – Late' }
+];
+
+const DF_PEOPLE = [
+  { id: 'Umair', av: '👨', bg: 'linear-gradient(135deg,#0284c7,#2563eb)', isKid: false },
+  { id: 'Maham', av: '👩', bg: 'linear-gradient(135deg,#db2777,#9333ea)', isKid: false },
+  { id: 'Nael',  av: '👶', bg: 'linear-gradient(135deg,#f59e0b,#ea580c)', isKid: true }
+];
+
+const DF_MONTHLY_ZONES = [
+  { rule: '1-5',   minD: 1,  maxD: 5,  label: 'Days 1–5' },
+  { rule: '6-10',  minD: 6,  maxD: 10, label: 'Days 6–10' },
+  { rule: '11-15', minD: 11, maxD: 15, label: 'Days 11–15' },
+  { rule: '16-20', minD: 16, maxD: 20, label: 'Days 16–20' },
+  { rule: '21-25', minD: 21, maxD: 25, label: 'Days 21–25' },
+  { rule: '26-31', minD: 26, maxD: 31, label: 'Days 26–31' }
+];
+
+function getDefaultRoutinesData() {
+  const list = [
+    // --- UMAIR (Skincare, Hydration, Health & Sleep) ---
+    { item_id: 'u_m1', section: 'routine', person: 'Umair', time_slot: 'morning', day_rule: '', icon: '💧', title: 'Drink 1 glass of water' },
+    { item_id: 'u_m2', section: 'routine', person: 'Umair', time_slot: 'morning', day_rule: '', icon: '🧼', title: 'Cetaphil face wash' },
+    { item_id: 'u_m3', section: 'routine', person: 'Umair', time_slot: 'morning', day_rule: '', icon: '🧴', title: 'La Roche-Posay moisturizer' },
+    { item_id: 'u_m4', section: 'routine', person: 'Umair', time_slot: 'morning', day_rule: '', icon: '☀️', title: 'Apply SPF 50+ sunscreen' },
+    { item_id: 'u_m5', section: 'routine', person: 'Umair', time_slot: 'morning', day_rule: '', icon: '💊', title: 'Daily vitamins' },
+
+    { item_id: 'u_a1', section: 'routine', person: 'Umair', time_slot: 'afternoon', day_rule: '', icon: '🚶', title: 'Midday stretch & quick walk' },
+    { item_id: 'u_a2', section: 'routine', person: 'Umair', time_slot: 'afternoon', day_rule: '', icon: '💧', title: 'Refill water bottle' },
+
+    { item_id: 'u_e1', section: 'routine', person: 'Umair', time_slot: 'evening', day_rule: '', icon: '🏋️', title: 'Workout / walking pad session' },
+    { item_id: 'u_e2', section: 'routine', person: 'Umair', time_slot: 'evening', day_rule: '', icon: '🥗', title: 'Balanced dinner & hydrate' },
+
+    { item_id: 'u_n1', section: 'routine', person: 'Umair', time_slot: 'night', day_rule: '', icon: '🧼', title: 'Wash face (cleanser)' },
+    { item_id: 'u_n2', section: 'routine', person: 'Umair', time_slot: 'night', day_rule: '', icon: '✨', title: 'Retinol + hyaluronic acid' },
+    { item_id: 'u_n3', section: 'routine', person: 'Umair', time_slot: 'night', day_rule: '', icon: '🌙', title: 'Screens off & wind down early' },
+
+    // --- MAHAM (Skincare, Wellness & Daily Essentials — Customizable) ---
+    { item_id: 'm_m1', section: 'routine', person: 'Maham', time_slot: 'morning', day_rule: '', icon: '💧', title: 'Morning water & tea' },
+    { item_id: 'm_m2', section: 'routine', person: 'Maham', time_slot: 'morning', day_rule: '', icon: '🧼', title: 'Gentle cleanser & moisturizer' },
+    { item_id: 'm_m3', section: 'routine', person: 'Maham', time_slot: 'morning', day_rule: '', icon: '☀️', title: 'Apply daily sunscreen' },
+    { item_id: 'm_m4', section: 'routine', person: 'Maham', time_slot: 'morning', day_rule: '', icon: '💊', title: 'Daily vitamins' },
+
+    { item_id: 'm_a1', section: 'routine', person: 'Maham', time_slot: 'afternoon', day_rule: '', icon: '💧', title: 'Hydration & stretch break' },
+    { item_id: 'm_a2', section: 'routine', person: 'Maham', time_slot: 'afternoon', day_rule: '', icon: '🍎', title: 'Healthy afternoon snack' },
+
+    { item_id: 'm_e1', section: 'routine', person: 'Maham', time_slot: 'evening', day_rule: '', icon: '🚶', title: 'Light walk or relax time' },
+    { item_id: 'm_e2', section: 'routine', person: 'Maham', time_slot: 'evening', day_rule: '', icon: '🍵', title: 'Evening tea & unwind' },
+
+    { item_id: 'm_n1', section: 'routine', person: 'Maham', time_slot: 'night', day_rule: '', icon: '🧼', title: 'Evening cleanser & skincare' },
+    { item_id: 'm_n2', section: 'routine', person: 'Maham', time_slot: 'night', day_rule: '', icon: '👜', title: 'Prep essentials for tomorrow' },
+    { item_id: 'm_n3', section: 'routine', person: 'Maham', time_slot: 'night', day_rule: '', icon: '🌙', title: 'Wind down & early rest' },
+
+    // --- NAEL (2-Year-Old Kid-Friendly Icon Routine) ---
+    { item_id: 'n_m1', section: 'routine', person: 'Nael', time_slot: 'morning', day_rule: '', icon: '🪥', title: 'Brush teeth' },
+    { item_id: 'n_m2', section: 'routine', person: 'Nael', time_slot: 'morning', day_rule: '', icon: '🥛', title: 'Warm milk & breakfast' },
+    { item_id: 'n_m3', section: 'routine', person: 'Nael', time_slot: 'morning', day_rule: '', icon: '👕', title: 'Get dressed' },
+    { item_id: 'n_m4', section: 'routine', person: 'Nael', time_slot: 'morning', day_rule: '', icon: '🧴', title: 'Baby lotion' },
+
+    { item_id: 'n_a1', section: 'routine', person: 'Nael', time_slot: 'afternoon', day_rule: '', icon: '🍎', title: 'Fruit snack & water' },
+    { item_id: 'n_a2', section: 'routine', person: 'Nael', time_slot: 'afternoon', day_rule: '', icon: '😴', title: 'Afternoon nap / quiet time' },
+
+    { item_id: 'n_e1', section: 'routine', person: 'Nael', time_slot: 'evening', day_rule: '', icon: '🧸', title: 'Tidy up toys' },
+    { item_id: 'n_e2', section: 'routine', person: 'Nael', time_slot: 'evening', day_rule: '', icon: '🍽️', title: 'Dinner time' },
+
+    { item_id: 'n_n1', section: 'routine', person: 'Nael', time_slot: 'night', day_rule: '', icon: '🛁', title: 'Warm bath' },
+    { item_id: 'n_n2', section: 'routine', person: 'Nael', time_slot: 'night', day_rule: '', icon: '🪥', title: 'Brush teeth' },
+    { item_id: 'n_n3', section: 'routine', person: 'Nael', time_slot: 'night', day_rule: '', icon: '📖', title: 'Story time' },
+    { item_id: 'n_n4', section: 'routine', person: 'Nael', time_slot: 'night', day_rule: '', icon: '🌙', title: 'Bedtime' },
+
+    // --- HOME CLEANING: DAILY RESET (Morning & Night from your Home Cleaning Schedule) ---
+    { item_id: 'cd_m1', section: 'cleaning_daily', person: 'Home', time_slot: 'morning', day_rule: '', icon: '🤖', title: 'Quick floor check before vacuum' },
+    { item_id: 'cd_n1', section: 'cleaning_daily', person: 'Home', time_slot: 'night', day_rule: '', icon: '🗑️', title: 'Dustbin & diaper out' },
+    { item_id: 'cd_n2', section: 'cleaning_daily', person: 'Home', time_slot: 'night', day_rule: '', icon: '🧺', title: 'Clothes laundry put away' },
+    { item_id: 'cd_n3', section: 'cleaning_daily', person: 'Home', time_slot: 'night', day_rule: '', icon: '⏱️', title: '10-minute whole home reset' },
+    { item_id: 'cd_n4', section: 'cleaning_daily', person: 'Home', time_slot: 'night', day_rule: '', icon: '🧸', title: 'Baby toys put away' },
+
+    // --- HOME CLEANING: WEEKLY SCHEDULE (Mon–Sun) ---
+    { item_id: 'cw_mon1', section: 'cleaning_weekly', person: 'Home', time_slot: 'any', day_rule: 'Mon', icon: '🛁', title: 'Deep bathroom clean' },
+    { item_id: 'cw_mon2', section: 'cleaning_weekly', person: 'Home', time_slot: 'any', day_rule: 'Mon', icon: '🧺', title: 'Laundry' },
+    { item_id: 'cw_tue1', section: 'cleaning_weekly', person: 'Home', time_slot: 'any', day_rule: 'Tue', icon: '🍳', title: 'Kitchen clean' },
+    { item_id: 'cw_tue2', section: 'cleaning_weekly', person: 'Home', time_slot: 'any', day_rule: 'Tue', icon: '🖥️', title: 'Computer table' },
+    { item_id: 'cw_wed1', section: 'cleaning_weekly', person: 'Home', time_slot: 'any', day_rule: 'Wed', icon: '🛏️', title: 'Bedroom clean' },
+    { item_id: 'cw_wed2', section: 'cleaning_weekly', person: 'Home', time_slot: 'any', day_rule: 'Wed', icon: '🛌', title: 'Change bedsheet' },
+    { item_id: 'cw_thu1', section: 'cleaning_weekly', person: 'Home', time_slot: 'any', day_rule: 'Thu', icon: '🛁', title: 'Bathroom clean' },
+    { item_id: 'cw_thu2', section: 'cleaning_weekly', person: 'Home', time_slot: 'any', day_rule: 'Thu', icon: '🖥️', title: 'Computer table' },
+    { item_id: 'cw_fri1', section: 'cleaning_weekly', person: 'Home', time_slot: 'any', day_rule: 'Fri', icon: '🍳', title: 'Kitchen clean' },
+    { item_id: 'cw_fri2', section: 'cleaning_weekly', person: 'Home', time_slot: 'any', day_rule: 'Fri', icon: '📺', title: 'Dust TV table & lamp' },
+    { item_id: 'cw_sat1', section: 'cleaning_weekly', person: 'Home', time_slot: 'any', day_rule: 'Sat', icon: '🧹', title: 'Deep clean + vacuum' },
+    { item_id: 'cw_sat2', section: 'cleaning_weekly', person: 'Home', time_slot: 'any', day_rule: 'Sat', icon: '🪞', title: 'Pantry mirror' },
+    { item_id: 'cw_sat3', section: 'cleaning_weekly', person: 'Home', time_slot: 'any', day_rule: 'Sat', icon: '🪣', title: 'Mop floors' },
+    { item_id: 'cw_sun1', section: 'cleaning_weekly', person: 'Home', time_slot: 'any', day_rule: 'Sun', icon: '🌳', title: 'Outside area' },
+    { item_id: 'cw_sun2', section: 'cleaning_weekly', person: 'Home', time_slot: 'any', day_rule: 'Sun', icon: '🧊', title: 'Fridge clean & check' },
+
+    // --- HOME CLEANING: MONTHLY / 30-DAY ROTATION (Check once per 5-day block!) ---
+    { item_id: 'cm_1', section: 'cleaning_monthly', person: 'Home', time_slot: 'any', day_rule: '1-5',   icon: '📦', title: 'Organize Store' },
+    { item_id: 'cm_2', section: 'cleaning_monthly', person: 'Home', time_slot: 'any', day_rule: '6-10',  icon: '🥫', title: 'Organize Pantry' },
+    { item_id: 'cm_3', section: 'cleaning_monthly', person: 'Home', time_slot: 'any', day_rule: '11-15', icon: '🛋️', title: 'Clean Sofa & Carpet' },
+    { item_id: 'cm_4', section: 'cleaning_monthly', person: 'Home', time_slot: 'any', day_rule: '16-20', icon: '👟', title: 'Organize Shoes Store' },
+    { item_id: 'cm_5', section: 'cleaning_monthly', person: 'Home', time_slot: 'any', day_rule: '21-25', icon: '👔', title: 'Organize Clothing Cupboard' },
+    { item_id: 'cm_6', section: 'cleaning_monthly', person: 'Home', time_slot: 'any', day_rule: '26-31', icon: '🚗', title: 'Car Clean or Other Cleaning' }
+  ];
+  return list.map((x, i) => ({ ...x, sort_order: i + 1 }));
+}
+
+function hydrateRoutinesFromState(incomingRoutines, incomingTicks) {
+  let list = Array.isArray(incomingRoutines) && incomingRoutines.length ? incomingRoutines : null;
+  if (!list && state.settings && state.settings.routines_json) {
+    try {
+      const p = JSON.parse(state.settings.routines_json);
+      if (Array.isArray(p) && p.length) list = p;
+    } catch (e) {}
+  }
+  if (!list || !list.length) list = getDefaultRoutinesData();
+
+  let ticks = (incomingTicks && typeof incomingTicks === 'object' && Object.keys(incomingTicks).length)
+    ? { ...incomingTicks }
+    : (state.routineTicks && typeof state.routineTicks === 'object' ? { ...state.routineTicks } : {});
+  if (!Object.keys(ticks).length && state.settings && state.settings.routine_ticks_json) {
+    try {
+      const pt = JSON.parse(state.settings.routine_ticks_json);
+      if (pt && typeof pt === 'object') ticks = pt;
+    } catch (e) {}
+  }
+  return { routines: list, routineTicks: ticks };
+}
+
+function getActiveRoutinesList() {
+  if (!Array.isArray(state.routines) || !state.routines.length) {
+    state.routines = getDefaultRoutinesData();
+  }
+  return state.routines;
+}
+
+function getCurrentTimeOfDaySlot(nowDt = new Date()) {
+  const mins = nowDt.getHours() * 60 + nowDt.getMinutes();
+  if (mins >= 5 * 60 && mins < 12 * 60) return 'morning';
+  if (mins >= 12 * 60 && mins < 17 * 60) return 'afternoon';
+  if (mins >= 17 * 60 && mins < 20 * 60 + 30) return 'evening';
+  return 'night';
+}
+
+function getActiveMonthlyZoneObj(dt = todayMidnight()) {
+  const dom = dt.getDate();
+  return DF_MONTHLY_ZONES.find(z => dom >= z.minD && dom <= z.maxD) || DF_MONTHLY_ZONES[DF_MONTHLY_ZONES.length - 1];
+}
+
+function getRoutineTickPeriodKey(item, todayYmd, nowDt = todayMidnight()) {
+  if (item.section === 'cleaning_monthly') {
+    const ym = todayYmd.slice(0, 7);
+    const rule = item.day_rule || getActiveMonthlyZoneObj(nowDt).rule;
+    return `${ym}::${rule}`;
+  }
+  return todayYmd;
+}
+
+function isRoutineItemDone(item, todayYmd, nowDt = todayMidnight()) {
+  const pk = getRoutineTickPeriodKey(item, todayYmd, nowDt);
+  return Boolean(state.routineTicks && state.routineTicks[pk + '::' + item.item_id]);
+}
+
+async function persistRoutinesListToSheet(showToast = false) {
+  const items = getActiveRoutinesList();
+  saveCachedState();
+  if (!cfg.apiUrl) return;
+  const res = await apiPost('saveRoutines', { items }, true);
+  if (res && res.unknownAction) {
+    // Graceful fallback if Code.gs v40 hasn't been deployed yet
+    if (!state.settings) state.settings = {};
+    state.settings.routines_json = JSON.stringify(items);
+    saveCachedState();
+    await apiPost('updateSetting', { key: 'routines_json', value: state.settings.routines_json });
+  }
+  if (showToast) toast('☁️ Routines & Cleaning Schedule saved to Google Sheet');
+}
+
+async function toggleRoutineItem(itemId, ev) {
+  if (ev) ev.stopPropagation();
+  const list = getActiveRoutinesList();
+  const item = list.find(x => x.item_id === itemId);
+  if (!item) return;
+  const todayDt = todayMidnight();
+  const todayYmd = formatYMD(todayDt);
+  const pk = getRoutineTickPeriodKey(item, todayYmd, todayDt);
+  const fullKey = pk + '::' + item.item_id;
+  if (!state.routineTicks) state.routineTicks = {};
+  const nextDone = !Boolean(state.routineTicks[fullKey]);
+  if (nextDone) state.routineTicks[fullKey] = true;
+  else delete state.routineTicks[fullKey];
+
+  saveCachedState();
+  if (nightState.active) renderNightDimOverlay();
+  render();
+
+  if (!cfg.apiUrl) return;
+  const res = await apiPost('setRoutineTick', { period_key: pk, item_id: item.item_id, done: nextDone }, true);
+  if (res && res.unknownAction) {
+    if (!state.settings) state.settings = {};
+    state.settings.routine_ticks_json = JSON.stringify(state.routineTicks);
+    saveCachedState();
+    await apiPost('updateSetting', { key: 'routine_ticks_json', value: state.settings.routine_ticks_json });
+  }
+}
+
+function dfSkyWatermarkSVG(slotId) {
+  if (slotId === 'morning') {
+    return `<svg class="df-sky-watermark" viewBox="0 0 160 100" fill="none">
+      <circle cx="110" cy="72" r="24" fill="#fbbf24" fill-opacity="0.55"/>
+      <g stroke="#fde047" stroke-width="3" stroke-linecap="round" opacity="0.7">
+        <line x1="110" y1="26" x2="110" y2="38"/><line x1="76" y1="40" x2="85" y2="48"/>
+        <line x1="144" y1="40" x2="135" y2="48"/><line x1="64" y1="72" x2="76" y2="72"/>
+        <line x1="144" y1="72" x2="156" y2="72"/>
+      </g>
+      <path d="M18 82 Q75 68 154 82" stroke="#fcd34d" stroke-width="2.5" opacity="0.55"/>
+    </svg>`;
+  }
+  if (slotId === 'afternoon') {
+    return `<svg class="df-sky-watermark" viewBox="0 0 160 100" fill="none">
+      <circle cx="112" cy="46" r="21" fill="#fde047" fill-opacity="0.6"/>
+      <g stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" opacity="0.72">
+        <line x1="112" y1="10" x2="112" y2="19"/><line x1="112" y1="73" x2="112" y2="82"/>
+        <line x1="76" y1="46" x2="85" y2="46"/><line x1="139" y1="46" x2="148" y2="46"/>
+        <line x1="86" y1="20" x2="93" y2="27"/><line x1="131" y1="65" x2="138" y2="72"/>
+        <line x1="138" y1="20" x2="131" y2="27"/><line x1="93" y1="65" x2="86" y2="72"/>
+      </g>
+    </svg>`;
+  }
+  if (slotId === 'evening') {
+    return `<svg class="df-sky-watermark" viewBox="0 0 160 100" fill="none">
+      <circle cx="108" cy="68" r="24" fill="#fb7185" fill-opacity="0.52"/>
+      <path d="M22 72 H152" stroke="#fdba74" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+      <path d="M46 82 H140" stroke="#fb923c" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+      <path d="M72 91 H126" stroke="#f472b6" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+    </svg>`;
+  }
+  return `<svg class="df-sky-watermark" viewBox="0 0 160 100" fill="none">
+    <path d="M118 22 A24 24 0 1 0 138 58 A18 18 0 1 1 118 22 Z" fill="#c7d2fe" fill-opacity="0.65"/>
+    <circle cx="62" cy="24" r="2.2" fill="#e0e7ff"/><circle cx="82" cy="40" r="1.6" fill="#a5b4fc"/>
+    <circle cx="48" cy="52" r="1.8" fill="#c7d2fe"/><circle cx="142" cy="24" r="2" fill="#fde68a"/>
+    <circle cx="92" cy="18" r="1.5" fill="#e0e7ff"/><circle cx="72" cy="66" r="1.5" fill="#a5b4fc"/>
+  </svg>`;
+}
+
+function renderAodDailyFlowHtml(now, todayYmd, todayDate, isGuest) {
+  const list = getActiveRoutinesList();
+  const autoSlot = getCurrentTimeOfDaySlot(now);
+  const activeSlot = ui.dfSlotOverride || autoSlot;
+  const activeSlotMeta = DF_TIME_SLOTS.find(s => s.id === activeSlot) || DF_TIME_SLOTS[0];
+  const dayShort = DAY_NAMES[(todayDate.getDay() + 6) % 7]; // 'Mon'..'Sun'
+  const dayFull = todayDate.toLocaleDateString(undefined, { weekday: 'long' });
+  const monthShort = todayDate.toLocaleDateString(undefined, { month: 'short' });
+  const activeZone = getActiveMonthlyZoneObj(todayDate);
+
+  // Compute progress counts per time slot across all 3 family members
+  const slotStats = {};
+  DF_TIME_SLOTS.forEach(s => {
+    const sItems = list.filter(x => x.section === 'routine' && x.time_slot === s.id);
+    const doneCnt = sItems.filter(x => isRoutineItemDone(x, todayYmd, todayDate)).length;
+    slotStats[s.id] = { total: sItems.length, done: doneCnt };
+  });
+
+  // Left: 3 Family Member Routine Cards (Umair, Maham, Nael)
+  const peopleCardsHtml = DF_PEOPLE.map(p => {
+    const pItems = list.filter(x => x.section === 'routine' && x.person === p.id && x.time_slot === activeSlot);
+    const doneCnt = pItems.filter(x => isRoutineItemDone(x, todayYmd, todayDate)).length;
+    const allDone = pItems.length > 0 && doneCnt === pItems.length;
+    const cardStateCls = pItems.length ? (allDone ? 'st-green' : 'st-amber') : '';
+    return `
+      <div class="df-person-card ${cardStateCls}">
+        <div class="df-person-head">
+          <div class="df-person-name">
+            <span class="df-person-av" style="background:${p.bg}">${p.av}</span>
+            <span>${esc(p.id)}</span>
+          </div>
+          <span class="df-prog-pill ${allDone ? 'done' : ''}">${allDone ? '✓ ' : ''}${doneCnt}/${pItems.length}</span>
+        </div>
+        ${pItems.length ? pItems.map(it => {
+          const isD = isRoutineItemDone(it, todayYmd, todayDate);
+          return `
+            <button type="button" class="df-item-btn ${p.isKid ? 'kid-btn' : ''} ${isD ? 'done' : ''}" onclick="toggleRoutineItem('${esc(it.item_id)}', event)">
+              <span class="df-chk">${isD ? '✓' : ''}</span>
+              ${it.icon ? `<span class="df-item-ico">${esc(it.icon)}</span>` : ''}
+              <span class="df-item-txt">${esc(it.title)}</span>
+            </button>
+          `;
+        }).join('') : `<div style="font-size:12.5px;color:#94a3b8;padding:8px 2px">No ${activeSlot} items. Tap <strong>+ Edit</strong> to add.</div>`}
+      </div>
+    `;
+  }).join('');
+
+  // Right: Today's Home Reset Card (Morning/Night daily reset + Today's Weekly tasks + Active 5-Day Monthly Zone)
+  const homeDailySlot = (activeSlot === 'evening' || activeSlot === 'night') ? 'night' : 'morning';
+  const dailyHomeItems = list.filter(x => x.section === 'cleaning_daily' && x.time_slot === homeDailySlot);
+  const weeklyHomeItems = list.filter(x => x.section === 'cleaning_weekly' && x.day_rule === dayShort);
+  const monthlyZoneItems = list.filter(x => x.section === 'cleaning_monthly' && x.day_rule === activeZone.rule);
+
+  const allHomeToday = [...dailyHomeItems, ...weeklyHomeItems, ...monthlyZoneItems];
+  const homeDoneCnt = allHomeToday.filter(x => isRoutineItemDone(x, todayYmd, todayDate)).length;
+  const homeAllDone = allHomeToday.length > 0 && homeDoneCnt === allHomeToday.length;
+  const zoneDone = monthlyZoneItems.length > 0 && monthlyZoneItems.every(x => isRoutineItemDone(x, todayYmd, todayDate));
+  const isRoborockWeekday = todayDate.getDay() >= 1 && todayDate.getDay() <= 5;
+
+  const renderHomeItemBtn = (it, subNote = '') => {
+    const isD = isRoutineItemDone(it, todayYmd, todayDate);
+    return `
+      <button type="button" class="df-item-btn ${isD ? 'done' : ''}" style="margin-bottom:6px" onclick="toggleRoutineItem('${esc(it.item_id)}', event)">
+        <span class="df-chk">${isD ? '✓' : ''}</span>
+        ${it.icon ? `<span class="df-item-ico">${esc(it.icon)}</span>` : ''}
+        <span class="df-item-txt">
+          <div>${esc(it.title)}</div>
+          ${subNote ? `<div style="font-size:11px;font-weight:600;color:${isD ? '#6ee7b7' : '#94a3b8'};margin-top:1px">${esc(subNote)}</div>` : ''}
+        </span>
+      </button>
+    `;
+  };
+
+  return `
+    <div class="df-grid">
+      <!-- LEFT: COLOR-CODED TIME-OF-DAY FAMILY ROUTINES -->
+      <div class="df-routines-panel tod-${activeSlot}">
+        ${dfSkyWatermarkSVG(activeSlot)}
+        <div class="aod-card-head" style="margin-bottom:8px">
+          <div class="aod-card-title" style="font-size:18px">
+            <span>${activeSlotMeta.ico}</span>
+            <span>Family Routines</span>
+            <span class="aod-fresh-ts" style="color:rgba(226,232,240,0.72);font-size:11.5px;font-weight:700">${esc(activeSlotMeta.label)} · ${esc(activeSlotMeta.hours)}${ui.dfSlotOverride && ui.dfSlotOverride !== autoSlot ? ' (Preview)' : ''}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            ${ui.dfSlotOverride && ui.dfSlotOverride !== autoSlot ? `<button class="aod-mini-btn" onclick="event.stopPropagation();ui.dfSlotOverride=null;renderNightDimOverlay()">Now (${esc(autoSlot)})</button>` : ''}
+            <button class="aod-mini-btn" style="background:rgba(37,99,235,0.3);border-color:rgba(96,165,250,0.5);color:#e0f2fe" onclick="openDailyFlowEditorModal('Umair', event)">+ Edit</button>
+          </div>
+        </div>
+
+        <div class="df-tod-bar">
+          <div class="df-tod-pills">
+            ${DF_TIME_SLOTS.map(s => {
+              const st = slotStats[s.id] || { done: 0, total: 0 };
+              const allD = st.total > 0 && st.done === st.total;
+              return `
+                <button type="button" class="df-tod-btn ${activeSlot === s.id ? 'active slot-' + s.id : ''}" onclick="event.stopPropagation();ui.dfSlotOverride='${s.id}';renderNightDimOverlay()">
+                  <span>${s.ico} ${s.label}</span>
+                  <span class="df-tod-cnt ${allD ? 'all-done' : ''}">${allD ? '✓ ' : ''}${st.done}/${st.total}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="df-people-grid">
+          ${peopleCardsHtml}
+        </div>
+      </div>
+
+      <!-- RIGHT: TODAY'S HOME RESET (AUTO WEEKLY + DAILY + 5-DAY MONTHLY ZONE) -->
+      <div class="df-home-card ${homeAllDone ? 'st-green' : ''}">
+        <div class="aod-card-head" style="margin-bottom:2px">
+          <div class="aod-card-title" style="font-size:17px">🧹 Today's Home Reset</div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <span class="df-prog-pill ${homeAllDone ? 'done' : ''}">${homeAllDone ? '✓ ' : ''}${homeDoneCnt}/${allHomeToday.length}</span>
+            <button class="aod-mini-btn" onclick="openDailyFlowEditorModal('Home', event)">+ Edit</button>
+          </div>
+        </div>
+
+        ${dailyHomeItems.length ? `
+          <div>
+            <div class="df-sec-lbl">
+              <span>${homeDailySlot === 'night' ? '🌙 Night Reset' : '🌅 Morning Check'}</span>
+              ${homeDailySlot === 'morning' && isRoborockWeekday ? '<span style="color:#60a5fa">🤖 Robot Vacuum Auto</span>' : ''}
+            </div>
+            ${dailyHomeItems.map(it => renderHomeItemBtn(it)).join('')}
+          </div>
+        ` : ''}
+
+        <div>
+          <div class="df-sec-lbl">
+            <span>📅 ${esc(dayFull)} Weekly</span>
+            <span style="color:#fde68a">${esc(dayShort.toUpperCase())}</span>
+          </div>
+          ${weeklyHomeItems.length ? weeklyHomeItems.map(it => renderHomeItemBtn(it)).join('') : `<div style="font-size:12px;color:#94a3b8;padding:4px 0">No weekly tasks set for ${esc(dayFull)}.</div>`}
+        </div>
+
+        <div class="df-zone-box ${zoneDone ? 'done' : ''}">
+          <div class="df-sec-lbl" style="margin-bottom:6px">
+            <span>🗓️ Monthly Zone (${esc(activeZone.label)})</span>
+            <span style="color:${zoneDone ? '#6ee7b7' : '#93c5fd'}">${zoneDone ? 'Done ✓' : 'Check once'}</span>
+          </div>
+          ${monthlyZoneItems.length ? monthlyZoneItems.map(it => {
+            const isD = isRoutineItemDone(it, todayYmd, todayDate);
+            const sub = isD
+              ? `Done for ${monthShort} ${activeZone.minD}–${activeZone.maxD}`
+              : `Check once during ${monthShort} ${activeZone.minD}–${activeZone.maxD}`;
+            return renderHomeItemBtn(it, sub);
+          }).join('') : `<div style="font-size:12px;color:#94a3b8">No monthly zone set.</div>`}
+        </div>
+
+        <div class="df-rule-box">
+          <div style="font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px">As We Go · Daily Habits</div>
+          <div>Counters · Dishes/Dishwasher · Sink · Living Room</div>
+          <div style="margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,0.08);color:#fde68a;font-weight:700">💡 30-Second Rule: If it takes ≤ 30s, do it now!</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* --- Interactive Daily Flow Routine & Home Cleaning Editor Modal (Synced to Sheet!) --- */
+let dfEditTab = 'Umair';
+
+function openDailyFlowEditorModal(tabName = 'Umair', ev) {
+  if (ev) ev.stopPropagation();
+  dfEditTab = tabName || 'Umair';
+  renderDailyFlowEditorModal();
+}
+
+function renderDailyFlowEditorModal() {
+  const list = getActiveRoutinesList();
+  const isHome = dfEditTab === 'Home';
+
+  let bodyHtml = '';
+  if (!isHome) {
+    bodyHtml = DF_TIME_SLOTS.map(slot => {
+      const items = list.filter(x => x.section === 'routine' && x.person === dfEditTab && x.time_slot === slot.id);
+      return `
+        <div style="margin-bottom:12px">
+          <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:5px">${slot.ico} ${slot.label} (${slot.hours})</div>
+          ${items.length ? items.map(it => `
+            <div class="df-edit-row">
+              <span style="font-size:16px">${esc(it.icon || '✓')}</span>
+              <span style="flex:1;font-weight:700;font-size:13.5px">${esc(it.title)}</span>
+              <button type="button" class="btn btn-light btn-xs" onclick="deleteDailyFlowItem('${esc(it.item_id)}')">✕</button>
+            </div>
+          `).join('') : `<div class="small muted" style="margin-bottom:6px">No items in ${slot.label}.</div>`}
+        </div>
+      `;
+    }).join('') + `
+      <div style="border-top:1px solid var(--soft-border);padding-top:10px;margin-top:8px">
+        <div style="font-weight:800;font-size:13px;margin-bottom:6px">Add Routine Item for ${esc(dfEditTab)}</div>
+        <div class="row-wrap" style="gap:6px">
+          <select id="dfAddSlot" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(0,0,0,0.14);background:#fff;font-weight:700">
+            ${DF_TIME_SLOTS.map(s => `<option value="${s.id}">${s.ico} ${s.label}</option>`).join('')}
+          </select>
+          <input id="dfAddIcon" value="✨" style="width:48px;text-align:center;padding:8px 4px;border-radius:10px;border:1px solid rgba(0,0,0,0.14)" title="Emoji icon" />
+          <input id="dfAddTitle" placeholder="e.g. Apply eye cream / Take vitamin D" style="flex:1;min-width:160px;padding:8px 11px;border-radius:10px;border:1px solid rgba(0,0,0,0.14)" onkeydown="if(event.key==='Enter') submitAddDailyFlowItem()" />
+          <button type="button" class="btn btn-primary btn-sm" onclick="submitAddDailyFlowItem()">+ Add</button>
+        </div>
+      </div>
+    `;
+  } else {
+    const dailyM = list.filter(x => x.section === 'cleaning_daily' && x.time_slot === 'morning');
+    const dailyN = list.filter(x => x.section === 'cleaning_daily' && x.time_slot === 'night');
+    const weekly = list.filter(x => x.section === 'cleaning_weekly');
+    const monthly = list.filter(x => x.section === 'cleaning_monthly');
+
+    const rowFn = (it, tag) => `
+      <div class="df-edit-row">
+        <span class="badge" style="font-size:11px;flex-shrink:0">${esc(tag)}</span>
+        <span>${esc(it.icon || '🧹')}</span>
+        <span style="flex:1;font-weight:700;font-size:13px">${esc(it.title)}</span>
+        <button type="button" class="btn btn-light btn-xs" onclick="deleteDailyFlowItem('${esc(it.item_id)}')">✕</button>
+      </div>
+    `;
+    bodyHtml = `
+      <div style="margin-bottom:10px">
+        <div style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:5px">Daily Reset (Morning &amp; Night)</div>
+        ${dailyM.map(it => rowFn(it, 'Morning')).join('')}
+        ${dailyN.map(it => rowFn(it, 'Night')).join('')}
+      </div>
+      <div style="margin-bottom:10px">
+        <div style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:5px">Weekly Schedule (Mon–Sun)</div>
+        ${weekly.map(it => rowFn(it, it.day_rule)).join('')}
+      </div>
+      <div style="margin-bottom:10px">
+        <div style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:5px">Monthly 30-Day Rotation (5-Day Zones)</div>
+        ${monthly.map(it => rowFn(it, 'Days ' + it.day_rule)).join('')}
+      </div>
+      <div style="border-top:1px solid var(--soft-border);padding-top:10px;margin-top:8px">
+        <div style="font-weight:800;font-size:13px;margin-bottom:6px">Add Home Cleaning Task</div>
+        <div class="row-wrap" style="gap:6px">
+          <select id="dfHomeType" onchange="updateDfHomeRuleOpts()" style="padding:8px 9px;border-radius:10px;border:1px solid rgba(0,0,0,0.14);background:#fff;font-weight:700">
+            <option value="cleaning_weekly">Weekly (Day)</option>
+            <option value="cleaning_daily">Daily Reset</option>
+            <option value="cleaning_monthly">Monthly Zone</option>
+          </select>
+          <select id="dfHomeRule" style="padding:8px 9px;border-radius:10px;border:1px solid rgba(0,0,0,0.14);background:#fff;font-weight:700">
+            ${DAY_NAMES.map(d => `<option value="${d}">${d}</option>`).join('')}
+          </select>
+          <input id="dfAddIcon" value="🧹" style="width:46px;text-align:center;padding:8px 4px;border-radius:10px;border:1px solid rgba(0,0,0,0.14)" />
+          <input id="dfAddTitle" placeholder="e.g. Wipe microwave / Clean windows" style="flex:1;min-width:150px;padding:8px 10px;border-radius:10px;border:1px solid rgba(0,0,0,0.14)" onkeydown="if(event.key==='Enter') submitAddDailyFlowItem()" />
+          <button type="button" class="btn btn-primary btn-sm" onclick="submitAddDailyFlowItem()">+ Add</button>
+        </div>
+      </div>
+    `;
+  }
+
+  openModal(`
+    <div class="sheet-head">
+      <div>
+        <h2 class="sheet-title">✨ Customize Routines &amp; Cleaning</h2>
+        <div class="small muted">Changes sync straight to your Google Sheet &amp; daily Drive backup</div>
+      </div>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+    <div class="row-wrap" style="gap:6px;margin-bottom:12px">
+      ${['Umair', 'Maham', 'Nael', 'Home'].map(t => `
+        <button type="button" class="btn btn-sm ${dfEditTab === t ? 'btn-primary' : 'btn-light'}" onclick="openDailyFlowEditorModal('${t}')">${t === 'Home' ? '🧹 Home Cleaning' : t}</button>
+      `).join('')}
+    </div>
+    <div style="max-height:54vh;overflow-y:auto;padding-right:2px">${bodyHtml}</div>
+    <div class="row-wrap" style="justify-content:space-between;margin-top:14px;padding-top:10px;border-top:1px solid var(--soft-border)">
+      <button type="button" class="btn btn-outline btn-xs" onclick="resetDailyFlowDefaults()">↺ Reset Defaults</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="persistRoutinesListToSheet(true);closeModal()">☁️ Save &amp; Sync to Sheet</button>
+    </div>
+  `);
+  const bd = document.querySelector('#modalRoot .backdrop');
+  if (bd) bd.style.zIndex = '260';
+}
+
+function updateDfHomeRuleOpts() {
+  const t = document.getElementById('dfHomeType')?.value;
+  const sel = document.getElementById('dfHomeRule');
+  if (!sel) return;
+  if (t === 'cleaning_daily') {
+    sel.innerHTML = `<option value="morning">Morning</option><option value="night">Night</option>`;
+  } else if (t === 'cleaning_monthly') {
+    sel.innerHTML = DF_MONTHLY_ZONES.map(z => `<option value="${z.rule}">${z.label}</option>`).join('');
+  } else {
+    sel.innerHTML = DAY_NAMES.map(d => `<option value="${d}">${d}</option>`).join('');
+  }
+}
+
+async function submitAddDailyFlowItem() {
+  const title = (document.getElementById('dfAddTitle')?.value || '').trim();
+  if (!title) { toast('Enter an item name'); return; }
+  const icon = (document.getElementById('dfAddIcon')?.value || '').trim();
+  const list = getActiveRoutinesList();
+  const newItem = {
+    item_id: 'rt_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+    icon: icon || (dfEditTab === 'Home' ? '🧹' : '✓'),
+    title,
+    sort_order: list.length + 1
+  };
+  if (dfEditTab === 'Home') {
+    const hType = document.getElementById('dfHomeType')?.value || 'cleaning_weekly';
+    const hRule = document.getElementById('dfHomeRule')?.value || 'Mon';
+    newItem.section = hType;
+    newItem.person = 'Home';
+    newItem.time_slot = hType === 'cleaning_daily' ? hRule : 'any';
+    newItem.day_rule = hType === 'cleaning_daily' ? '' : hRule;
+  } else {
+    newItem.section = 'routine';
+    newItem.person = dfEditTab;
+    newItem.time_slot = document.getElementById('dfAddSlot')?.value || 'morning';
+    newItem.day_rule = '';
+  }
+  list.push(newItem);
+  state.routines = list;
+  renderDailyFlowEditorModal();
+  if (nightState.active) renderNightDimOverlay();
+  await persistRoutinesListToSheet(false);
+  toast('✅ Added & synced to Sheet');
+}
+
+async function deleteDailyFlowItem(itemId) {
+  state.routines = getActiveRoutinesList().filter(x => x.item_id !== itemId);
+  renderDailyFlowEditorModal();
+  if (nightState.active) renderNightDimOverlay();
+  await persistRoutinesListToSheet(false);
+  toast('🗑️ Removed & synced');
+}
+
+async function resetDailyFlowDefaults() {
+  state.routines = getDefaultRoutinesData();
+  renderDailyFlowEditorModal();
+  if (nightState.active) renderNightDimOverlay();
+  await persistRoutinesListToSheet(true);
+}
+
 /* ==================== SHARED TO-DO ACTIONS (WORKS ON AOD & MAIN APP) ==================== */
 
 function openAddTodoModal(ev) {
@@ -6487,58 +7361,75 @@ function renderNightDimOverlay() {
             </div>
             <div class="aod-date-pills">
               ${np ? `<span id="aodPrayerPill" class="aod-pill prayer">🕌 ${np.prayer.label} ${formatPrayer12h(np.timeDate)} (${formatShortCountdown(np.diffSec)})</span>` : ''}
+              ${(() => {
+                if (ui.aodScreen === 'dailyflow') return '';
+                const curS = getCurrentTimeOfDaySlot(now);
+                const sMeta = DF_TIME_SLOTS.find(s => s.id === curS) || DF_TIME_SLOTS[0];
+                const curItems = getActiveRoutinesList().filter(x => x.section === 'routine' && x.time_slot === curS);
+                const doneC = curItems.filter(x => isRoutineItemDone(x, todayYmd, todayDate)).length;
+                const allD = curItems.length > 0 && doneC === curItems.length;
+                return `<span class="aod-pill df-pill-link ${allD ? 'all-done' : ''}" onclick="event.stopPropagation();ui.aodScreen='dailyflow';ui.dfSlotOverride=null;renderNightDimOverlay()" title="Tap to open Family Routines & Home Reset">${sMeta.ico} ${sMeta.label} ${doneC}/${curItems.length}</span>`;
+              })()}
               ${!isGuest && illLvl > 0 ? `<span class="aod-pill ${illLvl >= 2 ? 'illness-lvl2' : 'illness-lvl1'}" onclick="event.stopPropagation();wakeFromNightDim();uh.subTab='recovery';switchTab('health')" title="${esc(illNote || 'Tap to check Recovery tab')}">${illLvl >= 2 ? '🚨' : '🩺'} Illness Lvl ${illLvl}</span>` : ''}
               ${timerTxt ? `<span id="aodTimerPill" class="aod-pill timer">${esc(timerTxt)}</span>` : ''}
               ${!audioArmed ? `<span id="aodAudioPill" class="aod-pill audio-unarmed" onclick="event.stopPropagation();unlockAudio(true);toast('🔊 Audio armed for alarms & Azaan!');renderNightDimOverlay()" title="Tap once so iPad Safari can play Azaan & appointment alarms">🔇 Tap to arm audio</span>` : ''}
             </div>
           </div>
 
-          <div class="aod-btn-stack">
-            <button class="aod-icon-btn wake" onclick="wakeFromNightDim()">☀️ Wake</button>
-            <button class="aod-icon-btn" onclick="toggleAodExtraDim(event)">${extraDimOn ? '🔆 Bright' : '◐ Dim'}</button>
-            <button class="aod-icon-btn ${isGuest ? 'guest-on' : ''}" onclick="toggleGuestMode(event)" title="Blur Health & Finance when visitors are over">${isGuest ? '🙈 Guest ON' : '👁️ Privacy'}</button>
+          <div class="aod-hero-controls">
+            <div class="aod-mode-switch" title="Switch Always-On Display between Command Center and Daily Flow">
+              <button type="button" class="${ui.aodScreen !== 'dailyflow' ? 'active' : ''}" onclick="event.stopPropagation();ui.aodScreen='command';renderNightDimOverlay()">Command</button>
+              <button type="button" class="${ui.aodScreen === 'dailyflow' ? 'active' : ''}" onclick="event.stopPropagation();ui.aodScreen='dailyflow';ui.dfSlotOverride=null;renderNightDimOverlay()">Daily Flow</button>
+            </div>
+            <div class="aod-btn-stack">
+              <button class="aod-icon-btn wake" onclick="wakeFromNightDim()">☀️ Wake</button>
+              <button class="aod-icon-btn" onclick="toggleAodExtraDim(event)">${extraDimOn ? '🔆 Bright' : '◐ Dim'}</button>
+              <button class="aod-icon-btn ${isGuest ? 'guest-on' : ''}" onclick="toggleGuestMode(event)" title="Blur Health & Finance when visitors are over">${isGuest ? '🙈 Guest ON' : '👁️ Privacy'}</button>
+            </div>
           </div>
         </div>
 
         ${illnessStripHtml}
         ${walkStripHtml}
 
-        <!-- ROW 2: 4 BIG FULL-WIDTH TACHOMETERS -->
-        <div class="aod-tacho-row">
-          ${aodStepsTile}
-          ${aodSleepTile}
-          ${aodAzmTile}
-          ${aodSpendTile}
-        </div>
+        ${ui.aodScreen === 'dailyflow' ? renderAodDailyFlowHtml(now, todayYmd, todayDate, isGuest) : `
+          <!-- ROW 2: 4 BIG FULL-WIDTH TACHOMETERS -->
+          <div class="aod-tacho-row">
+            ${aodStepsTile}
+            ${aodSleepTile}
+            ${aodAzmTile}
+            ${aodSpendTile}
+          </div>
 
-        <!-- ROW 3: STICKY CALENDAR (LEFT) + STRETCHABLE/SCROLLABLE TO-DO / UPCOMING / MARKET WATCH (RIGHT) -->
-        <div class="aod-main-split">
-          <div class="aod-col aod-cal-sticky-col">
-            <div class="aod-card aod-cal-card-natural ${ui.aodCalView === 'week' ? 'is-week-view' : ''}">
-              <div class="aod-card-head" style="margin-bottom:5px">
-                <div class="aod-card-title aod-cal-title-lg">📅 ${esc(monthTitle)}</div>
-                <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
-                  ${calFresh ? `<span class="aod-fresh-ts">Updated ${esc(calFresh)}</span>` : ''}
-                  <button class="aod-mini-btn" onclick="aodChangeMonth(-1, event)">‹</button>
-                  <button class="aod-mini-btn" onclick="aodChangeMonth(0, event)">Today</button>
-                  <button class="aod-mini-btn" onclick="aodChangeMonth(1, event)">›</button>
-                  <div class="aod-seg">
-                    <button class="${ui.aodCalView === 'month' ? 'active' : ''}" onclick="event.stopPropagation();ui.aodCalView='month';renderNightDimOverlay()">Month</button>
-                    <button class="${ui.aodCalView === 'week' ? 'active' : ''}" onclick="event.stopPropagation();ui.aodCalView='week';renderNightDimOverlay()">Week</button>
+          <!-- ROW 3: STICKY CALENDAR (LEFT) + STRETCHABLE/SCROLLABLE TO-DO / UPCOMING / MARKET WATCH (RIGHT) -->
+          <div class="aod-main-split">
+            <div class="aod-col aod-cal-sticky-col">
+              <div class="aod-card aod-cal-card-natural ${ui.aodCalView === 'week' ? 'is-week-view' : ''}">
+                <div class="aod-card-head" style="margin-bottom:5px">
+                  <div class="aod-card-title aod-cal-title-lg">📅 ${esc(monthTitle)}</div>
+                  <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+                    ${calFresh ? `<span class="aod-fresh-ts">Updated ${esc(calFresh)}</span>` : ''}
+                    <button class="aod-mini-btn" onclick="aodChangeMonth(-1, event)">‹</button>
+                    <button class="aod-mini-btn" onclick="aodChangeMonth(0, event)">Today</button>
+                    <button class="aod-mini-btn" onclick="aodChangeMonth(1, event)">›</button>
+                    <div class="aod-seg">
+                      <button class="${ui.aodCalView === 'month' ? 'active' : ''}" onclick="event.stopPropagation();ui.aodCalView='month';renderNightDimOverlay()">Month</button>
+                      <button class="${ui.aodCalView === 'week' ? 'active' : ''}" onclick="event.stopPropagation();ui.aodCalView='week';renderNightDimOverlay()">Week</button>
+                    </div>
                   </div>
                 </div>
+                ${selectedPreviewHtml}
+                ${calMainHtml}
               </div>
-              ${selectedPreviewHtml}
-              ${calMainHtml}
+            </div>
+
+            <div class="aod-col">
+              ${todoCardHtml}
+              ${upcomingCardHtml}
+              ${marketCardHtml}
             </div>
           </div>
-
-          <div class="aod-col">
-            ${todoCardHtml}
-            ${upcomingCardHtml}
-            ${marketCardHtml}
-          </div>
-        </div>
+        `}
 
       </div>
     </div>
@@ -6896,6 +7787,9 @@ function applyIncomingStatePayload(dataObj) {
   state.todos = hydrateFallbackTodosFromSettings(
     dataObj.todos !== undefined ? dataObj.todos : prevTodos
   );
+  const hydRt = hydrateRoutinesFromState(dataObj.routines, dataObj.routineTicks);
+  state.routines = hydRt.routines;
+  state.routineTicks = hydRt.routineTicks;
   if (state.settings && state.settings.app_name) {
     localStorage.setItem(LS_APP_NAME, state.settings.app_name);
   }
@@ -12559,7 +13453,7 @@ function renderMoreTab() {
         <div class="mobile-hub-tile" onclick="enterNightDim(true)"><span class="ico">🌙</span><span>Wall Display</span></div>
       </div>
 
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px"><h1 class="page-title" style="margin:0">Settings &amp; Cook Log</h1><span class="badge">v39</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px"><h1 class="page-title" style="margin:0">Settings &amp; Cook Log</h1><span class="badge">v40</span></div>
 
       <div class="card" style="margin-bottom:14px">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
@@ -14649,6 +15543,7 @@ applyAppFontUI();
 state.dayOverrides = hydrateFallbackOverridesFromSettings(state.dayOverrides || {});
 state.extraMeals = hydrateFallbackExtraMealsFromSettings(state.extraMeals || []);
 state.todos = hydrateFallbackTodosFromSettings(state.todos || []);
+{ const _hr = hydrateRoutinesFromState(state.routines, state.routineTicks); state.routines = _hr.routines; state.routineTicks = _hr.routineTicks; }
 render();
 updateLiveClockDisplay();
 renderWeatherPill();
