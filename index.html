@@ -58,13 +58,33 @@
     svg text { font-family: var(--app-font); }
 
     /* ==================== RINGING ALARM BANNER ==================== */
+    .top-alert-stack {
+      position: fixed;
+      top: calc(10px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 248;
+      width: calc(100% - 24px);
+      max-width: 840px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .top-alert-stack > div:empty { display: none; }
+    .top-alert-stack > div > * { pointer-events: auto; }
+
     .alarm-banner {
-      position: sticky; top: 0; z-index: 110;
-      background: linear-gradient(90deg, #c8553d, #e0702b);
+      position: relative;
+      width: 100%;
+      background: linear-gradient(135deg, #c8553d 0%, #e0702b 100%);
+      border: 2px solid rgba(254, 240, 138, 0.72);
+      border-radius: 16px;
       color: #fff;
-      padding: 12px 20px;
-      display: flex; align-items: center; justify-content: center; gap: 16px;
-      font-weight: 700; font-size: 17px;
+      padding: 11px 16px;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.52);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      font-weight: 800; font-size: 15.5px;
       animation: alarmPulse 0.8s infinite alternate;
     }
     @keyframes alarmPulse { from { filter: brightness(1); } to { filter: brightness(1.12); } }
@@ -1680,19 +1700,14 @@
       border: 1px solid rgba(0,0,0,0.14); background: #fff; font-size: 13px; font-weight: 600;
     }
     .appt-alarm-banner {
-      position: fixed;
-      top: calc(10px + var(--safe-top));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 248;
-      width: calc(100% - 24px);
-      max-width: 840px;
+      position: relative;
+      width: 100%;
       background: linear-gradient(135deg, #b91c1c 0%, #dc2626 52%, #c2410c 100%);
       border: 2px solid rgba(254, 240, 138, 0.82);
       color: #fff;
-      border-radius: 18px;
-      padding: 13px 16px;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.62), 0 0 30px rgba(239, 68, 68, 0.55);
+      border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.58), 0 0 26px rgba(239, 68, 68, 0.48);
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       animation: alarmPulse 1.2s infinite alternate;
     }
@@ -1721,11 +1736,15 @@
     }
     .alarm-lead-btn.active { background: #fff1e6; border-color: #ea580c; color: #9a3412; }
     .azaan-playing-banner {
-      position: sticky; top: 0; z-index: 115;
-      background: linear-gradient(90deg, #166534, #15803d);
-      color: #fff; padding: 12px 20px;
-      display: flex; align-items: center; justify-content: center; gap: 16px;
-      font-weight: 700; font-size: 16px;
+      position: relative;
+      width: 100%;
+      background: linear-gradient(135deg, #14532d 0%, #15803d 100%);
+      border: 2px solid rgba(134, 239, 172, 0.65);
+      border-radius: 16px;
+      color: #fff; padding: 11px 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      font-weight: 800; font-size: 15.5px;
     }
     .gcal-ev-actions {
       display: flex; gap: 6px; margin-top: 6px;
@@ -2401,21 +2420,41 @@
 
     /* ==================== v35: MOVEMENT ALERTS, ILLNESS WATCH, WALK COACH, GUEST BLUR, DELTAS & FRESHNESS ==================== */
     .move-alert-overlay {
-      position: fixed;
-      top: calc(10px + var(--safe-top));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 245;
-      width: calc(100% - 24px);
-      max-width: 820px;
+      position: relative;
+      width: 100%;
       background: linear-gradient(135deg, #b45309 0%, #c2410c 55%, #991b1b 100%);
       border: 2px solid rgba(253, 224, 71, 0.72);
       color: #fff;
-      border-radius: 18px;
-      padding: 13px 16px;
-      box-shadow: 0 16px 46px rgba(0, 0, 0, 0.58), 0 0 28px rgba(234, 88, 12, 0.45);
+      border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.56), 0 0 24px rgba(234, 88, 12, 0.42);
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       animation: alarmPulse 1.6s infinite alternate;
+    }
+    .uv-spf-alert {
+      display: inline-flex; align-items: center; gap: 5px;
+      color: #ff4d4f;
+      background: rgba(127, 29, 29, 0.58);
+      border: 1.5px solid rgba(248, 113, 113, 0.88);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.42);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-weight: 900;
+      font-size: 12.5px;
+      letter-spacing: 0.01em;
+      margin-left: 6px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+      white-space: nowrap;
+    }
+    .uv-spf-inline-red {
+      display: inline-block;
+      margin-top: 3px;
+      color: #ff6b6b;
+      background: rgba(127, 29, 29, 0.65);
+      border: 1px solid rgba(248, 113, 113, 0.8);
+      border-radius: 8px;
+      padding: 1.5px 8px;
+      font-weight: 900;
     }
     .move-alert-overlay.sedentary-only {
       background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
@@ -2763,7 +2802,13 @@
       background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.52);
     }
 
-    /* Tappable Routine & Cleaning Checkboxes */
+    /* Tappable Routine & Cleaning Checkboxes (Supports Press-and-Hold Drag/Move/Delete!) */
+    .df-item-wrap {
+      display: flex; flex-direction: column; gap: 5px;
+      width: 100%;
+      position: relative;
+      transition: transform 0.14s ease;
+    }
     .df-item-btn {
       width: 100%;
       text-align: left;
@@ -2775,8 +2820,87 @@
       font-size: 13.5px; font-weight: 700; line-height: 1.25;
       display: flex; align-items: center; gap: 9px;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: pan-y;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s, box-shadow 0.15s;
     }
+    .df-item-wrap.is-editing .df-item-btn,
+    .df-item-wrap.is-dragging .df-item-btn {
+      border-color: #38bdf8;
+      background: rgba(14, 116, 144, 0.34);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 6px 20px rgba(14, 165, 233, 0.32);
+    }
+    .df-item-wrap.is-dragging {
+      z-index: 10;
+      transform: scale(1.025);
+    }
+    .df-item-wrap.is-dragging .df-item-btn {
+      touch-action: none;
+      cursor: grabbing;
+    }
+    .df-inline-actions {
+      display: flex; align-items: center; justify-content: space-between; gap: 5px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 10px;
+      padding: 4px 6px;
+    }
+    .df-act-btn {
+      flex: 1;
+      height: 29px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      font-size: 11.5px; font-weight: 800;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+      white-space: nowrap;
+    }
+    .df-act-btn:hover:not(:disabled) { background: rgba(51, 65, 85, 0.95); color: #fff; }
+    .df-act-btn:disabled { opacity: 0.34; cursor: default; }
+    .df-act-btn.del { background: rgba(185, 28, 28, 0.36); border-color: rgba(248, 113, 113, 0.55); color: #fecaca; }
+    .df-act-btn.del:hover { background: rgba(220, 38, 38, 0.65); color: #fff; }
+    .df-act-btn.ok { background: rgba(37, 99, 235, 0.42); border-color: rgba(96, 165, 250, 0.6); color: #eff6ff; }
+
+    /* Easy + Add Buttons (Top & Bottom of Every Card / Section) */
+    .df-head-add {
+      width: 24px; height: 24px; border-radius: 8px;
+      border: 1px solid rgba(96, 165, 250, 0.42);
+      background: rgba(37, 99, 235, 0.24);
+      color: #bfdbfe;
+      font-size: 16px; font-weight: 800; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+      transition: background 0.14s, color 0.14s;
+    }
+    .df-head-add:hover { background: rgba(37, 99, 235, 0.5); color: #fff; }
+    .df-bottom-add {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 11px;
+      border: 1.5px dashed rgba(148, 163, 184, 0.28);
+      background: rgba(255, 255, 255, 0.025);
+      color: #94a3b8;
+      font-size: 12.5px; font-weight: 700;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+    }
+    .df-bottom-add:hover {
+      background: rgba(37, 99, 235, 0.16);
+      border-color: rgba(96, 165, 250, 0.55);
+      color: #e0f2fe;
+    }
+    .df-emoji-chip {
+      width: 34px; height: 34px; border-radius: 9px;
+      border: 1.5px solid var(--soft-border); background: #fafaf8;
+      font-size: 17px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .df-emoji-chip.active { border-color: var(--blue); background: #eef5ff; }
     .df-item-btn:active { transform: scale(0.985); }
     .df-item-btn:hover { background: rgba(51, 65, 85, 0.65); border-color: rgba(148, 163, 184, 0.38); }
     .df-item-btn.done {
@@ -2858,14 +2982,224 @@
       background: #f8f8f5; border: 1px solid var(--soft-border);
       margin-bottom: 6px;
     }
+
+    /* ==================== v43: ANIMATED HOURGLASS + ROUND CLOCK RING & AOD QUICK TIMER ==================== */
+    .aod-hero-midctrl {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+      min-width: 184px;
+      flex-shrink: 0;
+    }
+    .aod-hero-midctrl .aod-mode-switch {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .aod-hero-midctrl .aod-mode-switch button {
+      flex: 1;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .aod-quick-timer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      height: 36px;
+      padding: 3px 6px 3px 5px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.84);
+      border: 1.5px solid rgba(148, 163, 184, 0.24);
+      color: #f8fafc;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .aod-quick-timer.running {
+      border-color: rgba(56, 189, 248, 0.82);
+      background: linear-gradient(90deg, rgba(14, 116, 144, 0.34), rgba(15, 23, 42, 0.92));
+      box-shadow: 0 0 16px rgba(14, 165, 233, 0.32), inset 0 0 10px rgba(56, 189, 248, 0.12);
+    }
+    .aod-quick-timer.paused {
+      border-color: rgba(251, 191, 36, 0.78);
+      background: linear-gradient(90deg, rgba(146, 64, 14, 0.32), rgba(15, 23, 42, 0.92));
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.25);
+    }
+    .aod-quick-timer.ringing {
+      border-color: rgba(248, 113, 113, 0.95);
+      background: linear-gradient(90deg, rgba(185, 28, 28, 0.76), rgba(153, 27, 27, 0.86));
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.6), inset 0 0 12px rgba(254, 202, 202, 0.2);
+      animation: alarmPulse 0.9s infinite alternate;
+    }
+    .aod-quick-timer.ringing.ring-done {
+      animation: none;
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.45);
+    }
+
+    .aod-qt-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 1px 4px 1px 2px;
+      height: 26px;
+    }
+    .aod-qt-input {
+      width: 36px;
+      border: none;
+      background: transparent;
+      color: #f8fafc;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+      padding: 0;
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
+    }
+    .aod-qt-input::-webkit-inner-spin-button,
+    .aod-qt-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .aod-qt-unit {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-right: 1px;
+    }
+    .aod-qt-step {
+      width: 19px; height: 22px;
+      border: none; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.09);
+      color: #cbd5e1;
+      font-size: 13px; font-weight: 800; line-height: 1;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0;
+    }
+    .aod-qt-step:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
+
+    .aod-qt-play {
+      height: 26px; padding: 0 10px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      font-size: 11.5px; font-weight: 800;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+      white-space: nowrap; flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.45);
+    }
+    .aod-qt-play:hover { filter: brightness(1.12); }
+
+    .aod-qt-digits {
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 15px; font-weight: 800; letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      color: #e0f2fe;
+      flex: 1; text-align: center;
+      white-space: nowrap;
+    }
+    .aod-quick-timer.paused .aod-qt-digits { color: #fde68a; }
+    .aod-quick-timer.ringing .aod-qt-digits {
+      font-family: var(--app-font);
+      font-size: 12px; font-weight: 900; letter-spacing: 0.03em; color: #fff;
+    }
+
+    .aod-qt-mini {
+      width: 26px; height: 26px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      font-size: 11.5px; font-weight: 800;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; padding: 0;
+    }
+    .aod-qt-mini:hover { background: rgba(255, 255, 255, 0.22); }
+    .aod-qt-mini.stop {
+      width: auto; padding: 0 9px;
+      background: #fff; color: #b91c1c; border-color: #fff;
+      font-size: 11px; font-weight: 900;
+    }
+
+    /* Animated Hourglass + Round Countdown Ring SVG */
+    .tm-anim-ico {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .tm-anim-ico svg { display: block; overflow: visible; }
+    .tm-ring-progress {
+      transition: stroke-dashoffset 0.35s linear, stroke 0.25s ease;
+    }
+    .tm-anim-ico.running .tm-hg-body {
+      transform-origin: 18px 18px;
+      animation: tmHgFlip 6s ease-in-out infinite;
+    }
+    .tm-anim-ico.running .tm-hg-stream {
+      stroke-dasharray: 2.2 2.2;
+      animation: tmSandFall 0.65s linear infinite;
+    }
+    .tm-anim-ico.running .tm-hg-top-sand {
+      transform-origin: 18px 17px;
+      animation: tmTopDrain 6s ease-in-out infinite;
+    }
+    .tm-anim-ico.running .tm-hg-bot-sand {
+      transform-origin: 18px 25px;
+      animation: tmBotFill 6s ease-in-out infinite;
+    }
+    .tm-anim-ico.ringing .tm-hg-body {
+      transform-origin: 18px 18px;
+      animation: tmRingShake 0.45s ease-in-out infinite;
+    }
+    .tm-anim-ico.ringing.ring-done .tm-hg-body {
+      animation: none;
+    }
+    @keyframes tmHgFlip {
+      0%, 78% { transform: rotate(0deg); }
+      92%, 100% { transform: rotate(180deg); }
+    }
+    @keyframes tmSandFall {
+      from { stroke-dashoffset: 4.4; }
+      to   { stroke-dashoffset: 0; }
+    }
+    @keyframes tmTopDrain {
+      0%   { transform: scaleY(1); opacity: 0.95; }
+      76%  { transform: scaleY(0.18); opacity: 0.7; }
+      92%  { transform: scaleY(0.18); opacity: 0; }
+      100% { transform: scaleY(1); opacity: 0.95; }
+    }
+    @keyframes tmBotFill {
+      0%   { transform: scaleY(0.15); opacity: 0.7; }
+      76%  { transform: scaleY(1); opacity: 0.98; }
+      92%  { transform: scaleY(1); opacity: 0; }
+      100% { transform: scaleY(0.15); opacity: 0.7; }
+    }
+    @keyframes tmRingShake {
+      0%, 100% { transform: rotate(0deg) scale(1.04); }
+      25% { transform: rotate(-13deg) scale(1.08); }
+      75% { transform: rotate(13deg) scale(1.08); }
+    }
+    .kitchen-timer-card.ringing.ring-done {
+      animation: none;
+      box-shadow: 0 0 0 2px rgba(217, 75, 56, 0.25);
+    }
+    .alarm-banner.ring-done {
+      animation: none;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
   </style>
 </head>
 <body>
 
-<div id="alarmRoot"></div>
-<div id="azaanRoot"></div>
-<div id="apptAlarmRoot"></div>
-<div id="moveAlertRoot"></div>
+<div id="topAlertStack" class="top-alert-stack">
+  <div id="apptAlarmRoot"></div>
+  <div id="moveAlertRoot"></div>
+  <div id="azaanRoot"></div>
+  <div id="alarmRoot"></div>
+</div>
 
 <div class="topbar-wrap">
   <header class="topbar">
@@ -3173,32 +3507,47 @@ function playBellChime() {
   });
 }
 
+let alarmStopTimeout = null;
+let alarmSoundActive = false;
+
 function anyTimerRinging() {
   return ui.testingAlarm || ui.customTimer.ringing || ui.timers.some(t => t.ringing);
 }
 
-function startAlarmLoop(maxCycles = 28) {
-  // Loops ~2.2s bell melody up to 28 times (~60 seconds continuous ring) until user taps Silence
+function startAlarmLoop(maxDurationSec = 60) {
+  // Hard 60-second (1-minute) ring cap! Sound stops automatically after 1 min,
+  // while the visual "TIME'S UP!" alert stays visible in BOTH AOD & Main window until dismissed.
+  stopAlarmLoop();
+  const limitMs = Math.max(5, Number(maxDurationSec) || 60) * 1000;
+  const startedAt = Date.now();
+  alarmSoundActive = true;
   playBellChime();
-  if (alarmInterval) return;
-  let rings = 1;
+
   alarmInterval = setInterval(() => {
-    if (!anyTimerRinging() || rings >= maxCycles) {
-      clearInterval(alarmInterval);
-      alarmInterval = null;
-      if (ui.testingAlarm) {
-        ui.testingAlarm = false;
-        renderHeaderTimers();
-      }
+    if (!anyTimerRinging() || (Date.now() - startedAt) >= (limitMs - 300)) {
+      stopAlarmLoop();
+      if (ui.testingAlarm) ui.testingAlarm = false;
+      renderHeaderTimers();
+      if (ui.tab === 'menu') render();
+      if (nightState.active) renderNightDimOverlay();
       return;
     }
     playBellChime();
-    rings++;
   }, 2200);
+
+  alarmStopTimeout = setTimeout(() => {
+    stopAlarmLoop();
+    if (ui.testingAlarm) ui.testingAlarm = false;
+    renderHeaderTimers();
+    if (ui.tab === 'menu') render();
+    if (nightState.active) renderNightDimOverlay();
+  }, limitMs + 80);
 }
 
 function stopAlarmLoop() {
   if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
+  if (alarmStopTimeout) { clearTimeout(alarmStopTimeout); alarmStopTimeout = null; }
+  alarmSoundActive = false;
 }
 
 /* ==================== CUSTOMIZABLE LOUD APPOINTMENT ALARMS ==================== */
@@ -3807,9 +4156,12 @@ function getWalkRecommendation(wx, nowDt = new Date()) {
     if (curFlC !== null && curFlC < -10) {
       return { type: 'indoor', icon: '🏃', text: `Walk indoors on your treadmill today — feels like ${Math.round(wx.feelsLike ?? wx.temp)}${uTemp} outside.` };
     }
-    const fbUv = Math.max(Number(wx.uv) || 0, Number(wx.uvMax) || 0);
-    const fbSpf = fbUv > 1 ? ` · 🧴 UV ${Math.round(fbUv)} — wear sunscreen!` : '';
-    return { type: 'outdoor', icon: '🚶', uvWarn: fbUv > 1, text: `Good conditions for an outdoor walk (${Math.round(wx.temp)}${uTemp}, ${weatherCodeToMeta(wx.code, 1).desc})${fbSpf}.` };
+    const fbUv = Math.round(Math.max(Number(wx.uv) || 0, Number(wx.uvMax) || 0));
+    return {
+      type: 'outdoor', icon: '🚶',
+      uvWarn: fbUv >= 3, uvVal: fbUv,
+      text: `Good conditions for an outdoor walk (${Math.round(wx.temp)}${uTemp}, ${weatherCodeToMeta(wx.code, 1).desc}).`
+    };
   }
 
   const fmtHr = h24 => {
@@ -3827,37 +4179,43 @@ function getWalkRecommendation(wx, nowDt = new Date()) {
     if (best.tooCold) reasons.push(`feels like ${dispFeels}${uTemp}`);
     if (best.badWx) reasons.push(desc.toLowerCase());
     if (best.tooWindy) reasons.push(`windy (${dispWind} ${uWind})`);
+    const indUv = Math.round(Math.max(Number(wx.uvMax) || 0, Number(wx.uv) || 0));
     return {
       type: 'indoor',
       icon: '🏃',
+      uvWarn: indUv >= 3,
+      uvVal: indUv,
       text: `Indoor walking pad recommended today — ${reasons.join(' & ')} outside.`
     };
   }
 
-  const bestUvRaw = (best.h.uv !== null && best.h.uv !== undefined)
-    ? Number(best.h.uv)
-    : (typeof wx.uvMax === 'number' ? Number(wx.uvMax) : (typeof wx.uv === 'number' ? Number(wx.uv) : 0));
-  const spfNote = bestUvRaw > 1 ? ` · 🧴 UV ${Math.round(bestUvRaw)} — wear sunscreen!` : '';
+  const walkHrUv = (best.h.uv !== null && best.h.uv !== undefined) ? Number(best.h.uv) : 0;
+  const peakUv = typeof wx.uvMax === 'number' ? Number(wx.uvMax) : 0;
+  const curUv = typeof wx.uv === 'number' ? Number(wx.uv) : 0;
+  const bestUvInt = Math.round(Math.max(walkHrUv, peakUv, curUv));
   const bundleNote = (best.flC !== null && best.flC < 0) ? ' (bundle up)' : '';
   return {
     type: 'outdoor',
     icon: '🚶',
-    uvWarn: bestUvRaw > 1,
-    text: `Best outdoor walk: ${fmtHr(best.hh)}–${fmtHr(best.hh + 1)} (${dispTemp}${uTemp}, ${desc}, ${dispWind} ${uWind})${bundleNote}${spfNote}`
+    uvWarn: bestUvInt >= 3,
+    uvVal: bestUvInt,
+    text: `Best outdoor walk: ${fmtHr(best.hh)}–${fmtHr(best.hh + 1)} (${dispTemp}${uTemp}, ${desc}, ${dispWind} ${uWind})${bundleNote}`
   };
 }
 
-function getCurrentSunscreenReminderText(wx) {
-  if (!wx) return '';
+function getCurrentSunscreenUv(wx) {
+  if (!wx) return 0;
   const curHr = new Date().getHours();
-  if (curHr < 7 || curHr >= 19) return '';
+  if (curHr < 7 || curHr >= 19) return 0;
   const curUv = (typeof wx.uv === 'number' && !isNaN(wx.uv)) ? wx.uv : 0;
   const maxUv = (typeof wx.uvMax === 'number' && !isNaN(wx.uvMax)) ? wx.uvMax : 0;
-  const effUv = curUv > 1 ? curUv : (curHr < 16 && maxUv > 1 ? maxUv : 0);
-  if (effUv > 1) {
-    return ` 🧴 UV ${Math.round(effUv)} outside — apply sunscreen if walking outdoors!`;
-  }
-  return '';
+  const effUv = Math.round(curUv >= 2.5 ? curUv : (curHr < 16 ? maxUv : curUv));
+  return effUv >= 3 ? effUv : 0;
+}
+
+function getCurrentSunscreenReminderText(wx) {
+  const uvInt = getCurrentSunscreenUv(wx);
+  return uvInt >= 3 ? `🧴 UV ${uvInt} today — wear sunscreen if going outside!` : '';
 }
 
 /* --- Smart Evening Sleep Coach Banner (3:00 PM Onward — Replaces Morning Walk Coach!) --- */
@@ -4252,10 +4610,7 @@ function evaluateMovementAlerts(allowChime = true) {
   }
 
   if (nextAlert) {
-    const spfCue = getCurrentSunscreenReminderText(wxData);
-    if (spfCue && !nextAlert.subtitle.includes('sunscreen')) {
-      nextAlert.subtitle = `${nextAlert.subtitle}${spfCue}`;
-    }
+    nextAlert.spfReminder = getCurrentSunscreenReminderText(wxData);
   }
   const prevKey = activeMoveAlert ? activeMoveAlert.key : '';
   activeMoveAlert = nextAlert;
@@ -4280,7 +4635,7 @@ function renderMovementAlertBanner() {
         <span class="move-alert-ico">${a.isMilestone ? '🚶' : '🪑'}</span>
         <div>
           <div class="move-alert-title">${esc(a.title)}</div>
-          <div class="move-alert-sub">${esc(a.subtitle)}</div>
+          <div class="move-alert-sub">${esc(a.subtitle)}${a.spfReminder ? `<div><span class="uv-spf-inline-red">${esc(a.spfReminder)}</span></div>` : ''}</div>
         </div>
       </div>
       <div class="move-alert-actions">
@@ -4490,11 +4845,13 @@ function loadCachedState() {
         shopExtras: parsed.shopExtras || [],
         dayOverrides: parsed.dayOverrides || {},
         extraMeals: parsed.extraMeals || [],
-        todos: parsed.todos || []
+        todos: parsed.todos || [],
+        routines: parsed.routines || [],
+        routineTicks: parsed.routineTicks || {}
       };
     }
   } catch (e) {}
-  return { settings: { start_date: '2026-12-07', household_portions: '3' }, dishes: [], types: [], plan: [], log: [], shopTicks: {}, sides: [], shopExtras: [], dayOverrides: {}, extraMeals: [], todos: [] };
+  return { settings: { start_date: '2026-12-07', household_portions: '3' }, dishes: [], types: [], plan: [], log: [], shopTicks: {}, sides: [], shopExtras: [], dayOverrides: {}, extraMeals: [], todos: [], routines: [], routineTicks: {} };
 }
 function saveCachedState() { try { localStorage.setItem(LS_STATE, JSON.stringify(state)); } catch (e) {} }
 
@@ -5865,11 +6222,126 @@ function aodSelectDate(ymd, ev) {
 }
 
 function getAodTimerBannerText() {
-  const ct = ui.customTimer;
-  if (ct.running && ct.remainingSec > 0) return `⏱ Timer ${formatDigitalHMS(ct.remainingSec)}`;
+  // Dedicated AOD Quick Timer widget displays ui.customTimer; show pill only for recipe step timers
   const runningStep = ui.timers.find(t => t.running && t.remainingSec > 0);
   if (runningStep) return `⏱ ${runningStep.label} ${formatTimerClock(runningStep.remainingSec)}`;
+  const doneStep = ui.timers.find(t => t.ringing);
+  if (doneStep) return `🔔 ${doneStep.label} — TIME'S UP!`;
   return '';
+}
+
+/* --- Animated Hourglass Inside Round Countdown Clock Ring (Shared by AOD & Menu Timer!) --- */
+function renderAnimatedTimerIconSVG(opts = {}) {
+  const {
+    state = 'idle', // 'idle' | 'running' | 'paused' | 'ringing'
+    ringDone = false,
+    frac = 1,       // 0..1 remaining fraction
+    size = 28,
+    dark = true,
+    ringId = ''
+  } = opts;
+  const r = 15.5;
+  const circ = 2 * Math.PI * r; // 97.39
+  const safeFrac = Math.max(0, Math.min(1, Number(frac) || 0));
+  const dashOffset = state === 'idle' ? 0 : (state === 'ringing' ? 0 : circ * (1 - safeFrac));
+  const trackCol = dark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.12)';
+  const ringCol = state === 'ringing'
+    ? '#ef4444'
+    : (state === 'running' ? '#38bdf8' : (state === 'paused' ? '#f59e0b' : (dark ? '#60a5fa' : '#0071e3')));
+  const frameCol = state === 'ringing'
+    ? '#fef08a'
+    : (dark ? '#e2e8f0' : '#334155');
+  const sandCol = state === 'ringing'
+    ? '#fca5a5'
+    : (state === 'running' ? '#38bdf8' : '#fbbf24');
+  const cls = `tm-anim-ico ${state}${ringDone ? ' ring-done' : ''}`;
+
+  return `
+    <span class="${cls}" style="width:${size}px;height:${size}px">
+      <svg width="${size}" height="${size}" viewBox="0 0 36 36">
+        <!-- Round Clock Progress Ring Border -->
+        <circle cx="18" cy="18" r="${r}" fill="none" stroke="${trackCol}" stroke-width="2.6"/>
+        <circle ${ringId ? `id="${ringId}"` : ''} class="tm-ring-progress" cx="18" cy="18" r="${r}" fill="none"
+                stroke="${ringCol}" stroke-width="2.6" stroke-linecap="round"
+                stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}"
+                transform="rotate(-90 18 18)"/>
+        <!-- Animated Hourglass Inside Ring -->
+        <g class="tm-hg-body">
+          <line x1="12.5" y1="10.2" x2="23.5" y2="10.2" stroke="${frameCol}" stroke-width="1.9" stroke-linecap="round"/>
+          <line x1="12.5" y1="25.8" x2="23.5" y2="25.8" stroke="${frameCol}" stroke-width="1.9" stroke-linecap="round"/>
+          <path d="M13.6 10.6 L22.4 10.6 L19 17.5 L22.4 25.4 L13.6 25.4 L17 17.5 Z"
+                fill="none" stroke="${frameCol}" stroke-width="1.35" stroke-linejoin="round" opacity="0.9"/>
+          <!-- Top Sand -->
+          <polygon class="tm-hg-top-sand" points="15.1,12.2 20.9,12.2 18,16.8" fill="${sandCol}" opacity="0.92"/>
+          <!-- Falling Sand Stream (visible when running) -->
+          ${state === 'running' ? `<line class="tm-hg-stream" x1="18" y1="17.2" x2="18" y2="23.8" stroke="${sandCol}" stroke-width="1.5" stroke-linecap="round"/>` : ''}
+          <!-- Bottom Sand Mound -->
+          <polygon class="tm-hg-bot-sand" points="14.9,24.6 21.1,24.6 18,20.2" fill="${sandCol}" opacity="${state === 'idle' ? '0.45' : '0.95'}"/>
+        </g>
+      </svg>
+    </span>
+  `;
+}
+
+function renderAodQuickTimerHtml() {
+  const ct = ui.customTimer;
+  const isPaused = !ct.running && !ct.ringing && ct.remainingSec > 0 && ct.remainingSec < ct.totalSec;
+  const stateStr = ct.ringing ? 'ringing' : (ct.running ? 'running' : (isPaused ? 'paused' : 'idle'));
+  const ringDone = ct.ringing && !alarmSoundActive;
+  const frac = ct.totalSec > 0 ? (ct.remainingSec / ct.totalSec) : 1;
+
+  if (ct.ringing) {
+    return `
+      <div class="aod-quick-timer ringing ${ringDone ? 'ring-done' : ''}" onclick="event.stopPropagation()">
+        ${renderAnimatedTimerIconSVG({ state: 'ringing', ringDone, frac: 1, size: 28, dark: true, ringId: 'aodTimerRingArc' })}
+        <span id="aodTimerDigits" class="aod-qt-digits">${ringDone ? "TIME'S UP!" : "🔔 TIME'S UP!"}</span>
+        <button type="button" class="aod-qt-mini stop" onclick="stopCustomTimerAlarm()" title="Dismiss timer alert">${ringDone ? '✓ OK' : '🔇 Stop'}</button>
+      </div>
+    `;
+  }
+
+  if (ct.running || isPaused) {
+    return `
+      <div class="aod-quick-timer ${stateStr}" onclick="event.stopPropagation()">
+        ${renderAnimatedTimerIconSVG({ state: stateStr, frac, size: 28, dark: true, ringId: 'aodTimerRingArc' })}
+        <span id="aodTimerDigits" class="aod-qt-digits">${formatDigitalHMS(ct.remainingSec)}</span>
+        <button type="button" class="aod-qt-mini" onclick="toggleCustomTimer()" title="${ct.running ? 'Pause timer' : 'Resume timer'}">${ct.running ? '⏸' : '▶'}</button>
+        <button type="button" class="aod-qt-mini" onclick="resetCustomTimer()" title="Reset timer">↺</button>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="aod-quick-timer idle" onclick="event.stopPropagation()" title="Quick Kitchen Timer — pick minutes and press Start">
+      ${renderAnimatedTimerIconSVG({ state: 'idle', frac: 1, size: 26, dark: true, ringId: 'aodTimerRingArc' })}
+      <div class="aod-qt-input-wrap">
+        <button type="button" class="aod-qt-step" onclick="nudgeAodTimerMins(-1, event)" title="-1 min">−</button>
+        <input id="aodTimerMinInput" class="aod-qt-input" type="number" min="1" max="600" value="${ct.inputMins}"
+               onclick="event.stopPropagation()"
+               oninput="onCustomMinChange(this.value)"
+               onkeydown="if(event.key==='Enter') startCustomTimerFromAod(event)" />
+        <span class="aod-qt-unit">m</span>
+        <button type="button" class="aod-qt-step" onclick="nudgeAodTimerMins(1, event)" title="+1 min">+</button>
+      </div>
+      <button type="button" class="aod-qt-play" onclick="startCustomTimerFromAod(event)" title="Start timer">▶</button>
+    </div>
+  `;
+}
+
+function nudgeAodTimerMins(delta, ev) {
+  if (ev) ev.stopPropagation();
+  const next = Math.max(1, Math.min(600, (Number(ui.customTimer.inputMins) || 15) + delta));
+  onCustomMinChange(next);
+  const inp = document.getElementById('aodTimerMinInput');
+  if (inp) inp.value = next;
+}
+
+function startCustomTimerFromAod(ev) {
+  if (ev) ev.stopPropagation();
+  unlockAudio(true);
+  const inp = document.getElementById('aodTimerMinInput');
+  const mins = Math.max(1, Math.min(600, Number(inp ? inp.value : ui.customTimer.inputMins) || 1));
+  setAndStartCustomTimer(mins);
 }
 
 /* ==================== HELPER RENDERERS FOR ALWAYS-ON DISPLAY v11 ==================== */
@@ -6089,6 +6561,24 @@ function getDefaultRoutinesData() {
   return list.map((x, i) => ({ ...x, sort_order: i + 1 }));
 }
 
+function normalizeRoutineTicksMap(rawTicks) {
+  const out = {};
+  if (!rawTicks || typeof rawTicks !== 'object') return out;
+  Object.keys(rawTicks).forEach(k => {
+    if (!rawTicks[k]) return;
+    // Normalize any legacy Date/ISO keys (e.g. "2026-12-18T07:00:00.000Z::u_m1" -> "2026-12-18::u_m1")
+    const parts = String(k).split('::');
+    if (parts.length >= 2 && /^\d{4}-\d{2}-\d{2}T/.test(parts[0])) {
+      const dt = new Date(parts[0]);
+      const ymd = !isNaN(dt.getTime()) ? formatYMD(dt) : parts[0].slice(0, 10);
+      out[ymd + '::' + parts.slice(1).join('::')] = true;
+    } else {
+      out[k] = true;
+    }
+  });
+  return out;
+}
+
 function hydrateRoutinesFromState(incomingRoutines, incomingTicks) {
   let list = Array.isArray(incomingRoutines) && incomingRoutines.length ? incomingRoutines : null;
   if (!list && state.settings && state.settings.routines_json) {
@@ -6097,16 +6587,22 @@ function hydrateRoutinesFromState(incomingRoutines, incomingTicks) {
       if (Array.isArray(p) && p.length) list = p;
     } catch (e) {}
   }
+  if (!list && Array.isArray(state.routines) && state.routines.length) {
+    list = state.routines;
+  }
   if (!list || !list.length) list = getDefaultRoutinesData();
 
-  let ticks = (incomingTicks && typeof incomingTicks === 'object' && Object.keys(incomingTicks).length)
-    ? { ...incomingTicks }
-    : (state.routineTicks && typeof state.routineTicks === 'object' ? { ...state.routineTicks } : {});
-  if (!Object.keys(ticks).length && state.settings && state.settings.routine_ticks_json) {
+  let ticks = {};
+  if (incomingTicks !== undefined && incomingTicks !== null && typeof incomingTicks === 'object') {
+    // Authoritative server sync (including empty {} when last tick was unchecked on another device!)
+    ticks = normalizeRoutineTicksMap(incomingTicks);
+  } else if (state.settings && state.settings.routine_ticks_json) {
     try {
       const pt = JSON.parse(state.settings.routine_ticks_json);
-      if (pt && typeof pt === 'object') ticks = pt;
+      if (pt && typeof pt === 'object') ticks = normalizeRoutineTicksMap(pt);
     } catch (e) {}
+  } else if (state.routineTicks && typeof state.routineTicks === 'object') {
+    ticks = normalizeRoutineTicksMap(state.routineTicks);
   }
   return { routines: list, routineTicks: ticks };
 }
@@ -6227,6 +6723,242 @@ function dfSkyWatermarkSVG(slotId) {
   </svg>`;
 }
 
+/* --- Press & Hold (Drag Up/Down OR Tap ▲/▼/✕) + Quick-Add Engine for Daily Flow --- */
+let dfActiveEditItemId = null;
+let dfHoldTimer = null;
+let dfDragState = null;
+let dfSuppressNextClick = false;
+
+function dfGroupKeyForItem(it) {
+  if (!it) return '';
+  if (it.section === 'routine') return `routine::${it.person}::${it.time_slot}`;
+  if (it.section === 'cleaning_daily') return `cleaning_daily::${it.time_slot}`;
+  return `${it.section}::${it.day_rule}`;
+}
+
+function dfOpenItemActions(itemId) {
+  dfActiveEditItemId = itemId;
+  if (nightState.active) renderNightDimOverlay();
+}
+
+function dfCloseItemActions(ev) {
+  if (ev) ev.stopPropagation();
+  if (!dfActiveEditItemId) return;
+  dfActiveEditItemId = null;
+  if (nightState.active) renderNightDimOverlay();
+}
+
+function dfItemClick(ev, itemId) {
+  if (ev) ev.stopPropagation();
+  if (dfSuppressNextClick) {
+    dfSuppressNextClick = false;
+    return;
+  }
+  if (dfActiveEditItemId === itemId) {
+    dfActiveEditItemId = null;
+    if (nightState.active) renderNightDimOverlay();
+    return;
+  }
+  if (dfActiveEditItemId) {
+    dfActiveEditItemId = null;
+  }
+  toggleRoutineItem(itemId, ev);
+}
+
+function dfCleanupPointerListeners() {
+  if (dfHoldTimer) { clearTimeout(dfHoldTimer); dfHoldTimer = null; }
+  window.removeEventListener('pointermove', dfOnGlobalPointerMove);
+  window.removeEventListener('pointerup', dfOnGlobalPointerUp);
+  window.removeEventListener('pointercancel', dfOnGlobalPointerUp);
+}
+
+function dfItemPointerDown(ev, itemId, groupKey) {
+  if (ev.button !== undefined && ev.button !== 0) return;
+  if (ev.target && ev.target.closest && ev.target.closest('.df-inline-actions')) return;
+  dfCleanupPointerListeners();
+  dfDragState = {
+    itemId,
+    groupKey,
+    startX: ev.clientX,
+    startY: ev.clientY,
+    active: false,
+    moved: false
+  };
+  dfHoldTimer = setTimeout(() => {
+    if (!dfDragState || dfDragState.itemId !== itemId) return;
+    dfDragState.active = true;
+    dfSuppressNextClick = true;
+    dfActiveEditItemId = itemId;
+    if (navigator.vibrate) { try { navigator.vibrate(18); } catch (ignore) {} }
+    if (nightState.active) renderNightDimOverlay();
+    const wrap = document.querySelector(`.df-item-wrap[data-df-id="${CSS.escape(itemId)}"]`);
+    if (wrap) wrap.classList.add('is-dragging');
+  }, 360);
+
+  window.addEventListener('pointermove', dfOnGlobalPointerMove, { passive: false });
+  window.addEventListener('pointerup', dfOnGlobalPointerUp);
+  window.addEventListener('pointercancel', dfOnGlobalPointerUp);
+}
+
+function dfOnGlobalPointerMove(ev) {
+  if (!dfDragState) return;
+  if (!dfDragState.active) {
+    // User is scrolling the page before hold timer triggered -> cancel hold cleanly
+    if (Math.abs(ev.clientX - dfDragState.startX) > 10 || Math.abs(ev.clientY - dfDragState.startY) > 10) {
+      dfCleanupPointerListeners();
+      dfDragState = null;
+    }
+    return;
+  }
+  ev.preventDefault();
+  const y = ev.clientY;
+  const siblings = Array.from(document.querySelectorAll(`.df-item-wrap[data-df-group="${CSS.escape(dfDragState.groupKey)}"]`));
+  const curIdx = siblings.findIndex(el => el.getAttribute('data-df-id') === dfDragState.itemId);
+  if (curIdx < 0) return;
+
+  if (curIdx > 0) {
+    const prevRect = siblings[curIdx - 1].getBoundingClientRect();
+    if (y < prevRect.top + prevRect.height * 0.55) {
+      dfDragState.moved = true;
+      moveRoutineItemInGroup(dfDragState.itemId, -1, false);
+      const wrap = document.querySelector(`.df-item-wrap[data-df-id="${CSS.escape(dfDragState.itemId)}"]`);
+      if (wrap) wrap.classList.add('is-dragging');
+      return;
+    }
+  }
+  if (curIdx < siblings.length - 1) {
+    const nextRect = siblings[curIdx + 1].getBoundingClientRect();
+    if (y > nextRect.top + nextRect.height * 0.45) {
+      dfDragState.moved = true;
+      moveRoutineItemInGroup(dfDragState.itemId, 1, false);
+      const wrap = document.querySelector(`.df-item-wrap[data-df-id="${CSS.escape(dfDragState.itemId)}"]`);
+      if (wrap) wrap.classList.add('is-dragging');
+    }
+  }
+}
+
+async function dfOnGlobalPointerUp() {
+  const st = dfDragState;
+  dfCleanupPointerListeners();
+  dfDragState = null;
+  if (!st || !st.active) return;
+
+  const wrap = document.querySelector(`.df-item-wrap[data-df-id="${CSS.escape(st.itemId)}"]`);
+  if (wrap) wrap.classList.remove('is-dragging');
+
+  if (st.moved) {
+    dfActiveEditItemId = null;
+    if (nightState.active) renderNightDimOverlay();
+    toast('↕️ Task order saved');
+    await persistRoutinesListToSheet(false);
+  }
+  // If user held without dragging, keep inline ▲ ▼ ✕ Done bar open so they can tap move/delete!
+  setTimeout(() => { dfSuppressNextClick = false; }, 120);
+}
+
+async function moveRoutineItemInGroup(itemId, dir, persistNow = true, ev = null) {
+  if (ev) ev.stopPropagation();
+  const list = getActiveRoutinesList();
+  const target = list.find(x => x.item_id === itemId);
+  if (!target) return;
+  const gKey = dfGroupKeyForItem(target);
+  const groupIndices = [];
+  list.forEach((x, idx) => { if (dfGroupKeyForItem(x) === gKey) groupIndices.push(idx); });
+  const pos = groupIndices.findIndex(idx => list[idx].item_id === itemId);
+  const swapPos = pos + dir;
+  if (pos < 0 || swapPos < 0 || swapPos >= groupIndices.length) return;
+
+  const idxA = groupIndices[pos];
+  const idxB = groupIndices[swapPos];
+  const tmp = list[idxA];
+  list[idxA] = list[idxB];
+  list[idxB] = tmp;
+  list.forEach((x, i) => { x.sort_order = i + 1; });
+  state.routines = list;
+  saveCachedState();
+
+  if (nightState.active) renderNightDimOverlay();
+  if (document.getElementById('dfEditorModalFlag')) renderDailyFlowEditorModal();
+  if (persistNow) {
+    await persistRoutinesListToSheet(false);
+  }
+}
+
+async function deleteRoutineItemDirect(itemId, ev) {
+  if (ev) ev.stopPropagation();
+  dfActiveEditItemId = null;
+  state.routines = getActiveRoutinesList().filter(x => x.item_id !== itemId);
+  state.routines.forEach((x, i) => { x.sort_order = i + 1; });
+  saveCachedState();
+  if (nightState.active) renderNightDimOverlay();
+  await persistRoutinesListToSheet(false);
+  toast('🗑️ Task removed & synced');
+}
+
+/* --- Fast 1-Tap Quick-Add Modal for Any Person or Home Reset Subsection --- */
+let dfQuickAddCtx = null;
+
+function openQuickAddRoutineModal(ctx, ev) {
+  if (ev) ev.stopPropagation();
+  dfActiveEditItemId = null;
+  dfQuickAddCtx = ctx;
+  const quickIcons = ctx.section === 'routine'
+    ? (ctx.person === 'Nael'
+      ? ['🪥', '🥛', '👕', '🧸', '🛁', '📖', '🍎', '😴', '🧴', '🌙', '👟', '⭐']
+      : ['💧', '🧼', '🧴', '☀️', '💊', '✨', '🏋️', '🚶', '🥗', '🍵', '📖', '🌙'])
+    : ['🧹', '🤖', '🛁', '🍳', '🧺', '🛏️', '🗑️', '🧸', '🖥️', '🚗', '📦', '🧊'];
+  const defaultIco = quickIcons[0];
+
+  openModal(`
+    <div class="sheet-head">
+      <div>
+        <div class="small muted">Quick Add · Syncs to Google Sheet</div>
+        <h2 class="sheet-title">+ ${esc(ctx.heading)}</h2>
+      </div>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+    <div class="field">
+      <label>Task Name</label>
+      <input id="dfQuickTitle" placeholder="${esc(ctx.placeholder || 'e.g. Apply eye cream / Wipe stove')}" onkeydown="if(event.key==='Enter') submitQuickAddRoutine()" />
+    </div>
+    <div class="field">
+      <label>Icon (optional)</label>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px">
+        <input id="dfQuickIcon" value="${defaultIco}" style="width:46px;text-align:center;padding:6px 4px;border-radius:9px;border:1px solid rgba(0,0,0,0.16);font-size:17px" />
+        ${quickIcons.map(ic => `<button type="button" class="df-emoji-chip" onclick="document.getElementById('dfQuickIcon').value='${ic}'">${ic}</button>`).join('')}
+      </div>
+    </div>
+    <button type="button" class="btn btn-primary" style="width:100%" onclick="submitQuickAddRoutine()">+ Add to ${esc(ctx.heading)}</button>
+  `);
+  const bd = document.querySelector('#modalRoot .backdrop');
+  if (bd) bd.style.zIndex = '260';
+  setTimeout(() => { const inp = document.getElementById('dfQuickTitle'); if (inp) inp.focus(); }, 60);
+}
+
+async function submitQuickAddRoutine() {
+  if (!dfQuickAddCtx) return;
+  const title = (document.getElementById('dfQuickTitle')?.value || '').trim();
+  if (!title) { toast('Enter a task name'); return; }
+  const icon = (document.getElementById('dfQuickIcon')?.value || '').trim();
+  const list = getActiveRoutinesList();
+  const newItem = {
+    item_id: 'rt_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+    section: dfQuickAddCtx.section,
+    person: dfQuickAddCtx.person,
+    time_slot: dfQuickAddCtx.time_slot,
+    day_rule: dfQuickAddCtx.day_rule || '',
+    icon: icon || (dfQuickAddCtx.section === 'routine' ? '✓' : '🧹'),
+    title,
+    sort_order: list.length + 1
+  };
+  list.push(newItem);
+  state.routines = list;
+  closeModal();
+  if (nightState.active) renderNightDimOverlay();
+  await persistRoutinesListToSheet(false);
+  toast(`✅ Added "${title}" & synced`);
+}
+
 function renderAodDailyFlowHtml(now, todayYmd, todayDate, isGuest) {
   const list = getActiveRoutinesList();
   const autoSlot = getCurrentTimeOfDaySlot(now);
@@ -6237,7 +6969,6 @@ function renderAodDailyFlowHtml(now, todayYmd, todayDate, isGuest) {
   const monthShort = todayDate.toLocaleDateString(undefined, { month: 'short' });
   const activeZone = getActiveMonthlyZoneObj(todayDate);
 
-  // Compute progress counts per time slot across all 3 family members
   const slotStats = {};
   DF_TIME_SLOTS.forEach(s => {
     const sItems = list.filter(x => x.section === 'routine' && x.time_slot === s.id);
@@ -6245,12 +6976,44 @@ function renderAodDailyFlowHtml(now, todayYmd, todayDate, isGuest) {
     slotStats[s.id] = { total: sItems.length, done: doneCnt };
   });
 
-  // Left: 3 Family Member Routine Cards (Umair, Maham, Nael)
+  const renderInteractiveTaskRow = (it, idx, totalInGroup, opts = {}) => {
+    const isD = isRoutineItemDone(it, todayYmd, todayDate);
+    const gKey = dfGroupKeyForItem(it);
+    const isEditing = dfActiveEditItemId === it.item_id;
+    const subNote = opts.subNote || '';
+    const isKid = Boolean(opts.isKid);
+    return `
+      <div class="df-item-wrap ${isEditing ? 'is-editing' : ''}" data-df-id="${esc(it.item_id)}" data-df-group="${esc(gKey)}" style="${opts.marginBottom ? 'margin-bottom:6px' : ''}">
+        <button type="button" class="df-item-btn ${isKid ? 'kid-btn' : ''} ${isD ? 'done' : ''}"
+                onpointerdown="dfItemPointerDown(event, '${esc(it.item_id)}', '${esc(gKey)}')"
+                oncontextmenu="event.preventDefault();dfOpenItemActions('${esc(it.item_id)}');return false"
+                onclick="dfItemClick(event, '${esc(it.item_id)}')">
+          <span class="df-chk">${isD ? '✓' : ''}</span>
+          ${it.icon ? `<span class="df-item-ico">${esc(it.icon)}</span>` : ''}
+          <span class="df-item-txt">
+            <div>${esc(it.title)}</div>
+            ${subNote ? `<div style="font-size:11px;font-weight:600;color:${isD ? '#6ee7b7' : '#94a3b8'};margin-top:1px">${esc(subNote)}</div>` : ''}
+          </span>
+        </button>
+        ${isEditing ? `
+          <div class="df-inline-actions" onclick="event.stopPropagation()">
+            <button type="button" class="df-act-btn" ${idx === 0 ? 'disabled' : ''} onclick="moveRoutineItemInGroup('${esc(it.item_id)}', -1, true, event)" title="Move up">▲ Up</button>
+            <button type="button" class="df-act-btn" ${idx === totalInGroup - 1 ? 'disabled' : ''} onclick="moveRoutineItemInGroup('${esc(it.item_id)}', 1, true, event)" title="Move down">▼ Down</button>
+            <button type="button" class="df-act-btn del" onclick="deleteRoutineItemDirect('${esc(it.item_id)}', event)" title="Delete task">✕</button>
+            <button type="button" class="df-act-btn ok" onclick="dfCloseItemActions(event)">Done</button>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  };
+
+  // Left: 3 Family Member Routine Cards (Umair, Maham, Nael) with Easy + Add at Top & Bottom!
   const peopleCardsHtml = DF_PEOPLE.map(p => {
     const pItems = list.filter(x => x.section === 'routine' && x.person === p.id && x.time_slot === activeSlot);
     const doneCnt = pItems.filter(x => isRoutineItemDone(x, todayYmd, todayDate)).length;
     const allDone = pItems.length > 0 && doneCnt === pItems.length;
     const cardStateCls = pItems.length ? (allDone ? 'st-green' : 'st-amber') : '';
+    const quickAddCall = `openQuickAddRoutineModal({section:'routine',person:'${p.id}',time_slot:'${activeSlot}',day_rule:'',heading:'${p.id} · ${activeSlotMeta.label}',placeholder:'Add ${activeSlot} task for ${p.id}…'}, event)`;
     return `
       <div class="df-person-card ${cardStateCls}">
         <div class="df-person-head">
@@ -6258,23 +7021,20 @@ function renderAodDailyFlowHtml(now, todayYmd, todayDate, isGuest) {
             <span class="df-person-av" style="background:${p.bg}">${p.av}</span>
             <span>${esc(p.id)}</span>
           </div>
-          <span class="df-prog-pill ${allDone ? 'done' : ''}">${allDone ? '✓ ' : ''}${doneCnt}/${pItems.length}</span>
+          <div style="display:flex;align-items:center;gap:6px">
+            <button type="button" class="df-head-add" onclick="${quickAddCall}" title="Quick add ${activeSlot} task for ${p.id}">+</button>
+            <span class="df-prog-pill ${allDone ? 'done' : ''}">${allDone ? '✓ ' : ''}${doneCnt}/${pItems.length}</span>
+          </div>
         </div>
-        ${pItems.length ? pItems.map(it => {
-          const isD = isRoutineItemDone(it, todayYmd, todayDate);
-          return `
-            <button type="button" class="df-item-btn ${p.isKid ? 'kid-btn' : ''} ${isD ? 'done' : ''}" onclick="toggleRoutineItem('${esc(it.item_id)}', event)">
-              <span class="df-chk">${isD ? '✓' : ''}</span>
-              ${it.icon ? `<span class="df-item-ico">${esc(it.icon)}</span>` : ''}
-              <span class="df-item-txt">${esc(it.title)}</span>
-            </button>
-          `;
-        }).join('') : `<div style="font-size:12.5px;color:#94a3b8;padding:8px 2px">No ${activeSlot} items. Tap <strong>+ Edit</strong> to add.</div>`}
+        ${pItems.length
+          ? pItems.map((it, idx) => renderInteractiveTaskRow(it, idx, pItems.length, { isKid: p.isKid })).join('')
+          : `<div style="font-size:12.5px;color:#94a3b8;padding:6px 2px">No ${activeSlot} items yet.</div>`}
+        <button type="button" class="df-bottom-add" onclick="${quickAddCall}">+ Add to ${esc(p.id)}</button>
       </div>
     `;
   }).join('');
 
-  // Right: Today's Home Reset Card (Morning/Night daily reset + Today's Weekly tasks + Active 5-Day Monthly Zone)
+  // Right: Today's Home Reset Card (with Easy + Add & Hold-to-Move/Delete on every task!)
   const homeDailySlot = (activeSlot === 'evening' || activeSlot === 'night') ? 'night' : 'morning';
   const dailyHomeItems = list.filter(x => x.section === 'cleaning_daily' && x.time_slot === homeDailySlot);
   const weeklyHomeItems = list.filter(x => x.section === 'cleaning_weekly' && x.day_rule === dayShort);
@@ -6286,34 +7046,25 @@ function renderAodDailyFlowHtml(now, todayYmd, todayDate, isGuest) {
   const zoneDone = monthlyZoneItems.length > 0 && monthlyZoneItems.every(x => isRoutineItemDone(x, todayYmd, todayDate));
   const isRoborockWeekday = todayDate.getDay() >= 1 && todayDate.getDay() <= 5;
 
-  const renderHomeItemBtn = (it, subNote = '') => {
-    const isD = isRoutineItemDone(it, todayYmd, todayDate);
-    return `
-      <button type="button" class="df-item-btn ${isD ? 'done' : ''}" style="margin-bottom:6px" onclick="toggleRoutineItem('${esc(it.item_id)}', event)">
-        <span class="df-chk">${isD ? '✓' : ''}</span>
-        ${it.icon ? `<span class="df-item-ico">${esc(it.icon)}</span>` : ''}
-        <span class="df-item-txt">
-          <div>${esc(it.title)}</div>
-          ${subNote ? `<div style="font-size:11px;font-weight:600;color:${isD ? '#6ee7b7' : '#94a3b8'};margin-top:1px">${esc(subNote)}</div>` : ''}
-        </span>
-      </button>
-    `;
-  };
+  const addDailyCall = `openQuickAddRoutineModal({section:'cleaning_daily',person:'Home',time_slot:'${homeDailySlot}',day_rule:'',heading:'Home · ${homeDailySlot === 'night' ? 'Night Reset' : 'Morning Check'}',placeholder:'e.g. Check doors / Empty sink…'}, event)`;
+  const addWeeklyCall = `openQuickAddRoutineModal({section:'cleaning_weekly',person:'Home',time_slot:'any',day_rule:'${dayShort}',heading:'Home · ${dayFull} Weekly',placeholder:'e.g. Wipe microwave / Clean mirror…'}, event)`;
+  const addMonthlyCall = `openQuickAddRoutineModal({section:'cleaning_monthly',person:'Home',time_slot:'any',day_rule:'${activeZone.rule}',heading:'Monthly Zone (${activeZone.label})',placeholder:'e.g. Organize pantry shelf…'}, event)`;
 
   return `
-    <div class="df-grid">
+    <div class="df-grid" onclick="dfCloseItemActions()">
       <!-- LEFT: COLOR-CODED TIME-OF-DAY FAMILY ROUTINES -->
       <div class="df-routines-panel tod-${activeSlot}">
         ${dfSkyWatermarkSVG(activeSlot)}
         <div class="aod-card-head" style="margin-bottom:8px">
-          <div class="aod-card-title" style="font-size:18px">
+          <div class="aod-card-title" style="font-size:18px;flex-wrap:wrap">
             <span>${activeSlotMeta.ico}</span>
             <span>Family Routines</span>
             <span class="aod-fresh-ts" style="color:rgba(226,232,240,0.72);font-size:11.5px;font-weight:700">${esc(activeSlotMeta.label)} · ${esc(activeSlotMeta.hours)}${ui.dfSlotOverride && ui.dfSlotOverride !== autoSlot ? ' (Preview)' : ''}</span>
           </div>
           <div style="display:flex;align-items:center;gap:6px">
+            <span class="aod-fresh-ts" style="color:rgba(203,213,225,0.62);font-size:10.5px">Hold task to move / ✕</span>
             ${ui.dfSlotOverride && ui.dfSlotOverride !== autoSlot ? `<button class="aod-mini-btn" onclick="event.stopPropagation();ui.dfSlotOverride=null;renderNightDimOverlay()">Now (${esc(autoSlot)})</button>` : ''}
-            <button class="aod-mini-btn" style="background:rgba(37,99,235,0.3);border-color:rgba(96,165,250,0.5);color:#e0f2fe" onclick="openDailyFlowEditorModal('Umair', event)">+ Edit</button>
+            <button class="aod-mini-btn" style="background:rgba(37,99,235,0.3);border-color:rgba(96,165,250,0.5);color:#e0f2fe" onclick="openDailyFlowEditorModal('Umair', event)">⚙️ Manage</button>
           </div>
         </div>
 
@@ -6323,7 +7074,7 @@ function renderAodDailyFlowHtml(now, todayYmd, todayDate, isGuest) {
               const st = slotStats[s.id] || { done: 0, total: 0 };
               const allD = st.total > 0 && st.done === st.total;
               return `
-                <button type="button" class="df-tod-btn ${activeSlot === s.id ? 'active slot-' + s.id : ''}" onclick="event.stopPropagation();ui.dfSlotOverride='${s.id}';renderNightDimOverlay()">
+                <button type="button" class="df-tod-btn ${activeSlot === s.id ? 'active slot-' + s.id : ''}" onclick="event.stopPropagation();dfActiveEditItemId=null;ui.dfSlotOverride='${s.id}';renderNightDimOverlay()">
                   <span>${s.ico} ${s.label}</span>
                   <span class="df-tod-cnt ${allD ? 'all-done' : ''}">${allD ? '✓ ' : ''}${st.done}/${st.total}</span>
                 </button>
@@ -6343,41 +7094,54 @@ function renderAodDailyFlowHtml(now, todayYmd, todayDate, isGuest) {
           <div class="aod-card-title" style="font-size:17px">🧹 Today's Home Reset</div>
           <div style="display:flex;align-items:center;gap:6px">
             <span class="df-prog-pill ${homeAllDone ? 'done' : ''}">${homeAllDone ? '✓ ' : ''}${homeDoneCnt}/${allHomeToday.length}</span>
-            <button class="aod-mini-btn" onclick="openDailyFlowEditorModal('Home', event)">+ Edit</button>
+            <button class="aod-mini-btn" onclick="openDailyFlowEditorModal('Home', event)">⚙️ Manage</button>
           </div>
         </div>
 
-        ${dailyHomeItems.length ? `
-          <div>
-            <div class="df-sec-lbl">
-              <span>${homeDailySlot === 'night' ? '🌙 Night Reset' : '🌅 Morning Check'}</span>
-              ${homeDailySlot === 'morning' && isRoborockWeekday ? '<span style="color:#60a5fa">🤖 Robot Vacuum Auto</span>' : ''}
-            </div>
-            ${dailyHomeItems.map(it => renderHomeItemBtn(it)).join('')}
+        <div>
+          <div class="df-sec-lbl">
+            <span>${homeDailySlot === 'night' ? '🌙 Night Reset' : '🌅 Morning Check'}</span>
+            <span style="display:inline-flex;align-items:center;gap:6px">
+              ${homeDailySlot === 'morning' && isRoborockWeekday ? '<span style="color:#60a5fa">🤖 Vacuum Auto</span>' : ''}
+              <button type="button" class="df-head-add" style="width:20px;height:20px;font-size:13px" onclick="${addDailyCall}" title="Add ${homeDailySlot} home reset task">+</button>
+            </span>
           </div>
-        ` : ''}
+          ${dailyHomeItems.length
+            ? dailyHomeItems.map((it, idx) => renderInteractiveTaskRow(it, idx, dailyHomeItems.length, { marginBottom: true })).join('')
+            : `<div style="font-size:12px;color:#94a3b8;padding:3px 0">No ${homeDailySlot} reset items.</div>`}
+        </div>
 
         <div>
           <div class="df-sec-lbl">
             <span>📅 ${esc(dayFull)} Weekly</span>
-            <span style="color:#fde68a">${esc(dayShort.toUpperCase())}</span>
+            <span style="display:inline-flex;align-items:center;gap:6px">
+              <span style="color:#fde68a">${esc(dayShort.toUpperCase())}</span>
+              <button type="button" class="df-head-add" style="width:20px;height:20px;font-size:13px" onclick="${addWeeklyCall}" title="Add ${dayFull} weekly task">+</button>
+            </span>
           </div>
-          ${weeklyHomeItems.length ? weeklyHomeItems.map(it => renderHomeItemBtn(it)).join('') : `<div style="font-size:12px;color:#94a3b8;padding:4px 0">No weekly tasks set for ${esc(dayFull)}.</div>`}
+          ${weeklyHomeItems.length
+            ? weeklyHomeItems.map((it, idx) => renderInteractiveTaskRow(it, idx, weeklyHomeItems.length, { marginBottom: true })).join('')
+            : `<div style="font-size:12px;color:#94a3b8;padding:4px 0">No weekly tasks set for ${esc(dayFull)}.</div>`}
         </div>
 
         <div class="df-zone-box ${zoneDone ? 'done' : ''}">
           <div class="df-sec-lbl" style="margin-bottom:6px">
             <span>🗓️ Monthly Zone (${esc(activeZone.label)})</span>
-            <span style="color:${zoneDone ? '#6ee7b7' : '#93c5fd'}">${zoneDone ? 'Done ✓' : 'Check once'}</span>
+            <span style="display:inline-flex;align-items:center;gap:6px">
+              <span style="color:${zoneDone ? '#6ee7b7' : '#93c5fd'}">${zoneDone ? 'Done ✓' : 'Check once'}</span>
+              <button type="button" class="df-head-add" style="width:20px;height:20px;font-size:13px" onclick="${addMonthlyCall}" title="Add task to ${activeZone.label}">+</button>
+            </span>
           </div>
-          ${monthlyZoneItems.length ? monthlyZoneItems.map(it => {
+          ${monthlyZoneItems.length ? monthlyZoneItems.map((it, idx) => {
             const isD = isRoutineItemDone(it, todayYmd, todayDate);
             const sub = isD
               ? `Done for ${monthShort} ${activeZone.minD}–${activeZone.maxD}`
               : `Check once during ${monthShort} ${activeZone.minD}–${activeZone.maxD}`;
-            return renderHomeItemBtn(it, sub);
+            return renderInteractiveTaskRow(it, idx, monthlyZoneItems.length, { subNote: sub, marginBottom: true });
           }).join('') : `<div style="font-size:12px;color:#94a3b8">No monthly zone set.</div>`}
         </div>
+
+        <button type="button" class="df-bottom-add" onclick="${addWeeklyCall}">+ Add ${esc(dayFull)} Task</button>
 
         <div class="df-rule-box">
           <div style="font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px">As We Go · Daily Habits</div>
@@ -6409,11 +7173,13 @@ function renderDailyFlowEditorModal() {
       return `
         <div style="margin-bottom:12px">
           <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:5px">${slot.ico} ${slot.label} (${slot.hours})</div>
-          ${items.length ? items.map(it => `
+          ${items.length ? items.map((it, idx) => `
             <div class="df-edit-row">
               <span style="font-size:16px">${esc(it.icon || '✓')}</span>
               <span style="flex:1;font-weight:700;font-size:13.5px">${esc(it.title)}</span>
-              <button type="button" class="btn btn-light btn-xs" onclick="deleteDailyFlowItem('${esc(it.item_id)}')">✕</button>
+              <button type="button" class="btn btn-light btn-xs" ${idx === 0 ? 'disabled' : ''} onclick="moveRoutineItemInGroup('${esc(it.item_id)}', -1, true, event)" title="Move up">▲</button>
+              <button type="button" class="btn btn-light btn-xs" ${idx === items.length - 1 ? 'disabled' : ''} onclick="moveRoutineItemInGroup('${esc(it.item_id)}', 1, true, event)" title="Move down">▼</button>
+              <button type="button" class="btn btn-light btn-xs" onclick="deleteDailyFlowItem('${esc(it.item_id)}')" title="Delete">✕</button>
             </div>
           `).join('') : `<div class="small muted" style="margin-bottom:6px">No items in ${slot.label}.</div>`}
         </div>
@@ -6437,27 +7203,35 @@ function renderDailyFlowEditorModal() {
     const weekly = list.filter(x => x.section === 'cleaning_weekly');
     const monthly = list.filter(x => x.section === 'cleaning_monthly');
 
-    const rowFn = (it, tag) => `
+    const rowFn = (it, tag, idx, grpLen) => `
       <div class="df-edit-row">
         <span class="badge" style="font-size:11px;flex-shrink:0">${esc(tag)}</span>
         <span>${esc(it.icon || '🧹')}</span>
         <span style="flex:1;font-weight:700;font-size:13px">${esc(it.title)}</span>
+        <button type="button" class="btn btn-light btn-xs" ${idx === 0 ? 'disabled' : ''} onclick="moveRoutineItemInGroup('${esc(it.item_id)}', -1, true, event)">▲</button>
+        <button type="button" class="btn btn-light btn-xs" ${idx === grpLen - 1 ? 'disabled' : ''} onclick="moveRoutineItemInGroup('${esc(it.item_id)}', 1, true, event)">▼</button>
         <button type="button" class="btn btn-light btn-xs" onclick="deleteDailyFlowItem('${esc(it.item_id)}')">✕</button>
       </div>
     `;
     bodyHtml = `
       <div style="margin-bottom:10px">
         <div style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:5px">Daily Reset (Morning &amp; Night)</div>
-        ${dailyM.map(it => rowFn(it, 'Morning')).join('')}
-        ${dailyN.map(it => rowFn(it, 'Night')).join('')}
+        ${dailyM.map((it, idx) => rowFn(it, 'Morning', idx, dailyM.length)).join('')}
+        ${dailyN.map((it, idx) => rowFn(it, 'Night', idx, dailyN.length)).join('')}
       </div>
       <div style="margin-bottom:10px">
         <div style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:5px">Weekly Schedule (Mon–Sun)</div>
-        ${weekly.map(it => rowFn(it, it.day_rule)).join('')}
+        ${DAY_NAMES.map(d => {
+          const dItems = weekly.filter(x => x.day_rule === d);
+          return dItems.map((it, idx) => rowFn(it, d, idx, dItems.length)).join('');
+        }).join('')}
       </div>
       <div style="margin-bottom:10px">
         <div style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:5px">Monthly 30-Day Rotation (5-Day Zones)</div>
-        ${monthly.map(it => rowFn(it, 'Days ' + it.day_rule)).join('')}
+        ${DF_MONTHLY_ZONES.map(z => {
+          const zItems = monthly.filter(x => x.day_rule === z.rule);
+          return zItems.map((it, idx) => rowFn(it, 'Days ' + z.rule, idx, zItems.length)).join('');
+        }).join('')}
       </div>
       <div style="border-top:1px solid var(--soft-border);padding-top:10px;margin-top:8px">
         <div style="font-weight:800;font-size:13px;margin-bottom:6px">Add Home Cleaning Task</div>
@@ -6479,7 +7253,7 @@ function renderDailyFlowEditorModal() {
   }
 
   openModal(`
-    <div class="sheet-head">
+    <div id="dfEditorModalFlag" class="sheet-head">
       <div>
         <h2 class="sheet-title">✨ Customize Routines &amp; Cleaning</h2>
         <div class="small muted">Changes sync straight to your Google Sheet &amp; daily Drive backup</div>
@@ -6548,6 +7322,7 @@ async function submitAddDailyFlowItem() {
 
 async function deleteDailyFlowItem(itemId) {
   state.routines = getActiveRoutinesList().filter(x => x.item_id !== itemId);
+  state.routines.forEach((x, i) => { x.sort_order = i + 1; });
   renderDailyFlowEditorModal();
   if (nightState.active) renderNightDimOverlay();
   await persistRoutinesListToSheet(false);
@@ -7286,11 +8061,15 @@ function renderNightDimOverlay() {
     const partsWalk = String(walkRec.text).split('—');
     const leadHi = partsWalk.length > 1 ? partsWalk[0].trim() : walkRec.text;
     const tailRest = partsWalk.length > 1 ? (' — ' + partsWalk.slice(1).join('—').trim()) : '';
+    const spfRedBadgeHtml = (walkRec.uvWarn && walkRec.uvVal >= 3)
+      ? `<span class="uv-spf-alert">🧴 UV ${walkRec.uvVal} — WEAR SUNSCREEN!</span>`
+      : '';
     walkStripHtml = `
       <div class="aod-walk-strip ${walkRec.type}" onclick="event.stopPropagation();openWeatherModal()" style="cursor:pointer" title="Based on Calgary hourly weather & AQI — tap for full forecast">
         <div class="aod-coach-main">
           <span class="aod-coach-tag">${walkRec.icon} ${tagTxt}</span>
           <span><span class="aod-coach-hi">${esc(leadHi)}</span>${esc(tailRest)}</span>
+          ${spfRedBadgeHtml}
         </div>
         <span class="aod-fresh-ts" style="color:rgba(241,245,249,0.78)">${wxData && wxData.fetchedAt ? 'Wx ' + esc(fmtFreshClock(wxData.fetchedAt)) : 'Until 3 PM'}</span>
       </div>
@@ -7377,9 +8156,12 @@ function renderNightDimOverlay() {
           </div>
 
           <div class="aod-hero-controls">
-            <div class="aod-mode-switch" title="Switch Always-On Display between Command Center and Daily Flow">
-              <button type="button" class="${ui.aodScreen !== 'dailyflow' ? 'active' : ''}" onclick="event.stopPropagation();ui.aodScreen='command';renderNightDimOverlay()">Command</button>
-              <button type="button" class="${ui.aodScreen === 'dailyflow' ? 'active' : ''}" onclick="event.stopPropagation();ui.aodScreen='dailyflow';ui.dfSlotOverride=null;renderNightDimOverlay()">Daily Flow</button>
+            <div class="aod-hero-midctrl">
+              <div class="aod-mode-switch" title="Switch Always-On Display between Command Center and Daily Flow">
+                <button type="button" class="${ui.aodScreen !== 'dailyflow' ? 'active' : ''}" onclick="event.stopPropagation();ui.aodScreen='command';renderNightDimOverlay()">Command</button>
+                <button type="button" class="${ui.aodScreen === 'dailyflow' ? 'active' : ''}" onclick="event.stopPropagation();ui.aodScreen='dailyflow';ui.dfSlotOverride=null;renderNightDimOverlay()">Daily Flow</button>
+              </div>
+              ${renderAodQuickTimerHtml()}
             </div>
             <div class="aod-btn-stack">
               <button class="aod-icon-btn wake" onclick="wakeFromNightDim()">☀️ Wake</button>
@@ -7454,9 +8236,8 @@ function checkNightDimAndRollover() {
     if (nightState.active) renderNightDimOverlay();
   }
 
-  // 2) Auto-wake immediately if an alarm is ringing or Cook Mode is open
-  const urgentBusy = activeApptAlarms.length > 0 || ui.customTimer.ringing || ui.timers.some(t => t.ringing) || ui.recipe.cookMode;
-  if (urgentBusy) {
+  // 2) Only auto-wake AOD if active Cook Mode is open (Calendar, Walking, Azaan & Timer banners float cleanly above AOD!)
+  if (ui.recipe.cookMode) {
     if (nightState.active) {
       nightState.active = false;
       nightState.manual = false;
@@ -12733,10 +13514,17 @@ function renderHeaderTimers() {
   if (ui.testingAlarm) ringingNames.push('Alarm Sound Test');
 
   if (alarmEl) {
+    const soundStopped = !alarmSoundActive;
     alarmEl.innerHTML = ringingNames.length ? `
-      <div class="alarm-banner">
-        <span>🔔 ${ui.testingAlarm && ringingNames.length === 1 ? 'Testing Kitchen Alarm Ring…' : 'Timer Finished: ' + esc(ringingNames.join(', '))}</span>
-        <button class="btn btn-xs" style="background:#fff;color:#b71c1c" onclick="dismissRingingTimers()">🔇 Silence &amp; Stop</button>
+      <div class="alarm-banner ${soundStopped ? 'ring-done' : ''}">
+        <div class="move-alert-main">
+          ${renderAnimatedTimerIconSVG({ state: 'ringing', ringDone: soundStopped, frac: 1, size: 32, dark: true })}
+          <div>
+            <div class="move-alert-title">${ui.testingAlarm && ringingNames.length === 1 ? 'Testing Kitchen Alarm Ring…' : "TIME'S UP! — " + esc(ringingNames.join(', '))}</div>
+            <div class="move-alert-sub">${soundStopped ? '1-minute ring finished — tap Dismiss to clear' : 'Ringing for up to 1 minute — tap Stop to silence'}</div>
+          </div>
+        </div>
+        <button class="move-alert-btn close-x" style="padding:0 12px" onclick="dismissRingingTimers()">${soundStopped ? '✓ Dismiss' : '🔇 Stop'}</button>
       </div>
     ` : '';
   }
@@ -13453,7 +14241,7 @@ function renderMoreTab() {
         <div class="mobile-hub-tile" onclick="enterNightDim(true)"><span class="ico">🌙</span><span>Wall Display</span></div>
       </div>
 
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px"><h1 class="page-title" style="margin:0">Settings &amp; Cook Log</h1><span class="badge">v40</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px"><h1 class="page-title" style="margin:0">Settings &amp; Cook Log</h1><span class="badge">v43</span></div>
 
       <div class="card" style="margin-bottom:14px">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
@@ -14722,15 +15510,19 @@ function formatTimerClock(sec) {
 function renderMainDigitalTimer() {
   const ct = ui.customTimer;
   const isPaused = !ct.running && !ct.ringing && ct.remainingSec > 0 && ct.remainingSec < ct.totalSec;
-  const cardState = ct.ringing ? 'ringing' : (ct.running ? 'running' : (isPaused ? 'paused' : ''));
-  const pctLeft = ct.totalSec > 0 ? Math.max(0, Math.min(100, (ct.remainingSec / ct.totalSec) * 100)) : 0;
-  const statusLbl = ct.ringing ? '🔔 TIME UP!' : (ct.running ? '⏱ RUNNING' : (isPaused ? '⏸ PAUSED' : '⏱ KITCHEN TIMER'));
+  const stateStr = ct.ringing ? 'ringing' : (ct.running ? 'running' : (isPaused ? 'paused' : 'idle'));
+  const ringDone = ct.ringing && !alarmSoundActive;
+  const cardState = ct.ringing ? (ringDone ? 'ringing ring-done' : 'ringing') : (ct.running ? 'running' : (isPaused ? 'paused' : ''));
+  const fracLeft = ct.totalSec > 0 ? Math.max(0, Math.min(1, ct.remainingSec / ct.totalSec)) : 1;
+  const pctLeft = fracLeft * 100;
+  const statusLbl = ct.ringing ? (ringDone ? "⏰ TIME'S UP! (RING FINISHED)" : "🔔 TIME'S UP!") : (ct.running ? '⏱ RUNNING' : (isPaused ? '⏸ PAUSED' : '⏱ KITCHEN TIMER'));
   const presets = [5, 10, 15, 30, 60];
 
   return `
     <section id="mainTimerCard" class="kitchen-timer-card ${cardState}">
       <div class="kt-top">
-        <div class="kt-clock-group">
+        <div class="kt-clock-group" style="align-items:center;gap:10px">
+          ${renderAnimatedTimerIconSVG({ state: stateStr, ringDone, frac: fracLeft, size: 42, dark: false, ringId: 'mainTimerRingArc' })}
           <div>
             <div id="mainTimerStatus" class="kt-label">${statusLbl}</div>
             <div id="mainTimerClock" class="kt-digits">${formatDigitalHMS(ct.remainingSec)}</div>
@@ -14738,7 +15530,7 @@ function renderMainDigitalTimer() {
         </div>
         <div class="kt-controls">
           ${ct.ringing ? `
-            <button class="btn btn-danger-solid btn-xs" onclick="stopCustomTimerAlarm()">🔇 Stop Ring</button>
+            <button class="btn btn-danger-solid btn-xs" onclick="stopCustomTimerAlarm()">${ringDone ? '✓ Dismiss' : '🔇 Stop Ring'}</button>
           ` : `
             ${(!ct.running && !isPaused) ? `
               <div class="kt-min-wrap" title="Enter minutes (e.g. 15, 45, 90)">
@@ -14775,14 +15567,23 @@ function renderMainDigitalTimer() {
 
 function updateMainTimerDOMOnly() {
   const ct = ui.customTimer;
+  const isPaused = !ct.running && !ct.ringing && ct.remainingSec > 0 && ct.remainingSec < ct.totalSec;
+  const frac = ct.totalSec > 0 ? Math.max(0, Math.min(1, ct.remainingSec / ct.totalSec)) : 0;
+  const pct = frac * 100;
+  const circ = 2 * Math.PI * 15.5;
+  const dashOffset = (ct.running || isPaused) ? (circ * (1 - frac)).toFixed(1) : '0';
+
   const clockEl = document.getElementById('mainTimerClock');
   const progEl = document.getElementById('mainTimerProgress');
+  const mainRing = document.getElementById('mainTimerRingArc');
   if (clockEl) clockEl.textContent = formatDigitalHMS(ct.remainingSec);
-  if (progEl) {
-    const isPaused = !ct.running && !ct.ringing && ct.remainingSec > 0 && ct.remainingSec < ct.totalSec;
-    const pct = ct.totalSec > 0 ? Math.max(0, Math.min(100, (ct.remainingSec / ct.totalSec) * 100)) : 0;
-    progEl.style.width = ((ct.running || isPaused || ct.ringing) ? pct.toFixed(1) : 0) + '%';
-  }
+  if (progEl) progEl.style.width = ((ct.running || isPaused || ct.ringing) ? pct.toFixed(1) : 0) + '%';
+  if (mainRing) mainRing.setAttribute('stroke-dashoffset', dashOffset);
+
+  const aodDigits = document.getElementById('aodTimerDigits');
+  const aodRing = document.getElementById('aodTimerRingArc');
+  if (aodDigits && (ct.running || isPaused)) aodDigits.textContent = formatDigitalHMS(ct.remainingSec);
+  if (aodRing && (ct.running || isPaused)) aodRing.setAttribute('stroke-dashoffset', dashOffset);
 }
 
 function onCustomMinChange(val) {
@@ -14807,6 +15608,7 @@ function startCustomTimer() {
   ct.running = true;
   ct.ringing = false;
   render();
+  if (nightState.active) renderNightDimOverlay();
 }
 
 function setAndStartCustomTimer(mins) {
@@ -14820,6 +15622,7 @@ function setAndStartCustomTimer(mins) {
   ct.running = true;
   ct.ringing = false;
   render();
+  if (nightState.active) renderNightDimOverlay();
 }
 
 function toggleCustomTimer() {
@@ -14837,6 +15640,7 @@ function toggleCustomTimer() {
     requestWakeLock();
   }
   render();
+  if (nightState.active) renderNightDimOverlay();
 }
 
 function adjustCustomTimer(deltaSec) {
@@ -14862,6 +15666,7 @@ function resetCustomTimer() {
   if (!anyTimerRinging()) stopAlarmLoop();
   releaseWakeLockIfIdle();
   render();
+  if (nightState.active) renderNightDimOverlay();
 }
 
 function stopCustomTimerAlarm() {
@@ -14916,6 +15721,7 @@ function dismissRingingTimers() {
   stopAlarmLoop();
   releaseWakeLockIfIdle();
   render();
+  if (nightState.active) renderNightDimOverlay();
   if (document.getElementById('timerTrayRoot')) renderRecipeModal();
 }
 
@@ -14942,8 +15748,8 @@ setInterval(() => {
         ct.ringing = true;
         ct.endsAt = null;
         justFinished = true;
-        startAlarmLoop(28);
-        toast('🔔 Kitchen Timer Done!');
+        startAlarmLoop(60);
+        toast("🔔 Time's up! Kitchen Timer done!");
       } else {
         updateMainTimerDOMOnly();
         if (ui.tab !== 'menu') renderHeaderTimers();
@@ -14963,8 +15769,8 @@ setInterval(() => {
           t.ringing = true;
           t.endsAt = null;
           justFinished = true;
-          startAlarmLoop(28);
-          toast(`🔔 Timer done: ${t.label}!`);
+          startAlarmLoop(60);
+          toast(`🔔 Time's up: ${t.label}!`);
         }
       }
     }
@@ -14972,6 +15778,7 @@ setInterval(() => {
 
   if (justFinished) {
     render();
+    if (nightState.active) renderNightDimOverlay();
     if (document.getElementById('timerTrayRoot')) renderRecipeModal();
   } else if (stepChanged) {
     renderHeaderTimers();
