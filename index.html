@@ -625,7 +625,32 @@
       user-select: none;
       overflow-y: auto;
       overflow-x: hidden;
-      transition: filter 0.35s ease;
+      transition: filter 0.35s ease, background 0.6s ease;
+    }
+    /* Subtle Cohesive Time-of-Day Ambient Page Glows (Aligns Entire Command Center & Daily Flow!) */
+    .aod-overlay.aod-tod-morning {
+      background:
+        radial-gradient(ellipse 90% 42% at 50% -6%, rgba(251, 191, 36, 0.16) 0%, rgba(245, 158, 11, 0.06) 44%, transparent 72%),
+        radial-gradient(circle at 14% 18%, rgba(56, 189, 248, 0.09) 0%, transparent 48%),
+        linear-gradient(180deg, #131a2b 0%, #0b101b 45%, #070a12 100%);
+    }
+    .aod-overlay.aod-tod-afternoon {
+      background:
+        radial-gradient(ellipse 90% 42% at 50% -6%, rgba(56, 189, 248, 0.18) 0%, rgba(14, 165, 233, 0.07) 44%, transparent 72%),
+        radial-gradient(circle at 82% 16%, rgba(250, 204, 21, 0.08) 0%, transparent 46%),
+        linear-gradient(180deg, #0f1d33 0%, #0a1221 48%, #070b14 100%);
+    }
+    .aod-overlay.aod-tod-evening {
+      background:
+        radial-gradient(ellipse 92% 44% at 48% -6%, rgba(251, 113, 133, 0.17) 0%, rgba(249, 115, 22, 0.09) 42%, transparent 72%),
+        radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.10) 0%, transparent 48%),
+        linear-gradient(180deg, #1d152a 0%, #101020 48%, #080914 100%);
+    }
+    .aod-overlay.aod-tod-night {
+      background:
+        radial-gradient(ellipse 90% 44% at 50% -6%, rgba(99, 102, 241, 0.18) 0%, rgba(56, 189, 248, 0.06) 44%, transparent 72%),
+        radial-gradient(circle at 18% 22%, rgba(129, 140, 248, 0.08) 0%, transparent 48%),
+        linear-gradient(180deg, #10142a 0%, #090c1a 48%, #050710 100%);
     }
     .aod-overlay.extra-dim { filter: brightness(0.62); }
 
@@ -671,17 +696,64 @@
         padding: 12px 14px;
       }
     }
-    .aod-hero-bg {
-      position: absolute; inset: 0; z-index: 0;
-      background-size: cover; background-position: center;
-      opacity: 0.24;
-      transition: background-image 0.6s ease;
+    /* Time-of-Day Hero Sky Themes (Morning Sunrise | Afternoon Blue | Evening Sunset | Night Starlight) */
+    .aod-hero.tod-morning {
+      background:
+        radial-gradient(circle at 36% 108%, rgba(251, 191, 36, 0.34) 0%, rgba(245, 158, 11, 0.14) 36%, transparent 66%),
+        linear-gradient(115deg, #1b243b 0%, #243352 46%, #1e2940 78%, #151c2e 100%);
+      border-color: rgba(251, 191, 36, 0.36);
+      box-shadow: 0 0 26px rgba(245, 158, 11, 0.14), 0 8px 26px rgba(0, 0, 0, 0.45);
+    }
+    .aod-hero.tod-afternoon {
+      background:
+        radial-gradient(circle at 42% 8%, rgba(253, 224, 71, 0.20) 0%, rgba(56, 189, 248, 0.22) 38%, transparent 72%),
+        linear-gradient(115deg, #0f223d 0%, #15345a 48%, #122947 80%, #0d1b30 100%);
+      border-color: rgba(56, 189, 248, 0.38);
+      box-shadow: 0 0 26px rgba(14, 165, 233, 0.15), 0 8px 26px rgba(0, 0, 0, 0.45);
+    }
+    .aod-hero.tod-evening {
+      background:
+        radial-gradient(circle at 38% 112%, rgba(251, 146, 60, 0.36) 0%, rgba(244, 63, 94, 0.18) 38%, transparent 68%),
+        radial-gradient(circle at 82% 10%, rgba(129, 140, 248, 0.20) 0%, transparent 52%),
+        linear-gradient(115deg, #271a33 0%, #341e38 46%, #1f1b38 78%, #141328 100%);
+      border-color: rgba(251, 146, 60, 0.40);
+      box-shadow: 0 0 26px rgba(249, 115, 22, 0.16), 0 8px 26px rgba(0, 0, 0, 0.46);
+    }
+    .aod-hero.tod-night {
+      background:
+        radial-gradient(circle at 46% 18%, rgba(129, 140, 248, 0.24) 0%, rgba(56, 189, 248, 0.10) 36%, transparent 68%),
+        linear-gradient(115deg, #0d1228 0%, #161d3e 48%, #111834 80%, #0a0e1f 100%);
+      border-color: rgba(129, 140, 248, 0.38);
+      box-shadow: 0 0 26px rgba(99, 102, 241, 0.16), 0 8px 26px rgba(0, 0, 0, 0.48);
+    }
+    .aod-hero-sky {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .aod-hero-sky svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
     .aod-hero-scrim {
       position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(90deg, rgba(8,12,22,0.88) 0%, rgba(12,19,34,0.62) 50%, rgba(8,12,22,0.88) 100%);
+      background: linear-gradient(90deg, rgba(8,12,22,0.52) 0%, rgba(10,16,30,0.16) 44%, rgba(10,16,30,0.28) 72%, rgba(8,12,22,0.58) 100%);
+      pointer-events: none;
     }
-    .aod-hero > *:not(.aod-hero-bg):not(.aod-hero-scrim) { position: relative; z-index: 2; }
+    .aod-hero > *:not(.aod-hero-sky):not(.aod-hero-scrim) { position: relative; z-index: 2; }
+    .aod-hm, .aod-wx-hero-temp, .aod-date-main {
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+    }
+    @keyframes aodStarTwinkle {
+      0%, 100% { opacity: 0.38; }
+      50%      { opacity: 0.96; }
+    }
+    .aod-star-tw1 { animation: aodStarTwinkle 3.8s ease-in-out infinite; }
+    .aod-star-tw2 { animation: aodStarTwinkle 5.2s ease-in-out 1.4s infinite; }
+    .aod-star-tw3 { animation: aodStarTwinkle 4.4s ease-in-out 2.6s infinite; }
 
     .aod-clock-col {
       display: flex; flex-direction: column; justify-content: center;
@@ -4928,8 +5000,9 @@ function renderWeatherPill() {
   const hl = (typeof wxData.high === 'number' && typeof wxData.low === 'number')
     ? `<span class="ambient-wx-hl">H:${Math.round(wxData.high)}° L:${Math.round(wxData.low)}°</span>` : '';
   const uvMax = typeof wxData.uvMax === 'number' ? wxData.uvMax : wxData.uv;
-  const uvChip = typeof uvMax === 'number'
-    ? `<span class="ambient-wx-chip" title="Max UV today">☀️ UV ${uvMax.toFixed(0)}</span>` : '';
+  const uvM = typeof uvMax === 'number' ? uvMeta(uvMax) : null;
+  const uvChip = uvM
+    ? `<span class="ambient-wx-chip" title="Max UV today: ${uvMax.toFixed(0)} (${uvM.label} — ${uvM.tip})"><i style="width:6px;height:6px;border-radius:50%;background:${uvM.color};display:inline-block"></i>UV <b style="color:${uvM.color}">${uvMax.toFixed(0)}</b></span>` : '';
   const windChip = typeof wxData.wind === 'number'
     ? `<span class="ambient-wx-chip" title="Wind speed">💨 ${Math.round(wxData.wind)} ${wxData.unit === 'F' ? 'mph' : 'km/h'}</span>` : '';
   const aqiChip = typeof wxData.aqi === 'number'
@@ -6684,6 +6757,177 @@ async function toggleRoutineItem(itemId, ev) {
   }
 }
 
+/* --- Scenic Live Sky & Weather Artwork for Always-On Display Top Hero Banner (v44) --- */
+function aodHeroSkyArtSVG(slotId, wx) {
+  const code = (wx && typeof wx.code === 'number') ? wx.code : 0;
+  const isPartlyCloudy = code === 1 || code === 2;
+  const isOvercast = code === 3 || code === 45 || code === 48;
+  const isRain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95;
+  const isSnow = (code >= 71 && code <= 77) || code === 85 || code === 86;
+  const hasClouds = isPartlyCloudy || isOvercast || isRain || isSnow;
+
+  let celestial = '';
+  let mountainFill = '#090e1c';
+  let mountainBack = '#111a30';
+
+  if (slotId === 'morning') {
+    mountainFill = '#11182c';
+    mountainBack = '#1b2642';
+    celestial = `
+      <!-- Warm Sunrise Halo & Rising Sun -->
+      <circle cx="430" cy="112" r="95" fill="url(#aodSunGlowM)"/>
+      <circle cx="430" cy="108" r="34" fill="#fbbf24" fill-opacity="0.42"/>
+      <circle cx="430" cy="108" r="21" fill="#fef08a" fill-opacity="0.62"/>
+      <g stroke="#fde68a" stroke-width="2.2" stroke-linecap="round" opacity="0.34">
+        <line x1="430" y1="54" x2="430" y2="68"/>
+        <line x1="392" y1="68" x2="402" y2="78"/>
+        <line x1="468" y1="68" x2="458" y2="78"/>
+        <line x1="376" y1="98" x2="390" y2="100"/>
+        <line x1="484" y1="98" x2="470" y2="100"/>
+      </g>
+      <!-- Soft Morning Horizon Clouds -->
+      <g fill="#fde68a" opacity="${hasClouds ? '0.24' : '0.13'}">
+        <path d="M220 76 Q234 58 256 64 Q270 50 294 60 Q312 60 318 76 Z"/>
+        <path d="M745 58 Q760 40 784 46 Q800 32 826 44 Q846 46 850 60 Z"/>
+      </g>
+    `;
+  } else if (slotId === 'afternoon') {
+    mountainFill = '#0c182c';
+    mountainBack = '#152946';
+    celestial = `
+      <!-- Radiant Midday Sun & Bright Sky Halo -->
+      <circle cx="465" cy="24" r="92" fill="url(#aodSunGlowA)"/>
+      <circle cx="465" cy="24" r="24" fill="#fef08a" fill-opacity="0.54"/>
+      <g stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round" opacity="0.36">
+        <line x1="465" y1="56" x2="465" y2="68"/>
+        <line x1="430" y1="42" x2="420" y2="50"/>
+        <line x1="500" y1="42" x2="510" y2="50"/>
+        <line x1="422" y1="22" x2="408" y2="22"/>
+        <line x1="508" y1="22" x2="522" y2="22"/>
+      </g>
+      <!-- Soft Daytime Clouds -->
+      <g fill="#e0f2fe" opacity="${hasClouds ? '0.26' : '0.15'}">
+        <path d="M210 66 Q226 44 252 50 Q268 34 298 46 Q320 48 326 66 Z"/>
+        <path d="M715 54 Q732 34 760 40 Q778 24 808 38 Q828 40 834 56 Z"/>
+        <path d="M980 74 Q994 58 1016 62 Q1030 50 1052 60 Q1068 62 1072 74 Z"/>
+      </g>
+    `;
+  } else if (slotId === 'evening') {
+    mountainFill = '#131024';
+    mountainBack = '#221736';
+    celestial = `
+      <!-- Warm Sunset Glow + Early Twilight Stars -->
+      <circle cx="445" cy="112" r="102" fill="url(#aodSunGlowE)"/>
+      <circle cx="445" cy="108" r="32" fill="#fb7185" fill-opacity="0.46"/>
+      <circle cx="445" cy="108" r="18" fill="#fdba74" fill-opacity="0.62"/>
+      <g fill="#fdba74" opacity="${hasClouds ? '0.24' : '0.15'}">
+        <path d="M245 78 Q260 60 284 66 Q300 54 326 64 Q344 66 350 78 Z"/>
+        <path d="M720 62 Q738 46 764 52 Q782 40 808 50 Q828 52 832 64 Z"/>
+      </g>
+      <g fill="#e0e7ff">
+        <circle class="aod-star-tw1" cx="760" cy="20" r="1.8"/>
+        <circle class="aod-star-tw2" cx="842" cy="30" r="1.5"/>
+        <circle class="aod-star-tw3" cx="920" cy="18" r="2.0"/>
+        <circle class="aod-star-tw1" cx="1015" cy="28" r="1.6"/>
+        <circle class="aod-star-tw2" cx="685" cy="24" r="1.4"/>
+      </g>
+    `;
+  } else {
+    // Night: Crescent Moon + Twinkling Starfield + Soft Night Clouds
+    mountainFill = '#080c1a';
+    mountainBack = '#111833';
+    celestial = `
+      <!-- Crescent Moon & Soft Moonlit Halo -->
+      <circle cx="468" cy="38" r="76" fill="url(#aodMoonGlowN)"/>
+      <path d="M474 16 A22 22 0 1 0 492 52 A16.5 16.5 0 1 1 474 16 Z" fill="#e0e7ff" fill-opacity="0.72"/>
+      <!-- Twinkling Starfield -->
+      <g fill="#e0e7ff">
+        <circle class="aod-star-tw1" cx="195" cy="22" r="1.6"/>
+        <circle class="aod-star-tw2" cx="248" cy="40" r="1.3"/>
+        <circle class="aod-star-tw3" cx="305" cy="18" r="2.0"/>
+        <circle class="aod-star-tw1" cx="352" cy="48" r="1.4"/>
+        <circle class="aod-star-tw2" cx="394" cy="24" r="1.7"/>
+        <circle class="aod-star-tw3" cx="540" cy="20" r="1.5"/>
+        <circle class="aod-star-tw1" cx="610" cy="36" r="1.9"/>
+        <circle class="aod-star-tw2" cx="678" cy="16" r="1.4"/>
+        <circle class="aod-star-tw3" cx="744" cy="42" r="1.7"/>
+        <circle class="aod-star-tw1" cx="818" cy="22" r="2.1"/>
+        <circle class="aod-star-tw2" cx="892" cy="34" r="1.5"/>
+        <circle class="aod-star-tw3" cx="968" cy="18" r="1.8"/>
+        <circle class="aod-star-tw1" cx="1048" cy="30" r="1.4"/>
+        <circle class="aod-star-tw2" cx="1120" cy="20" r="1.7"/>
+      </g>
+      <g fill="#a5b4fc" opacity="${hasClouds ? '0.20' : '0.09'}">
+        <path d="M240 76 Q256 60 282 64 Q298 52 324 62 Q342 64 346 76 Z"/>
+        <path d="M770 68 Q786 52 814 58 Q830 46 856 56 Q874 58 878 68 Z"/>
+      </g>
+    `;
+  }
+
+  // Extra live weather overlay (Overcast clouds, Rain streaks, or Snowflakes)
+  let wxOverlay = '';
+  if (isOvercast || isRain || isSnow) {
+    wxOverlay += `
+      <g fill="#cbd5e1" opacity="${isOvercast ? '0.20' : '0.16'}">
+        <path d="M350 48 Q372 24 406 32 Q428 16 462 30 Q488 32 496 50 Z"/>
+        <path d="M560 60 Q580 38 612 46 Q632 32 664 44 Q686 46 692 62 Z"/>
+      </g>
+    `;
+  }
+  if (isSnow) {
+    wxOverlay += `
+      <g fill="#f8fafc" opacity="0.58">
+        <circle cx="290" cy="32" r="2.0"/><circle cx="385" cy="56" r="2.3"/><circle cx="465" cy="48" r="1.8"/>
+        <circle cx="555" cy="34" r="2.2"/><circle cx="640" cy="64" r="2.0"/><circle cx="725" cy="38" r="2.4"/>
+        <circle cx="810" cy="60" r="1.9"/><circle cx="910" cy="42" r="2.2"/><circle cx="1010" cy="54" r="1.8"/>
+      </g>
+    `;
+  } else if (isRain) {
+    wxOverlay += `
+      <g stroke="#7dd3fc" stroke-width="1.4" stroke-linecap="round" opacity="0.34">
+        <line x1="310" y1="36" x2="302" y2="54"/><line x1="395" y1="42" x2="387" y2="60"/>
+        <line x1="480" y1="34" x2="472" y2="52"/><line x1="575" y1="44" x2="567" y2="62"/>
+        <line x1="665" y1="38" x2="657" y2="56"/><line x1="760" y1="40" x2="752" y2="58"/>
+        <line x1="855" y1="36" x2="847" y2="54"/><line x1="945" y1="44" x2="937" y2="62"/>
+      </g>
+    `;
+  }
+
+  return `
+    <div class="aod-hero-sky">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="aodSunGlowM" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fde047" stop-opacity="0.48"/>
+            <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="aodSunGlowA" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.44"/>
+            <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="aodSunGlowE" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fdba74" stop-opacity="0.50"/>
+            <stop offset="52%" stop-color="#f43f5e" stop-opacity="0.20"/>
+            <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="aodMoonGlowN" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#c7d2fe" stop-opacity="0.34"/>
+            <stop offset="60%" stop-color="#6366f1" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        ${celestial}
+        ${wxOverlay}
+        <!-- Subtle Layered Mountain Horizon Silhouette -->
+        <path d="M0 120 L0 94 L120 74 L245 96 L390 68 L530 92 L690 64 L845 92 L995 72 L1120 90 L1200 78 L1200 120 Z" fill="${mountainBack}" opacity="0.58"/>
+        <path d="M0 120 L0 104 L165 88 L315 106 L485 84 L650 104 L820 82 L985 102 L1135 88 L1200 96 L1200 120 Z" fill="${mountainFill}" opacity="0.72"/>
+      </svg>
+    </div>
+  `;
+}
+
 function dfSkyWatermarkSVG(slotId) {
   if (slotId === 'morning') {
     return `<svg class="df-sky-watermark" viewBox="0 0 160 100" fill="none">
@@ -8099,13 +8343,20 @@ function renderNightDimOverlay() {
     : (nightCfg.extraDimNight && isWithinNightWindow(now));
   const shiftStyle = nightCfg.pixelShift ? `transform:translate(${nightState.shiftX}px, ${nightState.shiftY}px)` : '';
 
+  const aodTodSlot = getCurrentTimeOfDaySlot(now);
+  const aodUvVal = (wxData && typeof wxData.uvMax === 'number') ? wxData.uvMax : (wxData && typeof wxData.uv === 'number' ? wxData.uv : null);
+  const aodUvMeta = aodUvVal !== null ? uvMeta(aodUvVal) : null;
+  const aodUvStyle = aodUvMeta
+    ? `color:${aodUvMeta.color}${aodUvVal >= 3 ? `;text-shadow:0 0 10px ${aodUvMeta.color}66` : ''}`
+    : 'color:#e2e8f0';
+
   root.innerHTML = `
-    <div id="aodOverlay" class="aod-overlay ${extraDimOn ? 'extra-dim' : ''}">
+    <div id="aodOverlay" class="aod-overlay aod-tod-${aodTodSlot} ${extraDimOn ? 'extra-dim' : ''}">
       <div id="aodShell" class="aod-shell ${walkStripHtml || illnessStripHtml ? 'has-top-strip' : ''}" style="${shiftStyle}">
 
-        <!-- ROW 1: HERO BANNER (WIDER GIANT CLOCK | BIG TEMP + UV/WIND/AQI | DATE + PRAYER + ILLNESS + CONTROLS) -->
-        <div class="aod-hero" style="background:${scene.fallback}">
-          <div class="aod-hero-bg" style="background-image:url('${scene.url}')"></div>
+        <!-- ROW 1: HERO BANNER WITH LIVE SKY ARTWORK (CLOCK | BIG TEMP + COLORED UV/WIND/AQI | DATE + PRAYER | CONTROLS) -->
+        <div class="aod-hero tod-${aodTodSlot}">
+          ${aodHeroSkyArtSVG(aodTodSlot, wxData)}
           <div class="aod-hero-scrim"></div>
 
           <div class="aod-clock-col" onclick="wakeFromNightDim()" title="Tap to wake full Home Dashboard">
@@ -8123,7 +8374,7 @@ function renderNightDimOverlay() {
               <div class="aod-wx-hero-cond">${esc(wxDesc)}</div>
               <div class="aod-wx-hero-feels">${wxData && typeof wxData.feelsLike === 'number' ? `Feels like ${Math.round(wxData.feelsLike)}${wxData.unit === 'F' ? '°F' : '°C'}` : esc(wxCfg.city)}${wxHL ? ' · ' + esc(wxHL) : ''}</div>
               <div class="aod-wx-hero-stats">
-                <span>UV <b>${wxData && typeof wxData.uvMax === 'number' ? wxData.uvMax.toFixed(0) : '—'}</b></span>
+                <span title="${aodUvMeta ? esc(`UV ${aodUvVal.toFixed(0)} (${aodUvMeta.label}) — ${aodUvMeta.tip}`) : 'UV Index'}">UV <b style="${aodUvStyle}">${aodUvVal !== null ? aodUvVal.toFixed(0) : '—'}</b></span>
                 <span>💨 <b>${wxData && typeof wxData.wind === 'number' ? Math.round(wxData.wind) : '—'}</b> ${wxData && wxData.unit === 'F' ? 'mph' : 'km/h'}</span>
                 <span>AQI <b style="color:${wxData && typeof wxData.aqi === 'number' ? aqiMeta(wxData.aqi).color : '#e2e8f0'}">${wxData && typeof wxData.aqi === 'number' ? Math.round(wxData.aqi) : '—'}</b></span>
               </div>
@@ -14241,7 +14492,7 @@ function renderMoreTab() {
         <div class="mobile-hub-tile" onclick="enterNightDim(true)"><span class="ico">🌙</span><span>Wall Display</span></div>
       </div>
 
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px"><h1 class="page-title" style="margin:0">Settings &amp; Cook Log</h1><span class="badge">v43</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px"><h1 class="page-title" style="margin:0">Settings &amp; Cook Log</h1><span class="badge">v44</span></div>
 
       <div class="card" style="margin-bottom:14px">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
