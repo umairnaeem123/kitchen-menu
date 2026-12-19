@@ -8861,7 +8861,9 @@ const AodAmbientEngine = (() => {
     const nextW = Math.max(320, Math.round(rect.width || window.innerWidth));
     const nextH = Math.max(320, Math.round(rect.height || window.innerHeight));
     const nextDpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    if (nextW === width && nextH === height && nextDpr === dpr && stars.length) return;
+    const ctxReady = Boolean(bgCtx && (!fgCanvas || fgCtx));
+    const bufW = Math.round(nextW * nextDpr), bufH = Math.round(nextH * nextDpr);
+    if (ctxReady && bgCanvas.width === bufW && bgCanvas.height === bufH && nextW === width && nextH === height && nextDpr === dpr && stars.length) return;
     const prevW = width, prevH = height;
     width = nextW; height = nextH; dpr = nextDpr;
 
@@ -9446,6 +9448,7 @@ const AodAmbientEngine = (() => {
     appliedBgKey = '';
     bgCanvas = null; bgCtx = null;
     fgCanvas = null; fgCtx = null;
+    mwGrad = null;
     birdFlock = null;
     shootingStar = null;
     cur.sunX = null; cur.moonX = null;
@@ -18084,7 +18087,7 @@ function renderMoreTab() {
           ${[['look', 'Appearance'], ['family', 'Family'], ['display', 'Displays'], ['system', 'Data & device'], ['log', 'Cook log']].map(([id, label]) =>
             `<button type="button" class="${moreSec === id ? 'active' : ''}" onclick="ui.moreSec='${id}';render()">${label}</button>`).join('')}
         </div>
-        <span class="badge">v48.1</span>
+        <span class="badge">v48.2</span>
       </div>
 
       ${renderAppearanceCard()}
