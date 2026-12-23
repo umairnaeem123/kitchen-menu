@@ -1,8 +1,8 @@
-/* Home Dashboard — offline shell (v48.4)
+/* Home Dashboard — offline shell (v48.6)
    Lets the dashboard open with no connection. It caches only the page itself and its static files.
    It never caches or touches the Google Sheet API, weather, prayer-time or font-API calls: the app keeps its own
    last-synced copy of that data in localStorage and queues writes itself. */
-const CACHE = 'home-dashboard-shell-v48.4';
+const CACHE = 'home-dashboard-shell-v48.6';
 const SHELL = ['./', 'index.html', 'manifest.json', 'icon-192.png'];
 
 self.addEventListener('install', (event) => {
