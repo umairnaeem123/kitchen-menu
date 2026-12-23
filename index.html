@@ -3481,6 +3481,24 @@
     .aod-icon-btn.env-btn-on {
       background: rgba(14, 165, 233, 0.30); border-color: rgba(56, 189, 248, 0.65); color: #e0f2fe;
     }
+    .aod-icon-btn.pwr-btn-on {
+      background: rgba(34, 197, 94, 0.24); border-color: rgba(74, 222, 128, 0.65); color: #dcfce7;
+    }
+    .aod-overlay.env-power-saver .aod-env-horizon,
+    .aod-overlay.env-power-saver .aod-env-fog-layer,
+    .aod-overlay.env-power-saver .aod-ambient-canvas,
+    .aod-overlay.env-power-saver .aod-ambient-fg-canvas {
+      display: none !important;
+    }
+    .aod-overlay.env-power-saver .aod-hero,
+    .aod-overlay.env-power-saver .aod-big-tacho,
+    .aod-overlay.env-power-saver .aod-card,
+    .aod-overlay.env-power-saver .aod-walk-strip,
+    .aod-overlay.env-power-saver .df-person-card,
+    .aod-overlay.env-power-saver .df-home-card {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
     .env-studio-sec {
       padding-top: 8px;
       margin-top: 8px;
@@ -4398,7 +4416,8 @@ let ui = {
   aodApptWeek: 'this', // 'this' | 'next'
   aodCalView: 'month', // 'month' | 'week'
   quoteOffset: 0,
-  aodHealthMode: 'week', // 'week' (Mon-Fri avg) | 'month' (current month avg)
+  aodHealthMode: 'week', // 'today' | 'yesterday' | 'week' | 'month'
+  aodSpendMode: 'month', // 'month' | 'ytd'
   shopStoreFilter: 'All',
   guestMode: false,
   aodScreen: 'command', // 'command' | 'dailyflow'
@@ -4413,8 +4432,17 @@ let wakeLockSentinel = null;
 
 let audioArmed = false;
 let sharedAzaanEl = null;
+let sharedAlarmEl = null;
+const synthWavUrlCache = {};
 // Tiny valid 1-sample silent WAV data URI used to unlock iPadOS HTML5 media session cleanly
 const SILENT_WAV_URI = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
+function isStandaloneWebApp() {
+  try {
+    return window.navigator.standalone === true ||
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  } catch (e) { return false; }
+}
 
 function setPlaybackAudioSession() {
   try {
@@ -4434,8 +4462,78 @@ function ensureSharedAudioEl() {
   return sharedAzaanEl;
 }
 
+function ensureSharedAlarmEl() {
+  if (!sharedAlarmEl) {
+    sharedAlarmEl = new Audio();
+    sharedAlarmEl.setAttribute('playsinline', '');
+    sharedAlarmEl.preload = 'auto';
+  }
+  return sharedAlarmEl;
+}
+
+/* v48.3: Pure-JS 16-bit PCM WAV synthesizer played through HTML5 <audio>.
+   Bypasses the iPadOS standalone Home Screen Web App AudioContext drop bug AND routes
+   alerts over the Media channel so sound works reliably in "Home Hub". */
+function getSynthWavUrl(cacheKey, totalSec, notes) {
+  if (synthWavUrlCache[cacheKey]) return synthWavUrlCache[cacheKey];
+  const sr = 22050;
+  const numSamples = Math.max(1024, Math.ceil(totalSec * sr));
+  const buf = new ArrayBuffer(44 + numSamples * 2);
+  const view = new DataView(buf);
+  const wrStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+  wrStr(0, 'RIFF'); view.setUint32(4, 36 + numSamples * 2, true); wrStr(8, 'WAVE');
+  wrStr(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true); view.setUint32(24, sr, true); view.setUint32(28, sr * 2, true);
+  view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+  wrStr(36, 'data'); view.setUint32(40, numSamples * 2, true);
+
+  const pcm = new Float32Array(numSamples);
+  notes.forEach(n => {
+    const s0 = Math.max(0, Math.floor((n.t || 0) * sr));
+    const s1 = Math.min(numSamples, Math.floor(((n.t || 0) + (n.d || 0.25)) * sr));
+    const len = Math.max(1, s1 - s0);
+    const vol = n.vol || 0.35;
+    const wave = n.wave || 'sine';
+    const atk = Math.min(len * 0.25, Math.floor(0.018 * sr));
+    for (let i = s0; i < s1; i++) {
+      const k = i - s0;
+      const env = k < atk ? (k / Math.max(1, atk)) : Math.pow(1 - (k - atk) / Math.max(1, len - atk), 1.6);
+      const ph = 2 * Math.PI * n.f * (k / sr);
+      let v = Math.sin(ph);
+      if (wave === 'triangle') v = (2 / Math.PI) * Math.asin(Math.sin(ph));
+      else if (wave === 'bright') v = 0.65 * Math.sin(ph) + 0.25 * Math.sin(ph * 2) + 0.12 * Math.sin(ph * 3);
+      pcm[i] += v * env * vol;
+    }
+  });
+  for (let i = 0; i < numSamples; i++) {
+    const cl = Math.max(-0.96, Math.min(0.96, pcm[i]));
+    view.setInt16(44 + i * 2, Math.round(cl * 32767), true);
+  }
+  const url = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+  synthWavUrlCache[cacheKey] = url;
+  return url;
+}
+
+function playHtmlWavTone(cacheKey, totalSec, notes, vol = 0.92) {
+  try {
+    setPlaybackAudioSession();
+    const el = ensureSharedAlarmEl();
+    el.muted = false;
+    el.volume = Math.max(0.1, Math.min(1, Number(vol) || 0.92));
+    el.pause();
+    el.src = getSynthWavUrl(cacheKey, totalSec, notes);
+    el.currentTime = 0;
+    const p = el.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
 function syncAudioArmedUI() {
-  const running = Boolean(audioCtx && audioCtx.state === 'running');
+  const htmlUnlocked = Boolean((sharedAlarmEl && sharedAlarmEl._iosUnlocked) || (sharedAzaanEl && sharedAzaanEl._iosUnlocked));
+  const running = Boolean((audioCtx && audioCtx.state === 'running') || htmlUnlocked);
   if (running !== audioArmed) {
     audioArmed = running;
     if (audioArmed) {
@@ -4472,10 +4570,10 @@ function unlockAudio(primeHtmlAudio = false) {
       } catch (ignore) {}
       if (audioCtx.state === 'running') audioArmed = true;
     }
-    // Prime the reusable <audio> element during a tap so later IndexedDB/scheduled Azaan MP3s aren't blocked by iOS!
-    if (primeHtmlAudio && !activeAzaanLabel) {
-      const el = ensureSharedAudioEl();
-      if (!el._iosUnlocked) {
+    // Prime reusable HTML5 <audio> elements during a tap so scheduled Azaan & Alarms play reliably in iPad Home Hub!
+    if (primeHtmlAudio) {
+      const primeEl = (el) => {
+        if (!el || el._iosUnlocked) return;
         el.muted = true;
         el.src = SILENT_WAV_URI;
         const playP = el.play();
@@ -4485,9 +4583,12 @@ function unlockAudio(primeHtmlAudio = false) {
             el.currentTime = 0;
             el.muted = false;
             el._iosUnlocked = true;
+            syncAudioArmedUI();
           }).catch(() => { el.muted = false; });
         }
-      }
+      };
+      if (!activeAzaanLabel) primeEl(ensureSharedAudioEl());
+      if (!anyTimerRinging() && !apptAlarmCurrentlyRinging) primeEl(ensureSharedAlarmEl());
     }
   } catch (e) {}
 }
@@ -4531,6 +4632,17 @@ document.addEventListener('visibilitychange', () => {
 });
 
 function playBellChime() {
+  if (isStandaloneWebApp() || !audioCtx || audioCtx.state !== 'running') {
+    const wavNotes = [
+      { f: 880.00, t: 0.00, d: 0.48, vol: 0.42, wave: 'triangle' }, { f: 1760.00, t: 0.00, d: 0.30, vol: 0.14, wave: 'sine' },
+      { f: 1108.73, t: 0.15, d: 0.48, vol: 0.42, wave: 'triangle' },
+      { f: 1318.51, t: 0.30, d: 0.52, vol: 0.42, wave: 'triangle' },
+      { f: 1760.00, t: 0.46, d: 0.68, vol: 0.45, wave: 'triangle' },
+      { f: 1318.51, t: 0.96, d: 0.48, vol: 0.42, wave: 'triangle' },
+      { f: 1760.00, t: 1.12, d: 0.78, vol: 0.45, wave: 'triangle' }
+    ];
+    if (playHtmlWavTone('bell_chime_v1', 2.0, wavNotes, 0.95) && isStandaloneWebApp()) return;
+  }
   runWithAudioCtx((ctx) => {
   try {
     const now = ctx.currentTime;
@@ -4682,6 +4794,13 @@ function getEffectiveAlarmsForEvent(ev) {
 }
 
 function playLoudAppointmentAlarmBurst(maxSec = 2.0) {
+  if (isStandaloneWebApp() || !audioCtx || audioCtx.state !== 'running') {
+    const rawTones = [
+      { f: 987.77, t: 0.00, d: 0.22 }, { f: 1318.51, t: 0.24, d: 0.22 }, { f: 1567.98, t: 0.48, d: 0.34 },
+      { f: 987.77, t: 0.92, d: 0.22 }, { f: 1318.51, t: 1.16, d: 0.22 }, { f: 1975.53, t: 1.40, d: 0.44 }
+    ].filter(n => n.t < maxSec).map(n => ({ ...n, d: Math.min(n.d, Math.max(0.08, maxSec - n.t)), vol: 0.52, wave: 'bright' }));
+    if (playHtmlWavTone('appt_burst_' + Math.round(maxSec * 10), Math.min(2.0, maxSec + 0.08), rawTones, 1.0) && isStandaloneWebApp()) return;
+  }
   runWithAudioCtx((ctx) => {
   try {
     const now = ctx.currentTime;
@@ -5508,6 +5627,14 @@ function startMoveAlertSound() {
 }
 
 function playGentleWalkChime() {
+  if (isStandaloneWebApp() || !audioCtx || audioCtx.state !== 'running') {
+    const wNotes = [
+      { f: 659.25, t: 0.00, d: 0.28, vol: 0.42, wave: 'triangle' },
+      { f: 880.00, t: 0.22, d: 0.36, vol: 0.42, wave: 'triangle' },
+      { f: 1108.73, t: 0.48, d: 0.48, vol: 0.44, wave: 'triangle' }
+    ];
+    if (playHtmlWavTone('walk_chime_v1', 1.1, wNotes, 0.9) && isStandaloneWebApp()) return;
+  }
   runWithAudioCtx((ctx) => {
     try {
       const now = ctx.currentTime;
@@ -6063,6 +6190,14 @@ function renderAppearanceCard() {
 
       <details class="ds-advanced">
         <summary>Advanced · Wall display environment</summary>
+        <div class="ds-set-row ds-set-inline">
+          <div class="ds-set-label">Battery Saver background <span class="muted" style="font-weight:500">· stops all sky motion</span></div>
+          <div class="seg ds-seg">
+            <button type="button" class="${!aodEnvPrefs.powerSaver ? 'active' : ''}" onclick="if(aodEnvPrefs.powerSaver) toggleAodPowerSaver()">Live Sky</button>
+            <button type="button" class="${aodEnvPrefs.powerSaver && aodEnvPrefs.powerSaverBg !== 'charcoal' ? 'active' : ''}" onclick="setAodPowerSaverBg('black')">Black</button>
+            <button type="button" class="${aodEnvPrefs.powerSaver && aodEnvPrefs.powerSaverBg === 'charcoal' ? 'active' : ''}" onclick="setAodPowerSaverBg('charcoal')">Dark Grey</button>
+          </div>
+        </div>
         <div class="ds-set-row ds-set-inline">
           <div class="ds-set-label">Sky animation</div>
           ${envSeg('anim', [['full', 'Full'], ['subtle', 'Subtle'], ['off', 'Off']], aodEnvPrefs.animMode)}
@@ -6786,6 +6921,24 @@ function stopAzaanPlayback() {
 }
 
 function playSynthesizedAdhanTone(style = 'builtin_adhan') {
+  if (isStandaloneWebApp() || !audioCtx || audioCtx.state !== 'running') {
+    const vol = Math.max(0.15, Math.min(1, Number(prayerCfg.volume) || 0.85));
+    const seq = style === 'builtin_chime'
+      ? [
+          { f: 523.25, t: 0.0, d: 0.8, vol: 0.45 }, { f: 659.25, t: 0.45, d: 0.8, vol: 0.45 }, { f: 783.99, t: 0.9, d: 1.2, vol: 0.48 },
+          { f: 659.25, t: 2.2, d: 0.8, vol: 0.45 }, { f: 783.99, t: 2.65, d: 1.4, vol: 0.48 }
+        ]
+      : [
+          { f: 440.00, t: 0.0, d: 0.7, vol: 0.45 }, { f: 466.16, t: 0.75, d: 0.6, vol: 0.45 }, { f: 554.37, t: 1.4, d: 1.1, vol: 0.48 },
+          { f: 587.33, t: 2.6, d: 1.3, vol: 0.48 }, { f: 554.37, t: 4.0, d: 0.8, vol: 0.45 }, { f: 466.16, t: 4.85, d: 0.8, vol: 0.45 },
+          { f: 440.00, t: 5.7, d: 1.6, vol: 0.48 }
+        ];
+    const totalSec = style === 'builtin_chime' ? 4.2 : 7.5;
+    if (playHtmlWavTone('adhan_' + style, totalSec, seq, vol) && isStandaloneWebApp()) {
+      activeAzaanSynthTimer = setTimeout(() => { activeAzaanLabel = ''; renderAzaanBanner(); }, Math.round(totalSec * 1000) + 200);
+      return;
+    }
+  }
   runWithAudioCtx((ctx) => {
     try {
       const now = ctx.currentTime;
@@ -8171,7 +8324,9 @@ const DEFAULT_ENV_PREFS = {
   blurPx: 3,                 // 0..16 px
   freqPreset: 'normal',      // 'frequent' | 'normal' | 'relaxed' | 'rare' | 'custom'
   freqMinMin: 2,             // Custom min interval (minutes)
-  freqMaxMin: 7              // Custom max interval (minutes)
+  freqMaxMin: 7,             // Custom max interval (minutes)
+  powerSaver: false,         // v48.3: 1-click Plain Black / Dark Grey battery saver (0% sky CPU)
+  powerSaverBg: 'black'      // 'black' (#000000) | 'charcoal' (#11141a)
 };
 
 let aodEnvPrefs = (() => {
@@ -8537,6 +8692,50 @@ function resolveLiveAmbientTheme(nowDt = new Date()) {
 }
 
 function resolveAmbientTheme(weather, phase, sky = null) {
+  if (aodEnvPrefs.powerSaver) {
+    const isCharcoal = aodEnvPrefs.powerSaverBg === 'charcoal';
+    const bgSolid = isCharcoal ? '#11141a' : '#000000';
+    const cardTop = isCharcoal ? '#181c24' : '#0b0d12';
+    const cardBot = isCharcoal ? '#141820' : '#07090d';
+    const dayBg   = isCharcoal ? '#1a1f29' : '#0e1118';
+    const dayWknd = isCharcoal ? '#1e2430' : '#121620';
+    const dayHov  = isCharcoal ? '#262e3d' : '#191f2d';
+    return {
+      key: `powersaver::${isCharcoal ? 'charcoal' : 'black'}`,
+      visualKey: `powersaver::${isCharcoal ? 'charcoal' : 'black'}`,
+      weather: 'clear',
+      phase: 'night',
+      label: isCharcoal ? 'Battery Saver (Dark Grey)' : 'Battery Saver (Black)',
+      isDark: true,
+      isPowerSaver: true,
+      bgCss: bgSolid,
+      vars: {
+        '--env-hero-bg': cardTop,
+        '--env-hero-border': 'rgba(255, 255, 255, 0.11)',
+        '--env-hero-shadow': 'none',
+        '--env-card-top': cardTop,
+        '--env-card-bot': cardBot,
+        '--env-card-border': 'rgba(255, 255, 255, 0.10)',
+        '--env-tacho-top': cardTop,
+        '--env-tacho-bot': cardBot,
+        '--env-day-bg': dayBg,
+        '--env-day-wknd': dayWknd,
+        '--env-day-hover': dayHov,
+        '--env-frost-rim': 'none',
+        '--env-blur': '0px',
+        '--env-hero-blur': '0px'
+      },
+      canvas: {
+        sunX: 0.5, sunY: 0.1, sunElev: 0, sunRadius: 0, sunSoft: 0,
+        moonX: 0.5, moonElev: 0, moonFraction: 0, moonPhase: 0, moonAlpha: 0,
+        glow1: '#000000', glow2: '#000000', sunAlpha: 0, starAlpha: 0,
+        cloudDensity: 0, cloudAlpha: 0, cloudHex: '#000000', fogAlpha: 0,
+        rainAlpha: 0, snowAlpha: 0, isStorm: false, birdMul: 0, birdDir: 1,
+        birdFill: 'rgba(0,0,0,0)', birdHalo: 'rgba(0,0,0,0)',
+        mtnBack: bgSolid, mtnFront: bgSolid, phaseKey: 'night', dustAlpha: 0
+      }
+    };
+  }
   const wKey = ENV_WEATHER_MODS[weather] ? weather : 'partly_cloudy';
   const pKey = ENV_PHASE_PALETTES[phase] ? phase : 'afternoon';
   const skyFrom = sky && ENV_PHASE_PALETTES[sky.from] ? sky.from : pKey;
@@ -8758,9 +8957,9 @@ const AodAmbientEngine = (() => {
   const TARGET_FRAME_MS = 1000 / 30;
   const smooth01 = (t) => { const x = t < 0 ? 0 : (t > 1 ? 1 : t); return x * x * (3 - 2 * x); };
 
-  // Single-slot Occasional Event Scheduler (prevents birds & shooting stars overlapping!)
-  let birdFlock = null;
-  let shootingStar = null;
+  // Multi-Flock Bird & Multi-Meteor Shooting Star Pools (v48.3)
+  let birdFlocks = [];
+  let shootingStars = [];
   let nextOccasionalAtSec = 25;
   let lightningAlpha = 0;
   let nextLightningAtSec = 22;
@@ -8781,7 +8980,7 @@ const AodAmbientEngine = (() => {
   }
 
   function rescheduleOccasional() {
-    if (!birdFlock && !shootingStar) {
+    if (!birdFlocks.length && !shootingStars.length) {
       nextOccasionalAtSec = clockSec + pickNextOccasionalDelaySec(false);
     }
   }
@@ -8888,86 +9087,122 @@ const AodAmbientEngine = (() => {
       [stars, clouds, snowFlakes, rainDrops, motes].forEach(pool => {
         for (let i = 0; i < pool.length; i++) { pool[i].x *= kx; pool[i].y *= ky; }
       });
-      if (birdFlock) { birdFlock.x *= kx; birdFlock.y *= ky; birdFlock.baseY *= ky; }
+      birdFlocks.forEach(bf => { bf.x *= kx; bf.y *= ky; bf.baseY *= ky; });
     } else {
       seedPools(width, height);
     }
   }
 
-  function spawnBirds(forceDir) {
+  function spawnOneBirdFlock(opts = {}) {
     if (!width) return;
     const ph = (targetTheme && targetTheme.canvas.phaseKey) || 'afternoon';
     const isMorning = ph === 'sunrise' || ph === 'morning';
     const isSunset = ph === 'sunset';
-    // morning: one to three distant birds · afternoon: a small group · sunset: a group heading down toward the sun
-    const dir = forceDir || (isSunset ? 1 : (Math.random() > 0.5 ? 1 : -1));
-    const count = isMorning ? 1 + Math.floor(Math.random() * 3) : 3 + Math.floor(Math.random() * (isSunset ? 5 : 4));
-    const sizeBase = isMorning ? 0.62 : (isSunset ? 0.78 : 0.86);
-    const baseY = 34 + Math.random() * Math.min(110, height * 0.15);
-    const vy = isSunset ? 2 + Math.random() * 3 : (Math.random() - 0.5) * 3;
-    const baseX = dir > 0 ? -120 : (width + 120);
-    const speed = (isMorning ? 22 : 30) + Math.random() * 10;
+    const dir = opts.dir || (isSunset ? 1 : (Math.random() > 0.5 ? 1 : -1));
+    // Larger flocks (6–11 birds) with clearly visible wall-readable scale (~2x v48!)
+    const count = opts.count || (isMorning ? (6 + Math.floor(Math.random() * 4)) : (7 + Math.floor(Math.random() * 5)));
+    const depthMul = opts.depthMul || (0.88 + Math.random() * 0.34);
+    const sizeBase = (isMorning ? 1.32 : (isSunset ? 1.48 : 1.56)) * depthMul;
+    const baseY = opts.baseY !== undefined
+      ? opts.baseY
+      : (28 + Math.random() * Math.min(148, height * 0.21));
+    const vy = isSunset ? (1.8 + Math.random() * 2.8) : (Math.random() - 0.5) * 3.2;
+    const staggerPx = opts.staggerPx || 0;
+    const baseX = dir > 0 ? (-150 - staggerPx) : (width + 150 + staggerPx);
+    const speed = ((isMorning ? 28 : 34) + Math.random() * 12) * (0.85 + depthMul * 0.2);
     const members = [];
     for (let i = 0; i < count; i++) {
-      const row = Math.ceil(i / 2), side = i % 2 === 0 ? 1 : -1;       // loose, imperfect V
+      const row = Math.ceil(i / 2), side = i % 2 === 0 ? 1 : -1;       // loose, natural V / ribbon flock
       members.push({
-        ox: -dir * row * (17 + Math.random() * 9),
-        oy: side * row * (7 + Math.random() * 6) + (Math.random() - 0.5) * 5,
+        ox: -dir * row * (24 + Math.random() * 14),
+        oy: side * row * (10 + Math.random() * 8) + (Math.random() - 0.5) * 8,
         wingPhase: Math.random() * Math.PI * 2,
-        wingSpeed: 4.3 + Math.random() * 1.4,
-        scale: sizeBase * (0.88 + Math.random() * 0.26),
+        wingSpeed: 3.7 + Math.random() * 1.3,
+        scale: sizeBase * (0.86 + Math.random() * 0.30),
         lag: Math.random() * Math.PI * 2
       });
     }
-    birdFlock = {
+    birdFlocks.push({
       x: baseX, y: baseY, baseY, vy, dir, speed, members, age: 0,
       driftPhase: Math.random() * 6.28,
-      arcAmp: 9 + Math.random() * 14,
-      arcFreq: 0.09 + Math.random() * 0.06
-    };
+      arcAmp: 10 + Math.random() * 15,
+      arcFreq: 0.08 + Math.random() * 0.06,
+      vis: 1
+    });
+    if (birdFlocks.length > 4) birdFlocks = birdFlocks.slice(-4);
   }
 
-  /* One bird as a filled silhouette in three-quarter view: slim body, tail, and two tapered wings that
-     sweep back as they beat. No outline strokes and no halo, so at 10-16 px it reads as a real bird. */
+  function spawnBirds(forceDir, flockCount = null) {
+    if (!width) return;
+    const nFlocks = flockCount || (Math.random() < 0.38 ? 3 : 2); // 2 to 3 simultaneous flocks!
+    const primaryDir = forceDir || (Math.random() > 0.5 ? 1 : -1);
+    const bands = [
+      26 + Math.random() * 44,
+      78 + Math.random() * 52,
+      132 + Math.random() * 46
+    ];
+    for (let k = 0; k < nFlocks; k++) {
+      const dir = k === 0 ? primaryDir : (Math.random() < 0.45 ? -primaryDir : primaryDir);
+      const depthMul = k === 0 ? 1.08 : (k === 1 ? 0.90 : 0.78);
+      spawnOneBirdFlock({
+        dir,
+        depthMul,
+        baseY: Math.min(bands[k % bands.length], Math.max(40, height * 0.24)),
+        staggerPx: k * (90 + Math.random() * 110)
+      });
+    }
+  }
+
+  /* One bird as a bold, crisp filled silhouette in three-quarter view: slim body, tail, and two tapered wings
+     scaled for easy across-the-kitchen visibility on iPad. */
   function drawBird(ctx, x, y, dir, sc, lift) {
-    const span = 15 * sc;
-    const bodyL = span * 0.46, bodyT = Math.max(0.9, span * 0.085);
+    const span = 18 * sc;
+    const bodyL = span * 0.48, bodyT = Math.max(1.2, span * 0.095);
     ctx.beginPath();                                                    // body + tail
     ctx.ellipse(x, y, bodyL * 0.5, bodyT, 0, 0, Math.PI * 2);
-    ctx.moveTo(x - dir * bodyL * 0.42, y - bodyT * 0.5);
-    ctx.lineTo(x - dir * bodyL * 0.78, y - bodyT * 0.9);
-    ctx.lineTo(x - dir * bodyL * 0.78, y + bodyT * 0.9);
-    ctx.lineTo(x - dir * bodyL * 0.42, y + bodyT * 0.5);
+    ctx.moveTo(x - dir * bodyL * 0.42, y - bodyT * 0.55);
+    ctx.lineTo(x - dir * bodyL * 0.80, y - bodyT * 0.95);
+    ctx.lineTo(x - dir * bodyL * 0.80, y + bodyT * 0.95);
+    ctx.lineTo(x - dir * bodyL * 0.42, y + bodyT * 0.55);
     ctx.fill();
     for (let w = 0; w < 2; w++) {                                       // w = 0 near wing, 1 far wing (shorter, set forward)
-      const reach = w === 0 ? 1 : 0.8;
-      const tipX = x + dir * (w === 0 ? -0.24 : 0.07) * span;
-      const tipY = y - lift * 0.56 * span * reach - (w === 1 ? span * 0.02 : 0);
-      const rootF = x + dir * span * 0.10, rootB = x - dir * span * 0.11;
+      const reach = w === 0 ? 1 : 0.82;
+      const tipX = x + dir * (w === 0 ? -0.24 : 0.08) * span;
+      const tipY = y - lift * 0.60 * span * reach - (w === 1 ? span * 0.02 : 0);
+      const rootF = x + dir * span * 0.11, rootB = x - dir * span * 0.12;
       const dy = tipY - y;
       ctx.beginPath();
       ctx.moveTo(rootF, y);
-      ctx.quadraticCurveTo(rootF + (tipX - rootF) * 0.30, y + dy * 0.86, tipX, tipY);        // leading edge bows forward
-      ctx.quadraticCurveTo(rootB + (tipX - rootB) * 0.62, y + dy * 0.34, rootB, y);          // trailing edge
+      ctx.quadraticCurveTo(rootF + (tipX - rootF) * 0.30, y + dy * 0.86, tipX, tipY);
+      ctx.quadraticCurveTo(rootB + (tipX - rootB) * 0.62, y + dy * 0.34, rootB, y);
       ctx.fill();
     }
   }
 
-  function spawnShootingStar() {
+  function spawnShootingStar(burstCount = null) {
     if (!width) return;
-    const dir = Math.random() > 0.4 ? 1 : -1;
-    const startX = dir > 0
-      ? width * (0.10 + Math.random() * 0.48)
-      : width * (0.42 + Math.random() * 0.48);
-    const startY = 16 + Math.random() * Math.min(130, height * 0.17);
-    const angle = (16 + Math.random() * 18) * (Math.PI / 180);
-    const speed = 320 + Math.random() * 130;
-    shootingStar = {
-      x: startX, y: startY,
-      vx: Math.cos(angle) * speed * dir,
-      vy: Math.sin(angle) * speed,
-      life: 0, maxLife: 1.35 + Math.random() * 0.45
-    };
+    const nStars = burstCount || (2 + Math.floor(Math.random() * 3)); // 2 to 4 simultaneous shooting stars!
+    const baseDir = Math.random() > 0.4 ? 1 : -1;
+    for (let k = 0; k < nStars; k++) {
+      const dir = (k === 0 || Math.random() < 0.72) ? baseDir : -baseDir;
+      const startX = dir > 0
+        ? width * (0.06 + Math.random() * 0.56)
+        : width * (0.38 + Math.random() * 0.56);
+      const startY = 14 + Math.random() * Math.min(145, height * 0.20);
+      const angle = (15 + Math.random() * 20) * (Math.PI / 180);
+      const speed = 310 + Math.random() * 165;
+      shootingStars.push({
+        x: startX, y: startY,
+        vx: Math.cos(angle) * speed * dir,
+        vy: Math.sin(angle) * speed,
+        delay: k === 0 ? 0 : (0.14 + k * 0.22 + Math.random() * 0.25),
+        life: 0,
+        maxLife: 1.45 + Math.random() * 0.55,
+        width: 2.6 + Math.random() * 1.1,
+        tailScale: 0.36 + Math.random() * 0.14
+      });
+    }
+    if (shootingStars.length > 8) shootingStars = shootingStars.slice(-8);
   }
 
   function drawSoftCloud(ctx, c, col, alpha) {
@@ -9246,87 +9481,92 @@ const AodAmbientEngine = (() => {
     // ==================== FOREGROUND OCCASIONAL AMBIENT EVENTS (z-index: 3, NEVER CLIPPED!) ====================
     const evCtx = fgCtx || bgCtx;
     if (!isStaticFrame && subtleMul > 0) {
-      if (!birdFlock && !shootingStar && clockSec >= nextOccasionalAtSec) {
+      if (!birdFlocks.length && !shootingStars.length && clockSec >= nextOccasionalAtSec) {
         if (tc.birdMul > 0) {                         // daylight (sunrise .. sunset) and fair weather only
           spawnBirds();
-        } else if (cur.starAlpha > 0.40) {            // dark, clear enough to see stars
+        } else if (cur.starAlpha > 0.35) {            // dark, clear enough to see stars
           spawnShootingStar();
         } else {
           nextOccasionalAtSec = clockSec + pickNextOccasionalDelaySec(false);
         }
       }
 
-      if (birdFlock) {
-        birdFlock.age += dt;
-        birdFlock.x += birdFlock.dir * birdFlock.speed * dt;
-        birdFlock.baseY += birdFlock.vy * dt;
-        // long, slow arc + small bob: reads as birds riding air, not sliding on a rail
-        birdFlock.y = birdFlock.baseY
-          + Math.sin(birdFlock.age * birdFlock.arcFreq * Math.PI * 2 + birdFlock.driftPhase) * birdFlock.arcAmp;
-        const bobY = Math.sin(clockSec * 0.6 + birdFlock.driftPhase) * 4;
-        // eased fade near the screen edges, so a flock never "pops" in or out
-        const edgeDist = Math.min(birdFlock.x + 110, width + 110 - birdFlock.x);
-        const edgeFade = smooth01(edgeDist / 170);
-        // flap in bursts, then glide: amplitude swells and relaxes every few seconds
-        const glide = 0.42 + 0.58 * smooth01(0.5 + 0.5 * Math.sin(birdFlock.age * 0.9 + birdFlock.driftPhase) * 1.6);
-        evCtx.save();
-        evCtx.fillStyle = tc.birdFill;
-        // a flock still in the air when daylight ends (or the weather turns) melts away instead of flying on in the dark
-        birdFlock.vis = Math.max(0, Math.min(1, (birdFlock.vis === undefined ? 1 : birdFlock.vis) + (tc.birdMul > 0 ? 1 : -1) * dt * 0.7));
-        evCtx.globalAlpha = edgeFade * 0.9 * birdFlock.vis;
-        for (let bi = 0; bi < birdFlock.members.length; bi++) {
-          const b = birdFlock.members[bi];
-          const bx = birdFlock.x + b.ox + Math.sin(clockSec * 0.35 + b.lag) * 3;       // each bird drifts a little within the flock
-          const by = birdFlock.y + b.oy + bobY + Math.sin(clockSec * 0.8 + b.wingPhase) * 1.6;
-          const th = clockSec * b.wingSpeed + b.wingPhase;
-          // wing beat: quick down-stroke, slower recovery (second harmonic), relaxed while gliding
-          const lift = (Math.sin(th) * 0.86 + Math.sin(th * 2 + 0.7) * 0.2) * glide + (1 - glide) * 0.28;
-          drawBird(evCtx, bx, by, birdFlock.dir, b.scale, lift);
-        }
-        evCtx.restore();
+      if (birdFlocks.length) {
+        for (let fi = birdFlocks.length - 1; fi >= 0; fi--) {
+          const bf = birdFlocks[fi];
+          bf.age += dt;
+          bf.x += bf.dir * bf.speed * dt;
+          bf.baseY += bf.vy * dt;
+          bf.y = bf.baseY + Math.sin(bf.age * bf.arcFreq * Math.PI * 2 + bf.driftPhase) * bf.arcAmp;
+          const bobY = Math.sin(clockSec * 0.6 + bf.driftPhase) * 4;
+          const edgeDist = Math.min(bf.x + 150, width + 150 - bf.x);
+          const edgeFade = smooth01(edgeDist / 180);
+          const glide = 0.44 + 0.56 * smooth01(0.5 + 0.5 * Math.sin(bf.age * 0.9 + bf.driftPhase) * 1.6);
 
-        if (birdFlock.vis <= 0 || (birdFlock.dir > 0 && birdFlock.x > width + 260) || (birdFlock.dir < 0 && birdFlock.x < -260)) {
-          birdFlock = null;
-          nextOccasionalAtSec = clockSec + pickNextOccasionalDelaySec(false);
+          evCtx.save();
+          evCtx.fillStyle = tc.birdFill;
+          bf.vis = Math.max(0, Math.min(1, (bf.vis === undefined ? 1 : bf.vis) + (tc.birdMul > 0 ? 1 : -1) * dt * 0.7));
+          evCtx.globalAlpha = edgeFade * 0.94 * bf.vis;
+          for (let bi = 0; bi < bf.members.length; bi++) {
+            const b = bf.members[bi];
+            const bx = bf.x + b.ox + Math.sin(clockSec * 0.35 + b.lag) * 3.5;
+            const by = bf.y + b.oy + bobY + Math.sin(clockSec * 0.8 + b.wingPhase) * 1.8;
+            const th = clockSec * b.wingSpeed + b.wingPhase;
+            const lift = (Math.sin(th) * 0.86 + Math.sin(th * 2 + 0.7) * 0.2) * glide + (1 - glide) * 0.28;
+            drawBird(evCtx, bx, by, bf.dir, b.scale, lift);
+          }
+          evCtx.restore();
+
+          if (bf.vis <= 0 || (bf.dir > 0 && bf.x > width + 340) || (bf.dir < 0 && bf.x < -340)) {
+            birdFlocks.splice(fi, 1);
+            if (!birdFlocks.length) nextOccasionalAtSec = clockSec + pickNextOccasionalDelaySec(false);
+          }
         }
       }
 
-      if (shootingStar) {
-        shootingStar.life += dt;
-        const p = shootingStar.life / shootingStar.maxLife;
-        const drag = 1 - 0.45 * smooth01(p);            // burns up: slows as it fades
-        shootingStar.x += shootingStar.vx * drag * dt;
-        shootingStar.y += shootingStar.vy * drag * dt;
-        if (p >= 1) {
-          shootingStar = null;
-          nextOccasionalAtSec = clockSec + pickNextOccasionalDelaySec(false);
-        } else {
-          const fade = smooth01(p / 0.18) * (1 - smooth01((p - 0.45) / 0.55));   // quick ignite, long soft tail-off
-          const tailLen = 0.34 * (0.35 + 0.65 * smooth01(p / 0.3));
-          const tailX = shootingStar.x - shootingStar.vx * tailLen;
-          const tailY = shootingStar.y - shootingStar.vy * tailLen;
-          evCtx.save();
-          const grad = evCtx.createLinearGradient(shootingStar.x, shootingStar.y, tailX, tailY);
-          grad.addColorStop(0, `rgba(255, 255, 255, ${(fade * 0.98).toFixed(2)})`);
-          grad.addColorStop(0.35, `rgba(224, 242, 254, ${(fade * 0.65).toFixed(2)})`);
-          grad.addColorStop(1, 'rgba(165, 180, 252, 0)');
-          evCtx.strokeStyle = grad;
-          evCtx.lineWidth = 2.8;
-          evCtx.lineCap = 'round';
-          evCtx.beginPath();
-          evCtx.moveTo(shootingStar.x, shootingStar.y);
-          evCtx.lineTo(tailX, tailY);
-          evCtx.stroke();
+      if (shootingStars.length) {
+        for (let si = shootingStars.length - 1; si >= 0; si--) {
+          const st = shootingStars[si];
+          if (st.delay > 0) {
+            st.delay -= dt;
+            continue;
+          }
+          st.life += dt;
+          const p = st.life / st.maxLife;
+          const drag = 1 - 0.42 * smooth01(p);
+          st.x += st.vx * drag * dt;
+          st.y += st.vy * drag * dt;
+          if (p >= 1) {
+            shootingStars.splice(si, 1);
+            if (!shootingStars.length) nextOccasionalAtSec = clockSec + pickNextOccasionalDelaySec(false);
+          } else {
+            const fade = smooth01(p / 0.16) * (1 - smooth01((p - 0.46) / 0.54));
+            const tailLen = (st.tailScale || 0.40) * (0.35 + 0.65 * smooth01(p / 0.28));
+            const tailX = st.x - st.vx * tailLen;
+            const tailY = st.y - st.vy * tailLen;
+            evCtx.save();
+            const grad = evCtx.createLinearGradient(st.x, st.y, tailX, tailY);
+            grad.addColorStop(0, `rgba(255, 255, 255, ${(fade * 0.99).toFixed(2)})`);
+            grad.addColorStop(0.38, `rgba(224, 242, 254, ${(fade * 0.72).toFixed(2)})`);
+            grad.addColorStop(1, 'rgba(165, 180, 252, 0)');
+            evCtx.strokeStyle = grad;
+            evCtx.lineWidth = st.width || 3.1;
+            evCtx.lineCap = 'round';
+            evCtx.beginPath();
+            evCtx.moveTo(st.x, st.y);
+            evCtx.lineTo(tailX, tailY);
+            evCtx.stroke();
 
-          const headG = evCtx.createRadialGradient(shootingStar.x, shootingStar.y, 0.5, shootingStar.x, shootingStar.y, 10);
-          headG.addColorStop(0, `rgba(255, 255, 255, ${(fade * 0.98).toFixed(2)})`);
-          headG.addColorStop(0.45, `rgba(191, 219, 254, ${(fade * 0.45).toFixed(2)})`);
-          headG.addColorStop(1, 'rgba(191, 219, 254, 0)');
-          evCtx.fillStyle = headG;
-          evCtx.beginPath();
-          evCtx.arc(shootingStar.x, shootingStar.y, 10, 0, Math.PI * 2);
-          evCtx.fill();
-          evCtx.restore();
+            const headG = evCtx.createRadialGradient(st.x, st.y, 0.5, st.x, st.y, 12);
+            headG.addColorStop(0, `rgba(255, 255, 255, ${(fade * 0.99).toFixed(2)})`);
+            headG.addColorStop(0.45, `rgba(191, 219, 254, ${(fade * 0.55).toFixed(2)})`);
+            headG.addColorStop(1, 'rgba(191, 219, 254, 0)');
+            evCtx.fillStyle = headG;
+            evCtx.beginPath();
+            evCtx.arc(st.x, st.y, 12, 0, Math.PI * 2);
+            evCtx.fill();
+            evCtx.restore();
+          }
         }
       }
     }
@@ -9352,8 +9592,9 @@ const AodAmbientEngine = (() => {
     const blurProf = getEffectiveEnvBlurProfile();
 
     Object.keys(theme.vars).forEach(k => overlay.style.setProperty(k, theme.vars[k]));
-    overlay.classList.toggle('env-anim-off', aodEnvPrefs.animMode === 'off' || prefersReduced());
-    overlay.classList.toggle('env-no-blur', blurProf.px === 0);
+    overlay.classList.toggle('env-power-saver', Boolean(theme.isPowerSaver));
+    overlay.classList.toggle('env-anim-off', Boolean(theme.isPowerSaver) || aodEnvPrefs.animMode === 'off' || prefersReduced());
+    overlay.classList.toggle('env-no-blur', Boolean(theme.isPowerSaver) || blurProf.px === 0);
 
     const bgA = document.getElementById('aodEnvBgA');
     const bgB = document.getElementById('aodEnvBgB');
@@ -9431,6 +9672,14 @@ const AodAmbientEngine = (() => {
 
   function startIfAllowed() {
     if (!bgCanvas || !targetTheme) return;
+    if (targetTheme.isPowerSaver) {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      if (bgCtx) bgCtx.clearRect(0, 0, width, height);
+      if (fgCtx) fgCtx.clearRect(0, 0, width, height);
+      birdFlocks = [];
+      shootingStars = [];
+      return;
+    }
     if (aodEnvPrefs.animMode === 'off' || prefersReduced()) {
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
       drawFrame(0, true);
@@ -9449,8 +9698,8 @@ const AodAmbientEngine = (() => {
     bgCanvas = null; bgCtx = null;
     fgCanvas = null; fgCtx = null;
     mwGrad = null;
-    birdFlock = null;
-    shootingStar = null;
+    birdFlocks = [];
+    shootingStars = [];
     cur.sunX = null; cur.moonX = null;
     clearTimeout(bgFadeTimer);
     stopAodEnvDemo();
@@ -9463,8 +9712,8 @@ const AodAmbientEngine = (() => {
     stop,
     getAppliedKey,
     rescheduleOccasional,
-    triggerBirds: () => { shootingStar = null; spawnBirds(); },
-    triggerShootingStar: () => { birdFlock = null; spawnShootingStar(); }
+    triggerBirds: () => { shootingStars = []; spawnBirds(null, 2); },
+    triggerShootingStar: () => { birdFlocks = []; spawnShootingStar(3); }
   };
 })();
 
@@ -9544,6 +9793,26 @@ function resetAodEnvPreview(ev) {
 function setAodEnvAnimMode(mode, ev) {
   if (ev) ev.stopPropagation();
   aodEnvPrefs.animMode = ['full', 'subtle', 'off'].includes(mode) ? mode : 'full';
+  saveAodEnvPrefs();
+  if (nightState.active) renderNightDimOverlay();
+  render();
+}
+
+function toggleAodPowerSaver(ev) {
+  if (ev) ev.stopPropagation();
+  aodEnvPrefs.powerSaver = !aodEnvPrefs.powerSaver;
+  saveAodEnvPrefs();
+  toast(aodEnvPrefs.powerSaver
+    ? `🔋 Battery Saver ON (${aodEnvPrefs.powerSaverBg === 'charcoal' ? 'Dark Grey' : 'Pitch Black'} · animations off)`
+    : '🌤️ Live Dynamic Sky restored');
+  if (nightState.active) renderNightDimOverlay();
+  render();
+}
+
+function setAodPowerSaverBg(bg, ev) {
+  if (ev) ev.stopPropagation();
+  aodEnvPrefs.powerSaverBg = bg === 'charcoal' ? 'charcoal' : 'black';
+  aodEnvPrefs.powerSaver = true;
   saveAodEnvPrefs();
   if (nightState.active) renderNightDimOverlay();
   render();
@@ -9662,6 +9931,18 @@ function renderAodEnvStudioHtml(activeTheme) {
         <button type="button" class="aod-mini-btn" onclick="toggleAodEnvStudio(event)">✕</button>
       </div>
 
+      <div class="env-studio-sec" style="margin-top:0;padding-top:0;border-top:none;margin-bottom:9px">
+        <div class="env-studio-lbl">
+          <span>🔋 Battery Saver (Plain Static)</span>
+          <span style="color:${aodEnvPrefs.powerSaver ? '#4ade80' : '#94a3b8'}">${aodEnvPrefs.powerSaver ? 'ON · 0% Sky CPU' : 'OFF'}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:4px">
+          <button type="button" class="env-seg-btn ${!aodEnvPrefs.powerSaver ? 'active' : ''}" onclick="if(aodEnvPrefs.powerSaver) toggleAodPowerSaver(event)">🌤️ Live Sky</button>
+          <button type="button" class="env-seg-btn ${aodEnvPrefs.powerSaver && aodEnvPrefs.powerSaverBg !== 'charcoal' ? 'active' : ''}" onclick="setAodPowerSaverBg('black', event)">⬛ Black</button>
+          <button type="button" class="env-seg-btn ${aodEnvPrefs.powerSaver && aodEnvPrefs.powerSaverBg === 'charcoal' ? 'active' : ''}" onclick="setAodPowerSaverBg('charcoal', event)">🌑 Dark Grey</button>
+        </div>
+      </div>
+
       <div class="env-studio-row">
         <div>
           <div class="env-studio-lbl" style="margin-bottom:3px"><span>Weather</span></div>
@@ -9708,8 +9989,8 @@ function renderAodEnvStudioHtml(activeTheme) {
 
       <div class="env-studio-bar">
         <button type="button" class="env-act-chip ${aodEnvPreview.demoRunning ? 'demo-on' : ''}" onclick="toggleAodEnvDemo(event)">${aodEnvPreview.demoRunning ? '⏹ Stop Demo' : '▶ Transition Demo'}</button>
-        <button type="button" class="env-act-chip" onclick="AodAmbientEngine.triggerBirds()" title="Send a slow flock of birds across the sky">🐦 Birds</button>
-        <button type="button" class="env-act-chip" onclick="AodAmbientEngine.triggerShootingStar()" title="Send a shooting star across the sky">🌠 Star</button>
+        <button type="button" class="env-act-chip" onclick="AodAmbientEngine.triggerBirds()" title="Send multiple bird flocks across the sky">🐦 Flocks</button>
+        <button type="button" class="env-act-chip" onclick="AodAmbientEngine.triggerShootingStar()" title="Send multiple shooting stars across the sky">🌠 Stars</button>
         ${isOverridden ? `<button type="button" class="env-act-chip" style="border-color:rgba(251,191,36,0.6);color:#fde68a" onclick="resetAodEnvPreview(event)">↺ Live</button>` : ''}
       </div>
 
@@ -11287,26 +11568,74 @@ function renderNightDimOverlay() {
     aodAzmTile = emptyBigTile(AOD_WHITE_ICONS.azm, 'Avg AZM');
   }
 
-  // 4) Spend — Monthly Budget + Golden Dollar Target + Freshness Time + Vs Last Month Arrow!
+  // 4) Spend — [ Mo | YTD ] Toggle + Golden Dollar Target + Freshness + Delta Arrow!
   let aodSpendTile = '';
   if (expenseData && typeof expenseData.spent === 'number') {
-    const bud = Math.max(1, Number(expenseData.budget) || 4500);
-    const sp = Math.max(0, Number(expenseData.spent) || 0);
-    const spPct = Math.round((sp / bud) * 100);
-    const spOver = sp > bud;
-    const spMax = uhCalcTachoMax(sp, bud, 100);
-    const spLevel = spOver ? 'red' : (spPct <= 80 ? 'green' : 'amber');
-    const spHex = spLevel === 'green' ? '#34d399' : (spLevel === 'amber' ? '#f59e0b' : '#f87171');
+    const isYtdSpend = ui.aodSpendMode === 'ytd';
+    const curYrNum = now.getFullYear();
+    const curMoNum = now.getMonth() + 1;
     const fmtK = v => '$' + Math.round(v).toLocaleString();
     const expFresh = fmtFreshClock(expenseData.fetchedAt || panelLastFetched.expenses);
-    // Guard against bogus tiny partial baselines (<$50) if user hasn't redeployed Code.gs v38 yet
-    const prevMoVal = Number(expenseData.prevMonthSpent) || 0;
-    const spDeltaHtml = prevMoVal >= 50
-      ? fmtDeltaArrow(sp, prevMoVal, { mode: 'pct', lowerIsBetter: true, suffix: expenseData.prevMonthLabel ? 'vs ' + expenseData.prevMonthLabel : '' })
-      : '';
-    const spTitleTip = prevMoVal >= 50
-      ? `${expenseData.monthLabel || 'Month'}: ${fmtK(sp)} vs ${expenseData.prevMonthLabel || 'Last Mo'}: ${fmtK(prevMoVal)} — tap to refresh`
-      : 'Tap to refresh Monthly Spend from Expense Tracker';
+
+    // Resolve YTD figures from Code.gs v48.3, falling back smoothly to cached Finance data if Code.gs isn't updated yet
+    let ytdSp = (typeof expenseData.ytdSpent === 'number') ? Number(expenseData.ytdSpent) : null;
+    let ytdBud = (typeof expenseData.ytdBudget === 'number' && expenseData.ytdBudget > 0) ? Number(expenseData.ytdBudget) : null;
+    let prevYtdSp = (typeof expenseData.prevYtdSpent === 'number') ? Number(expenseData.prevYtdSpent) : 0;
+
+    if (isYtdSpend && ytdSp === null && typeof fin !== 'undefined' && fin.data && Array.isArray(fin.data.transactions)) {
+      let sCur = 0, sPrev = 0;
+      fin.data.transactions.forEach(tx => {
+        if (tx.y === curYrNum && tx.mo >= 1 && tx.mo <= curMoNum) sCur += Number(tx.a) || 0;
+        else if (tx.y === (curYrNum - 1) && tx.mo >= 1 && tx.mo <= curMoNum) sPrev += Number(tx.a) || 0;
+      });
+      if (sCur > 0) {
+        ytdSp = sCur;
+        prevYtdSp = sPrev;
+        const tYr = (fin.data.targets && fin.data.targets[String(curYrNum)]) || {};
+        const moFallback = Number(expenseData.budget) || 4500;
+        let bSum = 0;
+        for (let m = 1; m <= curMoNum; m++) {
+          const v = Number(tYr[String(m).padStart(2, '0')]) || moFallback;
+          bSum += v;
+        }
+        ytdBud = bSum;
+      }
+    }
+
+    const moBud = Math.max(1, Number(expenseData.budget) || 4500);
+    const moSp = Math.max(0, Number(expenseData.spent) || 0);
+    const hasYtdReady = ytdSp !== null && ytdBud !== null && ytdBud > 0;
+
+    const bud = isYtdSpend ? (hasYtdReady ? ytdBud : moBud * curMoNum) : moBud;
+    const sp = isYtdSpend ? (hasYtdReady ? Math.max(0, ytdSp) : null) : moSp;
+    const spPct = sp !== null ? Math.round((sp / bud) * 100) : null;
+    const spOver = sp !== null && sp > bud;
+    const spMax = uhCalcTachoMax(sp || 0, bud, isYtdSpend ? 500 : 100);
+    const spLevel = sp === null ? 'neutral' : (spOver ? 'red' : (spPct <= (isYtdSpend ? 88 : 80) ? 'green' : 'amber'));
+    const spHex = spLevel === 'green' ? '#34d399' : (spLevel === 'amber' ? '#f59e0b' : (spLevel === 'red' ? '#f87171' : '#94a3b8'));
+
+    let spDeltaHtml = '';
+    let spTitleTip = '';
+    if (isYtdSpend) {
+      if (sp !== null && prevYtdSp >= 500) {
+        spDeltaHtml = fmtDeltaArrow(sp, prevYtdSp, { mode: 'pct', lowerIsBetter: true, suffix: 'vs ' + (curYrNum - 1) });
+      } else if (sp !== null) {
+        const diff = bud - sp;
+        spDeltaHtml = `<span class="delta-arr ${diff >= 0 ? 'good' : 'bad'}">${diff >= 0 ? fmtK(diff) + ' left' : '+' + fmtK(-diff) + ' over'}</span>`;
+      }
+      spTitleTip = sp !== null
+        ? `${curYrNum} YTD: ${fmtK(sp)} / ${fmtK(bud)} (${spPct}%) — tap to refresh`
+        : 'Redeploy Code.gs v48.3 (or open Finance once) to enable YTD totals';
+    } else {
+      const prevMoVal = Number(expenseData.prevMonthSpent) || 0;
+      spDeltaHtml = prevMoVal >= 50
+        ? fmtDeltaArrow(sp, prevMoVal, { mode: 'pct', lowerIsBetter: true, suffix: expenseData.prevMonthLabel ? 'vs ' + expenseData.prevMonthLabel : '' })
+        : '';
+      spTitleTip = prevMoVal >= 50
+        ? `${expenseData.monthLabel || 'Month'}: ${fmtK(sp)} vs ${expenseData.prevMonthLabel || 'Last Mo'}: ${fmtK(prevMoVal)} — tap to refresh`
+        : 'Tap to refresh Monthly Spend from Expense Tracker';
+    }
+
     aodSpendTile = `
       <div class="aod-big-tacho st-${spLevel} ${isGuest ? 'guest-blur' : ''}" onclick="${isGuest ? 'toggleGuestMode(event)' : 'event.stopPropagation();fetchMonthlyExpenses(true)'}" title="${esc(spTitleTip)}">
         ${guestOverlayHtml}
@@ -11314,18 +11643,21 @@ function renderNightDimOverlay() {
           <span class="aod-bt-title">${AOD_WHITE_ICONS.spend}<span>Spend</span></span>
           <div class="aod-bt-right">
             ${expFresh ? `<span class="aod-bt-sync">↻ ${esc(expFresh)}</span>` : ''}
-            <span class="aod-bt-badge" style="color:${spHex}">Mo</span>
+            <div class="aod-seg aod-seg-sm">
+              <button class="${!isYtdSpend ? 'active' : ''}" onclick="event.stopPropagation();ui.aodSpendMode='month';renderNightDimOverlay()">Mo</button>
+              <button class="${isYtdSpend ? 'active' : ''}" onclick="event.stopPropagation();ui.aodSpendMode='ytd';renderNightDimOverlay()">YTD</button>
+            </div>
           </div>
         </div>
         <div class="aod-bt-svg-wrap">
           ${aodHeroTachometerSVG({
             value: sp, min: 0, max: spMax,
             isOverTarget: spOver, targetMark: bud, targetIcon: 'spend', mode: 'spend',
-            centerPrimary: fmtK(sp),
+            centerPrimary: sp !== null ? fmtK(sp) : '—',
             centerSecondary: `/ ${fmtK(bud)}`
           })}
         </div>
-        <div class="aod-bt-pill"><b style="color:${spHex}">${spPct}%</b> Complete${spDeltaHtml}</div>
+        <div class="aod-bt-pill">${spPct !== null ? `<b style="color:${spHex}">${spPct}%</b> ${isYtdSpend ? 'of YTD' : 'Complete'}${spDeltaHtml}` : 'Redeploy Code.gs for YTD'}</div>
       </div>
     `;
   } else {
@@ -11637,8 +11969,9 @@ function renderNightDimOverlay() {
             <div class="aod-btn-stack">
               <button class="aod-icon-btn wake" onclick="wakeFromNightDim()">☀️ Wake</button>
               <div style="display:flex;gap:4px">
-                <button class="aod-icon-btn" style="flex:1;padding:0 7px" onclick="toggleAodExtraDim(event)" title="Toggle Dim / Bright">${extraDimOn ? '🔆' : '◐'}</button>
-                <button class="aod-icon-btn ${aodEnvPreview.open || isEnvPreviewing ? 'env-btn-on' : ''}" style="flex:1;padding:0 7px" onclick="toggleAodEnvStudio(event)" title="Preview Weather & Time-of-Day Ambient Themes">🌤️</button>
+                <button class="aod-icon-btn" style="flex:1;padding:0 5px" onclick="toggleAodExtraDim(event)" title="Toggle Dim / Bright">${extraDimOn ? '🔆' : '◐'}</button>
+                <button class="aod-icon-btn ${aodEnvPrefs.powerSaver ? 'pwr-btn-on' : ''}" style="flex:1;padding:0 5px" onclick="toggleAodPowerSaver(event)" title="${aodEnvPrefs.powerSaver ? 'Battery Saver ON (Plain Black) — tap to restore Live Sky' : '1-Click Battery Saver (Plain Black, zero sky animations)'}">🔋</button>
+                <button class="aod-icon-btn ${aodEnvPreview.open || isEnvPreviewing ? 'env-btn-on' : ''}" style="flex:1;padding:0 5px" onclick="toggleAodEnvStudio(event)" title="Ambient Sky Studio & Theme Preview">🌤️</button>
               </div>
               <button class="aod-icon-btn ${isGuest ? 'guest-on' : ''}" onclick="toggleGuestMode(event)" title="Blur Health & Finance when visitors are over">${isGuest ? 'Guest ON' : 'Privacy'}</button>
             </div>
@@ -13003,7 +13336,7 @@ function setUhTrendRange(rangeVal, switchToTrend = false) {
 }
 
 function setUhPeriodMode(mode) {
-  uh.periodMode = ['today', 'month', 'week', 'trend'].includes(mode) ? mode : 'week';
+  uh.periodMode = ['today', 'yesterday', 'month', 'week', 'trend'].includes(mode) ? mode : 'week';
   uh.tips = {};
   render();
 }
@@ -13813,6 +14146,74 @@ function computeHealthAnalytics() {
     daySlots: recent4Weeks[0].daySlots
   };
 
+  // Build YESTERDAY single-day period object (v48.3)
+  const yestTargetYmd = formatYMD(addDays(todayMidnight(), -1));
+  const yRow = days.find(d => d.date === yestTargetYmd)
+    || days.slice().reverse().find(d => d.date < todayYmd)
+    || lastCompleteRow
+    || liveLatestRow;
+  const yEx = exByDate[yRow.date];
+  const yExMin = (yRow.dayComplete === 'Y' && yRow.exMinutes !== null) ? yRow.exMinutes : (yEx ? yEx.total : 0);
+  const ySteps = uhEffSteps(yRow, true);
+  const yAzm = uhEffAzm(yRow, true);
+  const ySed = (yRow.sedentary !== null && yRow.sedentary !== undefined) ? yRow.sedentary : yRow.liveSedentary;
+  const ySlp = sleepVal(yRow);
+  const yesterdayPeriod = {
+    key: yRow.date,
+    mon: recent4Weeks[0].mon,
+    label: yRow.date === yestTargetYmd ? 'Yesterday' : formatPrettyDate(parseLocalDate(yRow.date), false),
+    shortLabel: 'Yesterday',
+    rangeLabel: `${yRow.date === yestTargetYmd ? 'Yesterday' : 'Prior Day'} · ${formatPrettyDate(parseLocalDate(yRow.date), true)}`,
+    daysInPeriod: 1,
+    isCurrent: false,
+    hasData: true,
+    completeCount: yRow.dayComplete === 'Y' ? 1 : 0,
+    daysWithAct: ySteps !== null ? 1 : 0,
+    sleepCount: ySlp !== null ? 1 : 0,
+    avgSleep: ySlp,
+    totalSleepHrs: ySlp,
+    avgSleepScore: yRow.sleepScore,
+    avgBedtime: yRow.bedtime,
+    avgWake: yRow.wakeTime,
+    bedVarMin: recent4Weeks[0].bedVarMin,
+    avgAwakenings: yRow.awakeningCount,
+    avgAwakeMin: yRow.awakeMin,
+    nightsOnTarget: uhStatusSleep(ySlp, T).level === 'green' ? 1 : 0,
+    avgSteps: ySteps,
+    totalSteps: ySteps,
+    daysOnStepTarget: uhStatusRatio(ySteps, T.stepsDaily).level === 'green' ? 1 : 0,
+    azmSum: yAzm,
+    avgAzm: yAzm,
+    fatBurnSum: yRow.fatBurn || 0,
+    cardioSum: yRow.cardio || 0,
+    peakSum: yRow.peak || 0,
+    avgFatBurn: yRow.fatBurn ?? null,
+    avgCardio: yRow.cardio ?? null,
+    avgPeak: yRow.peak ?? null,
+    avgSedentary: ySed,
+    exMinutesSum: yExMin,
+    avgExMin: yExMin,
+    exWalk: yEx ? yEx.Walk : 0,
+    exStrength: yEx ? yEx.Strength : 0,
+    exCardio: yEx ? yEx.Cardio : 0,
+    avgHrv: yRow.hrv,
+    avgRhr: yRow.rhr,
+    avgRecovery: yRow.recoveryScore,
+    avgHrvBase: yRow.hrvBase,
+    avgRhrBase: yRow.rhrBase,
+    elapsedFactor: 1,
+    elapsedStepTarget: T.stepsDaily,
+    elapsedAzmTarget: dailyAzmTargetExact,
+    elapsedExTarget: dailyExTargetExact,
+    periodStepsGoal: T.stepsDaily,
+    periodSleepGoal: T.sleepGoal,
+    periodAzmGoal: Math.round(dailyAzmTargetExact),
+    periodExGoal: Math.round(dailyExTargetExact),
+    remDaysAct: 0,
+    remNightsSlp: 0,
+    daySlots: recent4Weeks[0].daySlots
+  };
+
   // Build TREND aggregate period (averages across ALL days inside `trendWeeks` — e.g. Last 52 Weeks, Last 2 Years, Year 2026!)
   const trendStartYmd = trendWeeks.length ? trendWeeks[0].mon : earliestDate;
   const trendEndYmd = trendWeeks.length ? trendWeeks[trendWeeks.length - 1].end : todayYmd;
@@ -13850,8 +14251,9 @@ function computeHealthAnalytics() {
     };
   };
 
-  const pMode = ['today', 'month', 'week', 'trend'].includes(uh.periodMode) ? uh.periodMode : 'week';
+  const pMode = ['today', 'yesterday', 'month', 'week', 'trend'].includes(uh.periodMode) ? uh.periodMode : 'week';
   const isTodayMode = pMode === 'today';
+  const isYestMode = pMode === 'yesterday';
   const isMonthly = pMode === 'month';
   const isTrendMode = pMode === 'trend';
 
@@ -13864,6 +14266,11 @@ function computeHealthAnalytics() {
     activePeriod = todayPeriod;
     prevActivePeriod = null;
     miniSeries = days.slice(-14).map(mapDayToMiniPt);
+    miniSeriesLabel = 'Last 14 days';
+  } else if (isYestMode) {
+    activePeriod = yesterdayPeriod;
+    prevActivePeriod = null;
+    miniSeries = days.slice(-14).map(r => ({ ...mapDayToMiniPt(r), isSel: r.date === yRow.date }));
     miniSeriesLabel = 'Last 14 days';
   } else if (isMonthly) {
     activePeriod = selMonth;
@@ -13903,8 +14310,8 @@ function computeHealthAnalytics() {
     weeks26: trendWeeks,
     trendWeeks, trendRangeLabel, trendAxisNote, availableYears,
     fullWeeks, allWeeksNewest, recent4Weeks, selWeek, prevToSelWeek, safeWkOff,
-    monthsList, selMonth, prevToSelMonth, todayPeriod, trendPeriod,
-    pMode, isTodayMode, isMonthly, isTrendMode,
+    monthsList, selMonth, prevToSelMonth, todayPeriod, yesterdayPeriod, trendPeriod,
+    pMode, isTodayMode, isYestMode, isMonthly, isTrendMode,
     activePeriod, prevActivePeriod, miniSeries, miniSeriesLabel,
     trendsByKey, sustainedChanges,
     newestRow, todayRow, newestSleepRow, newestRecRow, lastCompleteRow,
@@ -14557,6 +14964,8 @@ function renderHealthTab() {
   if (A) {
     if (pMode === 'today') {
       activeSlicerPickerHtml = `<span class="uh-chip neutral" style="min-height:32px;padding:0 11px;font-size:12px">${esc(A.todayPeriod.rangeLabel)}</span>`;
+    } else if (pMode === 'yesterday') {
+      activeSlicerPickerHtml = `<span class="uh-chip neutral" style="min-height:32px;padding:0 11px;font-size:12px">${esc(A.yesterdayPeriod.rangeLabel)}</span>`;
     } else if (pMode === 'month') {
       activeSlicerPickerHtml = `
         <select class="uh-range-sel" onchange="setUhMonthKey(this.value)" title="Select calendar month">
@@ -14621,8 +15030,9 @@ function renderHealthTab() {
 
       <div class="uh-hdr-controls">
         <div class="uh-hdr-left-ctrl">
-          <div class="uh-mode-seg" title="Switch perspective: Today, Weekly, Monthly, or Trends">
+          <div class="uh-mode-seg" title="Switch perspective: Today, Yesterday, Weekly, Monthly, or Trends">
             <button class="${pMode === 'today' ? 'active' : ''}" onclick="setUhPeriodMode('today')">Today</button>
+            <button class="${pMode === 'yesterday' ? 'active' : ''}" onclick="setUhPeriodMode('yesterday')">Yesterday</button>
             <button class="${pMode === 'week' ? 'active' : ''}" onclick="setUhPeriodMode('week')">Weekly</button>
             <button class="${pMode === 'month' ? 'active' : ''}" onclick="setUhPeriodMode('month')">Monthly</button>
             <button class="${pMode === 'trend' ? 'active' : ''}" onclick="setUhPeriodMode('trend')">Trends</button>
@@ -14761,7 +15171,7 @@ function uhMiniTachoTrendSVG(opts) {
 }
 
 function renderUhToday(A) {
-  const { T, activePeriod: P, prevActivePeriod: prevP, pMode, isTodayMode, isMonthly, isTrendMode, newestRow, newestSleepRow, newestRecRow, lastCompleteRow, syncState, miniSeries, miniSeriesLabel } = A;
+  const { T, activePeriod: P, prevActivePeriod: prevP, pMode, isTodayMode, isYestMode, isMonthly, isTrendMode, newestRow, newestSleepRow, newestRecRow, lastCompleteRow, syncState, miniSeries, miniSeriesLabel } = A;
 
   let syncBanner = '';
   if (syncState === 'no_today') {
@@ -14770,7 +15180,7 @@ function renderUhToday(A) {
     syncBanner = `<div class="uh-banner"><span>Last night's sleep has not synced yet — showing ${esc(formatPrettyDate(parseLocalDate(newestSleepRow.date), true))}.</span></div>`;
   }
 
-  const scopePill = isTodayMode ? 'Today' : (isMonthly ? P.shortLabel : (isTrendMode ? 'Trend' : 'Avg/d'));
+  const scopePill = isTodayMode ? 'Today' : (isYestMode ? 'Yesterday' : (isMonthly ? P.shortLabel : (isTrendMode ? 'Trend' : 'Avg/d')));
   const pctStatus = (pct, gAt, aAt) => {
     if (pct === null || pct === undefined || isNaN(pct)) return uhStatusObj('neutral', 'no data');
     if (pct >= gAt) return uhStatusObj('green', 'on target');
@@ -18087,7 +18497,7 @@ function renderMoreTab() {
           ${[['look', 'Appearance'], ['family', 'Family'], ['display', 'Displays'], ['system', 'Data & device'], ['log', 'Cook log']].map(([id, label]) =>
             `<button type="button" class="${moreSec === id ? 'active' : ''}" onclick="ui.moreSec='${id}';render()">${label}</button>`).join('')}
         </div>
-        <span class="badge">v48.2</span>
+        <span class="badge">v48.4</span>
       </div>
 
       ${renderAppearanceCard()}
@@ -18232,6 +18642,15 @@ function renderMoreTab() {
                 <span class="small muted">min</span>
               </div>
             ` : ''}
+          </div>
+
+          <div class="field" style="margin-bottom:0">
+            <label>🔋 Wall Background Mode (Battery Saver)</label>
+            <select onchange="if(this.value==='live'){if(aodEnvPrefs.powerSaver)toggleAodPowerSaver();}else{setAodPowerSaverBg(this.value);}">
+              <option value="live" ${!aodEnvPrefs.powerSaver ? 'selected' : ''}>🌤️ Dynamic Weather &amp; Sky</option>
+              <option value="black" ${aodEnvPrefs.powerSaver && aodEnvPrefs.powerSaverBg !== 'charcoal' ? 'selected' : ''}>⬛ Plain Black (Max Battery Saver)</option>
+              <option value="charcoal" ${aodEnvPrefs.powerSaver && aodEnvPrefs.powerSaverBg === 'charcoal' ? 'selected' : ''}>🌑 Plain Dark Grey (Battery Saver)</option>
+            </select>
           </div>
 
           <div class="field" style="margin-bottom:0">
